@@ -1,0 +1,121 @@
+/* "How Bacillus works" (Steps.tsx and Scenes.tsx). Every class starts with bw-. */
+.hm .hm-science { padding-bottom: 72px; background: radial-gradient(45% 24% at 88% 3%, color-mix(in srgb, #c7a34a 22%, transparent), transparent 70%), radial-gradient(40% 30% at 4% 96%, color-mix(in srgb, #4a0d15 9%, transparent), transparent 70%), #faf5e9; }
+.bw { --wine: #4a0d15; --au: #c7a34a; --ivory: #faf5e9; }
+.bw-defs { position: absolute; }
+.bw-track { height: calc(100svh - var(--header) + 4 * 55svh); margin-top: 32px; }
+.bw-pin { position: sticky; top: var(--header); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: center; height: calc(100svh - var(--header)); padding-block: 20px; }
+.bw-view { position: relative; overflow: hidden; height: min(620px, 100%); border: 1.5px solid var(--au); border-radius: 24px; background: #1b0407; box-shadow: 0 0 0 7px color-mix(in srgb, var(--au) 16%, transparent), 0 40px 70px -40px color-mix(in srgb, var(--wine) 90%, transparent); }
+/* soft light from above and a darkened edge */
+.bw-view::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(160deg, rgb(255 250 240 / .1), transparent 30%); box-shadow: inset 0 0 70px rgb(0 0 0 / .45); }
+.bw-scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; transition: opacity .7s, visibility .7s; }
+.bw-scene[data-on] { opacity: 1; visibility: visible; }
+.bw-view .bw-pause { position: absolute; z-index: 1; right: 14px; bottom: 14px; width: 44px; height: 44px; background: rgb(27 4 7 / .7); color: var(--ivory); }
+
+/* drawing styles */
+.bw-label path { fill: none; stroke: var(--ivory); stroke-width: 1.2; opacity: .8; }
+.bw-label text, .bw-gauge text { fill: var(--ivory); font: 700 19px var(--font-display); letter-spacing: .02em; paint-order: stroke; stroke: rgb(40 5 10 / .8); stroke-width: 4px; stroke-linejoin: round; }
+.bw-tail { fill: none; stroke: #f0d27a; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.bw-wave, .bw-ripple { fill: none; stroke: #e9c97a; stroke-width: 1.4; }
+.bw-wave { opacity: .2; }
+.bw-ripple { opacity: .28; }
+.bw-swirl { fill: none; stroke: #fff6d5; stroke-width: 2.5; stroke-linecap: round; opacity: .5; }
+.bw-mote { fill: #f3d57e; opacity: .7; }
+.bw-glide { opacity: .55; }
+.bw-flagella path { fill: none; stroke: #f5d3c4; stroke-width: 1.8; stroke-linecap: round; opacity: .75; }
+.bw-dna { fill: none; stroke: #f0d27a; stroke-width: 2; stroke-linecap: round; opacity: .85; }
+.bw-trail { fill: none; stroke: #f0d27a; stroke-width: 1.6; stroke-linecap: round; opacity: .4; }
+.bw-chain { fill: none; stroke: #5d420b; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .3; }
+.bw-gleam { fill: none; stroke: #fffdf0; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .09 1; stroke-dashoffset: -.3; }
+.bw-gauge > rect:first-child { fill: rgb(27 4 7 / .72); stroke: var(--au); }
+.bw-gauge-track { fill: rgb(250 245 233 / .2); }
+.bw-gauge-fill { fill: var(--au); transform-box: fill-box; transform-origin: left; transform: scaleX(.34); }
+
+/* ---------- text beside the drawing ---------- */
+.bw-side { display: flex; flex-direction: column; min-width: 0; }
+.bw-stories { display: grid; list-style: none; }
+.bw-stories li { grid-area: 1 / 1; opacity: 0; translate: 0 22px; pointer-events: none; transition: opacity .3s, translate .5s cubic-bezier(.2, .7, .2, 1); }
+.bw-stories li[data-past] { translate: 0 -22px; }
+.bw-stories li[data-on] { opacity: 1; translate: none; transition: opacity .55s .18s, translate .65s cubic-bezier(.2, .7, .2, 1) .18s; }
+.bw-no { display: block; width: fit-content; background: linear-gradient(150deg, #8a6718, var(--au) 45%, #e6c977 60%, #8a6718); -webkit-background-clip: text; background-clip: text; color: transparent; font: italic 700 5.5rem/1.05 Georgia, serif; padding-right: .08em; }
+.hm .bw h3 { max-width: 15em; margin-top: 10px; color: var(--wine); font-size: clamp(1.6rem, 2.7vw, 2.35rem); line-height: 1.18; letter-spacing: -0.025em; text-wrap: balance; }
+.bw-stories p { max-width: 30rem; margin-top: 16px; font-size: 1.08rem; line-height: 1.7; }
+.bw-stories .bw-insight { margin-top: 22px; border: 1px solid color-mix(in srgb, var(--au) 55%, transparent); border-left: 3px solid var(--au); border-radius: 12px; background: rgb(255 255 255 / .6); box-shadow: 0 18px 30px -24px color-mix(in srgb, var(--wine) 60%, transparent); padding: 14px 18px; font-size: .96rem; line-height: 1.6; }
+.bw-insight b { display: block; color: var(--wine); font: 700 .82rem/1.6 var(--font-display); }
+.bw-progress { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 30px; }
+.bw-progress::before, .bw-progress::after { content: ''; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--wine) 14%, transparent); }
+.bw-progress::after { background: linear-gradient(90deg, #8a6718, var(--au), #e6c977); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.bw-progress button { cursor: pointer; min-height: 48px; padding-top: 14px; text-align: left; color: var(--wine); font: 700 14px/1.3 var(--font-display); opacity: .62; transition: opacity .3s; }
+.bw-progress button:is([data-done], :hover) { opacity: 1; }
+.bw-progress button[aria-current] { box-shadow: inset 0 -2px 0 var(--au); }
+.bw-progress span { display: block; font-weight: 600; font-size: 12px; }
+.bw-note { margin-top: 10px; font-size: 13px; opacity: .7; }
+
+/* motion runs only in the drawing being shown */
+@media (prefers-reduced-motion: no-preference) {
+  .bw-wave { animation: bw-slide 8s ease-in-out infinite alternate; }
+  .bw-ripple { animation: bw-ripple 5s ease-in-out infinite alternate; }
+  .bw-slick { animation: bw-breathe 6s ease-in-out infinite alternate; transform-origin: 409px 362px; }
+  .bw-glide { animation: bw-glide 5.5s ease-in-out infinite; }
+  .bw-mote { animation: bw-float 6s ease-in-out infinite alternate; }
+  .bw-mote-slow, .bw-wisp { animation: bw-float 8s ease-in-out infinite alternate; }
+  .bw-drift { animation: bw-drift 7s ease-in-out infinite alternate; }
+  .bw-flagella path { animation: bw-beat .8s ease-in-out infinite alternate; }
+  .bw-gleam { animation: bw-gleam 4s ease-in-out infinite; }
+  .bw-scene[data-on] .bw-arrive { animation: bw-arrive 1.2s cubic-bezier(.2, .7, .2, 1) both; }
+  .bw-scene[data-on] .bw-release { animation: bw-release 6.6s ease-out infinite both; }
+  .bw-scene[data-on] .bw-trail { animation: bw-trail 6.6s ease-out infinite both; }
+  .bw-scene[data-on] .bw-orient { animation: bw-orient 1.6s cubic-bezier(.3, .8, .3, 1) both; }
+  .bw-scene[data-on] .bw-gauge-fill { animation: bw-tension 2.6s ease-in-out .3s both; }
+  .bw-scene[data-on] .bw-scatter { animation: bw-scatter 2.2s cubic-bezier(.3, .7, .2, 1) both; }
+  .bw-scene:not([data-on]) * { animation-play-state: paused; }
+  .bw[data-paused] .bw-scene * { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: reduce) { .bw-scene, .bw-stories li { transition: none !important; } .bw-view .bw-pause { display: none; } }
+@keyframes bw-slide { from { translate: -26px 0; } to { translate: 26px 0; } }
+@keyframes bw-ripple { to { opacity: .06; } }
+@keyframes bw-breathe { to { scale: 1.025 .965; } }
+@keyframes bw-glide { from { translate: -180px 0; } to { translate: 560px 0; } }
+@keyframes bw-float { from { translate: -6px -7px; } to { translate: 8px 9px; } }
+@keyframes bw-drift { from { translate: -7px -6px; rotate: -2deg; } to { translate: 8px 8px; rotate: 2.5deg; } }
+@keyframes bw-beat { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+@keyframes bw-gleam { from { stroke-dashoffset: .15; } to { stroke-dashoffset: -1; } }
+@keyframes bw-arrive { from { opacity: 0; scale: .7; } }
+@keyframes bw-release { 0% { translate: var(--dx) var(--dy); opacity: 0; } 12% { opacity: 1; } 65%, 88% { translate: 0 0; opacity: 1; } 100% { translate: 0 -14px; opacity: 0; } }
+@keyframes bw-trail { 0% { stroke-dasharray: 0 1; opacity: .8; } 60% { stroke-dasharray: 1 0; opacity: .5; } 100% { stroke-dasharray: 1 0; opacity: 0; } }
+@keyframes bw-orient { from { rotate: var(--spin); translate: 0 44px; opacity: 0; } }
+@keyframes bw-tension { from { transform: scaleX(1); } }
+@keyframes bw-scatter { from { translate: var(--dx) var(--dy); scale: .15; opacity: 0; } }
+
+/* tablet: the drawing a little squarer, the text a little tighter */
+@media (max-width: 1100px) {
+  .bw-pin { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 28px; }
+  .bw-view { height: auto; aspect-ratio: 1; max-height: 100%; }
+  .bw-no { font-size: 4rem; }
+  .bw-stories p { font-size: 1rem; }
+  .bw-progress span { display: none; }
+}
+/* phones: drawing above, stage text and controls below */
+@media (max-width: 760px) {
+  .bw-track { height: calc(100svh - var(--header) + 4 * 48svh); margin-top: 20px; }
+  .bw-pin { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 16px; padding-block: 12px; }
+  .bw-view { aspect-ratio: 4 / 3; max-height: 42svh; width: 100%; border-radius: 16px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--au) 16%, transparent); }
+  .bw-view .bw-pause { right: 8px; bottom: 8px; width: 38px; height: 38px; }
+  .bw-label text, .bw-gauge text { font-size: 30px; stroke-width: 6px; }
+  .bw-no { font-size: 2.25rem; }
+  .hm .bw h3 { margin-top: 4px; font-size: 1.35rem; }
+  .bw-stories p { margin-top: 8px; font-size: .95rem; line-height: 1.55; }
+  .bw-stories .bw-insight { margin-top: 10px; padding: 8px 12px; font-size: .85rem; line-height: 1.5; }
+  .bw-progress { margin-top: 14px; }
+  .bw-note { display: none; }
+}
+/* small phones: the insight gives way so that nothing is cut off */
+@media (max-width: 760px) and (max-height: 700px) {
+  .bw-view { max-height: 36svh; }
+  .bw-no { display: none; }
+}
+/* very short screens: nothing is pinned; the buttons choose the stage */
+@media (max-height: 520px) {
+  .bw-track { height: auto; }
+  .bw-pin { position: static; height: auto; }
+  .bw-view { height: auto; aspect-ratio: 4 / 3; max-height: none; }
+}

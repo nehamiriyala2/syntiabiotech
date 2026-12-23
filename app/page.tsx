@@ -1,24 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Cell from '@/components/home/Cell';
+import Deck from '@/components/home/Deck';
 import { INDUSTRY_CARDS, PILLARS, PRODUCT_PHOTOS, WHY } from '@/components/home/content';
 import Heading from '@/components/home/Heading';
 import Hero from '@/components/home/Hero';
 import Steps from '@/components/home/Steps';
-import { CATEGORIES, STRAINS } from '@/content/site';
+import { CATEGORIES } from '@/content/site';
 import './home.css';
 
 const title = 'Synthia Biotech | Bacillus solutions for farms, water and food';
 const description = 'Bacillus-based solutions for agriculture, aquaculture, animal nutrition, wastewater treatment and the food industry.';
 export const metadata: Metadata = { title, description, openGraph: { title, description, images: ['/images/og.jpg'] } };
-
-// One look per strain, in the order of STRAINS: photo, and how its cell is drawn (angle, spore).
-const LOOKS: { photo: string; alt: string; angle: number; spore?: 'central' | 'end' }[] = [
-  { photo: 'rd-subtilis', alt: 'Two red culture plates held in gloved hands', angle: -24, spore: 'central' },
-  { photo: 'rd-licheniformis', alt: 'Stainless steel fermentation tanks', angle: 28, spore: 'central' },
-  { photo: 'rd-coagulans', alt: 'White capsules on a pale surface', angle: -36, spore: 'end' },
-  { photo: 'rd-amylo', alt: 'Sprouting grain with visible roots', angle: 18, spore: 'central' },
-];
 
 const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
@@ -125,23 +117,7 @@ export default function Home() {
       <section className="hm-strains" aria-labelledby="hm-strains-title">
         <div className="hm-wrap">
           <Heading id="hm-strains-title" text="The strains we *research*" />
-          <ol>
-            {STRAINS.map((s, i) => (
-              <li key={s.name} className={`hm-strain hm-s${i + 1}`} data-reveal="up">
-                <figure>
-                  <img src={`/images/${LOOKS[i].photo}.webp`} alt={LOOKS[i].alt} loading="lazy" />
-                </figure>
-                <div>
-                  <svg viewBox="-110 -60 220 120" aria-hidden>
-                    <g transform={`rotate(${LOOKS[i].angle}) scale(.95)`}><g className="hm-swim"><Cell spore={LOOKS[i].spore} /></g></g>
-                  </svg>
-                  <h3><i>{s.name}</i></h3>
-                  <p>{s.text}</p>
-                  <ul>{s.focus.map((f) => <li key={f}>{f}</li>)}</ul>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <Deck />
           <p className="hm-strain-note">Photographs and cell drawings are illustrative</p>
           <Link href="/r-and-d/" className="btn">Explore R&D</Link>
         </div>

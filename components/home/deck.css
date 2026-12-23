@@ -1,0 +1,47 @@
+/* The strain cards (Deck.tsx): a deck that stacks as you scroll. */
+/* --off is the strip of each covered card left showing; --card-h is the same for all four */
+.hm-strains .hm-deck { display: block; max-width: none; list-style: none; --off: 52px; --top: calc(var(--header) + 16px); --card-h: min(580px, 100svh - var(--top) - 3 * var(--off) - 16px); margin: 56px 0 0; }
+.hm-deck > li { position: sticky; top: calc(var(--top) + var(--i) * var(--off)); height: var(--card-h); margin-bottom: calc((3 - var(--i)) * var(--off)); }
+.hm-deck > li + li { margin-top: 45svh; }
+.hm-deck::after { content: ''; display: block; height: 30svh; }
+.hm-card { --depth: 0; position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: var(--off) minmax(0, 1fr); height: 100%; overflow: hidden; border: 1px solid color-mix(in srgb, var(--glow) 65%, transparent); border-radius: 22px; color: var(--cream); background: radial-gradient(70% 90% at 100% 0, color-mix(in srgb, var(--brand) 60%, transparent), transparent 70%), linear-gradient(150deg, var(--deep), var(--night)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 22%, transparent), 0 -14px 34px -18px color-mix(in srgb, var(--night) 75%, transparent), 0 30px 50px -30px color-mix(in srgb, var(--night) 80%, transparent); transform-origin: 50% 0; }
+.hm-deck > li > .hm-card { --depth: inherit; scale: calc(1 - var(--depth) * .035); }
+/* the shade that falls on a covered card */
+.hm-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--night); opacity: calc(var(--depth) * .14); pointer-events: none; }
+.hm-card-tab { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding-inline: 28px; border-bottom: 1px solid color-mix(in srgb, var(--glow) 35%, transparent); background: color-mix(in srgb, var(--paper) 8%, transparent); font: 700 1.05rem/1 var(--font-display); }
+.hm-card-tab b { color: var(--glow); font: italic 700 1.3rem Georgia, serif; }
+.hm .hm-card figure { position: relative; min-height: 0; margin: 18px 0 18px 18px; border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 14px; }
+.hm-card figure img { position: absolute; inset: 0; }
+.hm-card-info { display: flex; flex-direction: column; justify-content: center; min-height: 0; padding: 20px clamp(24px, 3.4vw, 52px); }
+.hm-card-info > svg { flex: none; width: 96px; height: 52px; overflow: visible; }
+.hm .hm-card h3 { margin-top: 12px; color: var(--paper); font: 700 clamp(1.5rem, 2.8vw, 2.4rem)/1.15 var(--font-display); letter-spacing: -0.02em; }
+.hm-card-info > p { margin-top: 14px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); line-height: 1.6; }
+.hm-card ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.hm-card ul li { border: 1px solid color-mix(in srgb, var(--glow) 50%, transparent); border-radius: 99px; background: color-mix(in srgb, var(--paper) 9%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 20%, transparent); padding: 6px 14px; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+/* tablet: narrower picture, tighter strips */
+@media (max-width: 1000px) {
+  .hm-strains .hm-deck { --off: 46px; --card-h: min(520px, 100svh - var(--top) - 3 * var(--off) - 16px); }
+  .hm-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+/* phones: picture above, text below; the picture takes whatever height the text leaves */
+@media (max-width: 700px) {
+  .hm-strains .hm-deck { --off: 34px; --top: calc(var(--header) + 8px); --card-h: min(620px, 100svh - var(--top) - 3 * var(--off) - 8px); margin-top: 32px; }
+  .hm-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--off) minmax(0, 1fr) auto; border-radius: 16px; }
+  .hm-card-tab { gap: 10px; padding-inline: 16px; font-size: .9rem; }
+  .hm-card-tab b { font-size: 1.05rem; }
+  .hm .hm-card figure { margin: 10px 10px 0; }
+  .hm-card-info { padding: 14px 18px 18px; }
+  .hm-card-info > svg { display: none; }
+  .hm .hm-card h3 { margin-top: 0; font-size: 1.35rem; }
+  .hm-card-info > p { margin-top: 8px; padding-top: 8px; font-size: 15px; line-height: 1.5; }
+  .hm-card ul { gap: 6px; margin-top: 10px; }
+  .hm-card ul li { padding: 4px 10px; font-size: 12.5px; }
+}
+/* very short screens (phones on their side): no stacking, every card at its full height */
+@media (max-height: 560px) {
+  .hm-deck > li { position: static; height: auto; margin: 0; }
+  .hm-deck > li + li { margin-top: 24px; }
+  .hm-deck::after { display: none; }
+  .hm-card { height: auto; }
+  .hm-card figure { min-height: 220px; }
+}

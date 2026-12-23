@@ -5,7 +5,7 @@
 }
 .ct-wrap { width: 100%; max-width: 1248px; margin-inline: auto; padding-inline: 24px; }
 .ct h1, .ct h2 { color: var(--deep); letter-spacing: -0.03em; text-wrap: balance; }
-.ct h2 { font-size: clamp(2rem, 3.8vw, 3.25rem); line-height: 1.1; }
+.ct h2 { font-size: var(--h2-size); line-height: 1.1; }
 .ct :focus-visible { outline-color: var(--accent); }
 
 /* ---------- hero ---------- */

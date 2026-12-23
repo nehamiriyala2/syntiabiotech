@@ -5,7 +5,7 @@
 .hm-wrap { width: 100%; max-width: 1248px; margin-inline: auto; padding-inline: 24px; }
 .hm h2 { color: var(--deep); text-wrap: balance; }
 .hm h3 { line-height: 1.2; }
-.hm .hm-display { font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.08; letter-spacing: -0.035em; }
+.hm .hm-display { font-size: var(--h2-size); line-height: 1.08; letter-spacing: -0.035em; }
 .hm-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .08em .16em 0; margin-bottom: -.16em; }
 .hm-w > span { display: inline-block; transform-origin: left bottom; }
 .hm-words em { padding-bottom: .02em; background: var(--metal) left bottom / 100% 3px no-repeat; color: var(--accent-text); font-weight: 700; }
@@ -23,20 +23,22 @@
 /* ---------- 1. hero ---------- */
 .hm-hero { position: relative; display: flex; align-items: center; overflow: hidden; min-height: max(620px, calc(100svh - var(--header))); padding-block: 56px 88px; color: var(--paper);
   background: radial-gradient(60% 80% at 76% 46%, color-mix(in srgb, var(--brand) 50%, transparent), transparent 70%), radial-gradient(50% 60% at 8% 100%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%), linear-gradient(135deg, var(--night), var(--deep) 60%, var(--night)); }
-.hm-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-radial-gradient(circle at 74% 50%, transparent 0 89px, color-mix(in srgb, var(--glow) 9%, transparent) 90px 91px); mask: radial-gradient(circle at 74% 50%, #000, transparent 62%); }
 .hm-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
-.hm-hero h1 { font-size: clamp(2.5rem, 4.6vw, 4.1rem); line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.hm-hero h1 { font-size: clamp(2.6rem, 4.7vw, 4.25rem); line-height: 1.07; letter-spacing: -0.04em; }
 .hm-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
 .hm-word > span { display: inline-block; }
-.hm-rotor { display: block; overflow: hidden; min-height: 1.28em; }
-.hm-rotor > span { display: inline-block; padding-bottom: .18em; background: linear-gradient(100deg, var(--accent), color-mix(in srgb, var(--gold) 35%, var(--cream)) 35%, var(--glow) 55%, color-mix(in srgb, var(--gold) 35%, var(--cream)) 75%, var(--accent)) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hm-hero-copy > p { max-width: 35rem; margin: 22px 0 34px; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.7; color: var(--cream); }
+.hm-rotor { display: block; overflow: hidden; min-height: 1.3em; margin-top: .08em; font-size: .9em; }
+.hm-rotor > span { display: inline-block; padding: 0 .12em .2em 0; font-style: italic; background: linear-gradient(100deg, var(--glow), color-mix(in srgb, var(--gold) 20%, var(--cream)) 40%, var(--accent) 60%, var(--glow)) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hm-hero-copy > p { position: relative; max-width: 34rem; margin: 22px 0 34px; padding-top: 22px; font-size: clamp(1.05rem, 1.3vw, 1.15rem); line-height: 1.75; color: var(--cream); }
+.hm-hero-copy > p::before { content: ''; position: absolute; left: 0; top: 0; width: 72px; height: 2px; background: var(--metal); }
 .hm-btns { display: flex; flex-wrap: wrap; gap: 14px; }
-.hm-visual { justify-self: center; width: min(100%, 520px); }
-.hm-micelle { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .5)); }
-.mc-tail { fill: none; stroke: url(#mc-gold); stroke-width: 4; stroke-linecap: round; }
-.mc-wheel, .mc-orbit { transform-origin: 300px 300px; }
-.mc-dust { fill: var(--glow); opacity: .7; }
+.hm-visual { justify-self: center; width: min(100%, 560px, calc(100svh - var(--header) - 100px)); min-width: min(100%, 420px); aspect-ratio: 1; }
+/* an uneven window onto the culture, with a gold line set off from it */
+.hm-visual { position: relative; }
+.hm-field { position: absolute; inset: 0; overflow: hidden; border-radius: 46% 54% 44% 56% / 52% 44% 56% 48%; background: radial-gradient(75% 75% at 38% 30%, color-mix(in srgb, var(--brand) 78%, var(--gold)), var(--deep) 62%, var(--night)); box-shadow: inset 0 0 70px rgb(0 0 0 / .55), inset 0 2px 1px color-mix(in srgb, var(--glow) 45%, transparent), 0 50px 80px -40px rgb(0 0 0 / .7); }
+.hm-visual::before { content: ''; position: absolute; inset: -16px -10px -12px -18px; border: 1px solid color-mix(in srgb, var(--glow) 55%, transparent); border-radius: 54% 46% 56% 44% / 46% 56% 44% 54%; pointer-events: none; }
+.hm-bacilli { display: block; width: 100%; height: 100%; }
+.hm-caption { position: absolute; top: 100%; left: 0; right: 0; margin-top: 20px; font-size: 12px; text-align: center; color: var(--cream); opacity: .75; }
 .hm-pause { position: absolute; right: 24px; bottom: 24px; }
 .hm-hero[data-paused] * { animation-play-state: paused !important; }
 
@@ -71,7 +73,7 @@
 .hm-who-a { grid-column: 1 / 6; grid-row: 1; align-self: start; aspect-ratio: 3 / 4; border-radius: 0 160px 0 0; }
 .hm-who-b { grid-column: 4 / 8; grid-row: 1; align-self: end; position: relative; z-index: 1; margin-bottom: -56px; aspect-ratio: 4 / 5; border: 10px solid var(--deep); }
 .hm-who-text { grid-column: 8 / 13; grid-row: 1; align-self: center; padding-left: 24px; }
-.hm .hm-who-text h2 { color: var(--paper); font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 28px; }
+.hm .hm-who-text h2 { color: var(--paper); font-size: var(--h2-size); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 28px; }
 .hm-who-text > p + p { margin-top: 16px; }
 .hm-who-text .btn { margin-top: 32px; }
 .hm-eyebrow { margin-bottom: 14px; color: var(--glow); font-weight: 600; }
@@ -144,85 +146,14 @@
 .hm-prod article ul li { border: 1px solid var(--line); border-radius: 99px; padding: 3px 11px; color: var(--accent-text); font-size: 12.5px; font-weight: 600; }
 .hm-prod .link-btn { margin-top: auto; }
 
-/* ---------- 7. how Bacillus works: the lab ---------- */
-.hm-science { color: var(--mist); padding-top: 128px;
-  background: radial-gradient(45% 30% at 20% 30%, color-mix(in srgb, var(--brand) 50%, transparent), transparent 70%), radial-gradient(color-mix(in srgb, var(--glow) 16%, transparent) 1px, transparent 1.6px) 0 0 / 26px 26px, var(--night); }
-.hm .hm-science h2 { color: var(--paper); }
-.hm .hm-science .hm-words em { color: var(--glow); }
-.hm-science header p { margin-top: 16px; font-size: 1.2rem; }
-.hm-how { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 40px; }
-.hm-lens { position: sticky; top: var(--header); align-self: start; display: flex; flex-direction: column; justify-content: center; height: calc(100svh - var(--header)); }
-.hm-lens-view { width: min(100%, 92svh); border: 1px solid color-mix(in srgb, var(--glow) 55%, transparent); border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 8px color-mix(in srgb, var(--glow) 7%, transparent), 0 40px 80px -30px #000; }
-.hm-scene { display: block; width: 100%; height: auto; background: radial-gradient(90% 100% at 50% 20%, var(--brand), var(--deep) 60%, var(--night)); }
-.hm-scene .hm-wall { fill: color-mix(in srgb, var(--brand) 60%, var(--cream)); stroke: var(--cream); }
-.hm-scene .hm-flagella { stroke: var(--cream); opacity: .75; }
-.hm-scene text { fill: var(--cream); font: 700 15px var(--font-display); letter-spacing: .02em; }
-.hm-surface { fill: var(--night); }
-.hm-surface-top { stroke: var(--accent); stroke-width: 3; }
-.hm-wave { fill: none; stroke: color-mix(in srgb, var(--glow) 16%, transparent); stroke-width: 1.5; }
-.hm-bubble { fill: var(--glow); opacity: .55; }
-.hm-oil { fill: url(#sc-oil); stroke: color-mix(in srgb, var(--gold) 35%, var(--cream)); stroke-width: 1.5; }
-.hm-tail { fill: none; stroke: var(--glow); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.hm-halo { fill: none; stroke: var(--glow); stroke-width: 1.5; stroke-dasharray: 3 7; }
-.hm-move { transition: transform 1.5s cubic-bezier(.6, 0, .2, 1), opacity 1s; }
-.hm-lens-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
-.hm-lens-bar button { cursor: pointer; padding-block: 12px 4px; text-align: left; font: 700 14px/1.3 var(--font-display); background: linear-gradient(var(--glow), var(--glow)) left top / 0 3px no-repeat, linear-gradient(color-mix(in srgb, var(--paper) 20%, transparent), color-mix(in srgb, var(--paper) 20%, transparent)) left top / 100% 3px no-repeat; transition: background-size .6s, color .3s; }
-.hm-lens-bar button[data-done] { background-size: 100% 3px, 100% 3px; }
-.hm-lens-bar button[aria-current] { background-size: 100% 3px, 100% 3px; color: var(--glow); }
-.hm-lens-bar button span { display: block; font-weight: 400; font-size: 12.5px; }
-.hm-key { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 8px; font-size: 14px; }
-.hm-key li { display: flex; align-items: center; gap: 8px; }
-.hm-key i { width: 14px; height: 14px; border-radius: 50%; }
-.k-oil { background: var(--glow); }
-.k-cell { width: 24px !important; background: color-mix(in srgb, var(--brand) 60%, var(--cream)); }
-.k-head { background: color-mix(in srgb, var(--brand) 60%, var(--cream)); }
-.hm-lens > p { margin-top: 8px; font-size: 13px; opacity: .75; }
-.hm-how-steps > li { display: flex; align-items: center; min-height: 85svh; }
-.hm-how-steps > li > div { width: 100%; border: 1px solid transparent; border-radius: 20px; padding: 28px; transition: border-color .4s, opacity .4s, translate .4s, background-color .4s; }
-.hm-how-steps > li:not([data-active]) > div { opacity: .35; }
-.hm-how-steps > li[data-active] > div { border-color: color-mix(in srgb, var(--glow) 40%, transparent); background: color-mix(in srgb, var(--paper) 6%, transparent); translate: -8px 0; }
-.hm-how-steps span { color: var(--glow); font: italic 700 3.25rem/1 Georgia, serif; }
-.hm-how-steps h3 { margin-top: 12px; color: var(--paper); font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
-.hm-how-steps p { margin-top: 12px; font-size: 1.12rem; }
-.hm-still { display: none; }
+/* ---------- 7. how Bacillus works: an ivory lab page with a dark viewing window ---------- */
+.hm-science { color: var(--ink); padding-top: 128px;
+  background: radial-gradient(45% 30% at 85% 4%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 70%), radial-gradient(color-mix(in srgb, var(--gold) 34%, transparent) 1px, transparent 1.6px) 0 0 / 26px 26px, var(--paper); }
+.hm-science header p { margin-top: 16px; font-size: 1.15rem; }
 
-/* ---------- 8. strains: a magazine spread ---------- */
-.hm-strains { background: var(--mist); padding-block: 128px 96px; }
-.hm-strains ol { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 28px; margin-top: 64px; }
-.hm-strain { position: relative; display: grid; }
-.hm-strain figure { position: relative; min-height: 0; }
-.hm-strain figure img { position: absolute; inset: 0; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
-.hm-strain:hover figure img { transform: scale(1.06); }
-.hm-strain > div { position: relative; }
-.hm-strain > div > svg { display: block; width: 96px; height: 56px; overflow: visible; }
-.hm-strain h3 { margin-top: 14px; color: var(--deep); font: 700 clamp(1.6rem, 2.6vw, 2.25rem)/1.2 var(--font-display); letter-spacing: -0.02em; }
-.hm-strain p { margin-top: 12px; }
-.hm-strain ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.hm-strain li { border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 99px; padding: 6px 14px; font-size: 13.5px; font-weight: 600; transition: background-color .25s, color .25s, border-color .25s; }
-.hm-strain ul li:hover { background: var(--deep); border-color: var(--deep); color: var(--paper); }
-/* subtilis: wide photo with a panel laid over its edge */
-.hm-s1 { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
-.hm-s1 figure { grid-column: 1 / 9; grid-row: 1; height: 540px; border-radius: 18px; }
-.hm-s1 > div { grid-column: 7 / 13; grid-row: 1; z-index: 1; border-radius: 18px; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(14px); padding: 44px; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -40px color-mix(in srgb, var(--deep) 70%, transparent); transition: translate .45s; }
-.hm-s1:hover > div { translate: -10px 0; }
-/* licheniformis: round window */
-.hm-s2 { grid-column: span 5; align-content: start; justify-items: center; text-align: center; padding-top: 24px; }
-.hm-s2 figure { width: min(100%, 380px); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 10px var(--mist), 0 0 0 11px var(--accent), 0 40px 60px -36px color-mix(in srgb, var(--deep) 80%, transparent); transition: box-shadow .5s; }
-.hm-s2:hover figure { box-shadow: 0 0 0 16px var(--mist), 0 0 0 17px var(--accent), 0 50px 70px -36px color-mix(in srgb, var(--deep) 90%, transparent); }
-.hm-s2 > div { display: flex; flex-direction: column; align-items: center; margin-top: 32px; }
-.hm-s2 ul { justify-content: center; }
-/* coagulans: burgundy card with an arched photo */
-.hm-s3 { grid-column: span 7; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px; align-items: center; border-radius: 18px; background: linear-gradient(150deg, var(--deep), var(--night)); color: var(--cream); padding: 36px; box-shadow: 0 40px 60px -40px color-mix(in srgb, var(--deep) 90%, transparent); }
-.hm-s3 figure { order: 2; height: 100%; min-height: 440px; border-radius: 999px 999px 10px 10px; }
-.hm .hm-s3 h3 { color: var(--paper); }
-.hm-s3 ul li:hover { background: var(--glow); border-color: var(--glow); color: var(--night); }
-/* amyloliquefaciens: full photograph, glass caption */
-.hm-s4 { grid-column: 1 / -1; min-height: 560px; align-items: center; justify-items: end; overflow: hidden; border-radius: 18px; padding: 32px; color: var(--cream); }
-.hm-s4 figure { position: absolute; inset: 0; }
-.hm-s4 > div { width: min(100%, 480px); border: 1px solid color-mix(in srgb, var(--glow) 45%, transparent); border-radius: 14px; background: color-mix(in srgb, var(--night) 80%, transparent); backdrop-filter: blur(16px); padding: 36px; }
-.hm .hm-s4 h3 { color: var(--paper); font-size: clamp(1.5rem, 2.3vw, 2rem); }
-.hm-s4 ul li:hover { background: var(--glow); border-color: var(--glow); color: var(--night); }
-.hm-strain-note { margin-top: 24px; font-size: 13px; opacity: .7; }
+/* ---------- 8. strains: the cards themselves are styled in components/home/deck.css ---------- */
+.hm-strains { background: var(--cream); padding-block: 128px 96px; }
+.hm-strain-note { margin-top: 24px; font-size: 13px; text-align: center; opacity: .75; }
 .hm-strains .btn { display: flex; width: fit-content; margin: 32px auto 0; }
 
 /* ---------- motion ---------- */
@@ -231,20 +162,8 @@
   .hm-rotor > span { animation: hm-up .7s cubic-bezier(.2, .7, .2, 1) backwards, hm-shimmer 6s linear .7s infinite; }
   .hm-hero-copy > p, .hm-btns { animation: hm-rise .8s ease-out .55s backwards; }
   .hm-btns { animation-delay: .75s; }
-  .mc-ring { stroke-dasharray: 1; animation: mc-draw 1.6s cubic-bezier(.65, 0, .25, 1) .2s backwards; }
-  .mc-wheel { animation: mc-turn 90s linear infinite; }
-  .mc-orbit { animation: mc-turn 60s linear infinite reverse; }
-  .mc-molecule { animation: mc-in .9s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * .07s + .5s) backwards, mc-breathe 5s ease-in-out calc(var(--i) * -.42s) infinite alternate; }
-  .mc-core { animation: mc-pulse 4s ease-in-out infinite alternate; }
-  .mc-dust { animation: mc-float 7s ease-in-out calc(var(--i) * -.9s) infinite alternate; }
   .hm-swim { animation: hm-swim 7s ease-in-out infinite alternate; }
   .hm-flagella { animation: hm-beat .9s ease-in-out infinite alternate; }
-  .hm-jiggle { animation: hm-jiggle 3s ease-in-out infinite alternate; }
-  .hm-bubble { animation: hm-swim 6s ease-in-out infinite alternate; }
-  .hm-wave { animation: hm-wave 9s ease-in-out infinite alternate; }
-  .hm-breathe { animation: hm-breathe 4s ease-in-out infinite alternate; }
-  .hm-halo { animation: hm-dash 6s linear infinite; }
-  .hm-scene [data-label] { animation: hm-fade 1s ease-out .5s backwards; }
   @supports (animation-timeline: view()) {
     .hm-who figure img { animation: hm-drift linear both; animation-timeline: view(); }
   }
@@ -254,22 +173,11 @@
   .hm *, .hm *::after { transition: none !important; }
 }
 @keyframes hm-shimmer { to { background-position: -220% 0; } }
-@keyframes mc-draw { from { stroke-dashoffset: 1; } }
-@keyframes mc-turn { to { transform: rotate(360deg); } }
-@keyframes mc-in { from { opacity: 0; translate: 0 60px; } }
-@keyframes mc-breathe { from { transform: translateY(-5px); } to { transform: translateY(9px); } }
-@keyframes mc-pulse { from { opacity: .65; } to { opacity: 1; } }
-@keyframes mc-float { from { transform: translate(-8px, -12px); } to { transform: translate(8px, 12px); } }
 @keyframes hm-up { from { transform: translateY(110%); } }
 @keyframes hm-rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes hm-swim { from { transform: translate(-7px, -10px) rotate(-4deg); } to { transform: translate(9px, 12px) rotate(5deg); } }
 @keyframes hm-beat { from { transform: scaleY(.85); } to { transform: scaleY(1.15); } }
-@keyframes hm-jiggle { from { transform: translate(-2px, -3px) rotate(-8deg); } to { transform: translate(2px, 3px) rotate(8deg); } }
 @keyframes hm-drift { from { transform: translateY(-6%) scale(1.14); } to { transform: translateY(6%) scale(1.14); } }
-@keyframes hm-wave { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
-@keyframes hm-breathe { from { transform: scale(1, 1); } to { transform: scale(1.03, .95); } }
-@keyframes hm-fade { from { opacity: 0; } }
-@keyframes hm-dash { to { stroke-dashoffset: -60; } }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1100px) {
@@ -280,17 +188,6 @@
   .hm-prod { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-pillar-grid { grid-template-columns: minmax(0, 1fr); }
   .hm-pillar:nth-child(1) { grid-row: auto; }
-  .hm-s2, .hm-s3 { grid-column: 1 / -1; }
-}
-/* narrow or short screens: no pinning; each step carries its own picture */
-@media (max-width: 900px), (max-height: 560px) {
-  .hm-how { display: block; }
-  .hm-lens { display: none; }
-  .hm-how-steps { padding-block: 32px 56px; }
-  .hm-how-steps > li { min-height: 0; padding-bottom: 24px; }
-  .hm-how-steps > li:not([data-active]) > div { opacity: 1; }
-  .hm-how-steps > li > div { translate: none; border-color: color-mix(in srgb, var(--glow) 40%, transparent); background: color-mix(in srgb, var(--paper) 6%, transparent); padding: 20px; }
-  .hm-still { display: block; overflow: hidden; margin-top: 20px; max-width: 640px; border-radius: 14px; }
 }
 @media (max-width: 900px) {
   .hm-pillars, .hm-who, .hm-why, .hm-industries, .hm-strains { padding-block: 72px; }
@@ -298,7 +195,7 @@
   .hm-science { padding-top: 72px; }
   .hm-hero { min-height: 0; padding-block: 28px 88px; }
   .hm-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .hm-visual { order: -1; width: min(72%, 360px); }
+  .hm-visual { order: -1; width: min(86%, 400px); min-width: 0; margin-bottom: 28px; }
   .hm-hero h1 { font-size: min(3rem, 9.2vw); }
   .hm-pillar-grid { margin-top: 40px; gap: 48px; }
   .hm-who-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -311,14 +208,6 @@
   .hm-why-4 { border-radius: 24px; padding: 24px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .hm-why-4 svg { width: 88px; height: 88px; padding: 22px; }
   .hm-why-4 b { right: 20px; }
-  .hm-s1 { grid-template-columns: minmax(0, 1fr); }
-  .hm-s1 figure { grid-column: 1; height: 320px; }
-  .hm-s1 > div { grid-column: 1; grid-row: 2; margin: -48px 14px 0; padding: 28px 22px; }
-  .hm-s1:hover > div { translate: none; }
-  .hm-s3 { grid-template-columns: minmax(0, 1fr); padding: 20px; }
-  .hm-s3 figure { order: -1; min-height: 320px; }
-  .hm-s4 { min-height: 0; padding: 260px 12px 12px; }
-  .hm-s4 > div { padding: 24px 20px; }
 }
 @media (max-width: 640px) {
   .hm-ind, .hm-prod { grid-template-columns: minmax(0, 1fr); }
@@ -334,14 +223,3 @@
 @media (max-width: 560px) {
   .hm-btns .btn { flex: 1 1 100%; }
 }
-
-
-/* ---------- hero motion: slow zoom and gold particles (the pause button stops both) ---------- */
-.hm-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.hm-particles i { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%; background: var(--glow); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--glow) 70%, transparent); opacity: .35; }
-@media (prefers-reduced-motion: no-preference) {
-  .hm-particles i { animation: hm-dust var(--t) linear var(--d) infinite; }
-  .hm-visual { animation: hm-zoom 16s ease-in-out infinite alternate; }
-}
-@keyframes hm-dust { from { translate: 0 40px; opacity: 0; } 20%, 75% { opacity: .75; } to { translate: 24px -120px; opacity: 0; } }
-@keyframes hm-zoom { to { scale: 1.08; } }
