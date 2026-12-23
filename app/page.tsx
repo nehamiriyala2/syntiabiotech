@@ -56,7 +56,7 @@ export default function Home() {
             <h2 id="hm-who-title">Innovating nature, empowering industries</h2>
             <p>Synthia Biotech Private Limited specializes in manufacturing novel bio-based products and technologies in agriculture, aquaculture, and animal health and nutrition.</p>
             <p>Our key focus is the bioconversion of readily renewable materials into bio-based chemicals.</p>
-            <Link href="/about/" className="btn hm-btn-orange">About the company</Link>
+            <Link href="/about/" className="btn">About the company</Link>
           </div>
         </div>
       </section>

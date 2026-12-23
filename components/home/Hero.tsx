@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import Cell from './Cell';
 
 // Phones get a portrait cut. Visitors who ask for reduced motion match no source, so
 // nothing downloads and the still poster stays.
@@ -56,16 +55,6 @@ export default function Hero() {
         </video>
       </div>
 
-      <svg className="hm-microbes" viewBox="0 0 520 620" data-paused={!playing || undefined} aria-hidden>
-        {[
-          [300, 120, -28, 1.35, 'central'], [150, 300, 18, 0.9], [370, 360, 52, 1.6, 'end'], [210, 520, -12, 1.1], [440, 540, 30, 0.7],
-        ].map(([x, y, a, s, spore], i) => (
-          <g key={i} transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}>
-            <g className="hm-swim" style={{ animationDelay: `${i * -2.3}s` }}><Cell spore={spore as 'central' | 'end' | undefined} /></g>
-          </g>
-        ))}
-      </svg>
-
       <div className="hm-wrap">
         <div className="hm-hero-copy">
           <h1 id="hero-title">
@@ -76,13 +65,13 @@ export default function Hero() {
           </h1>
           <p>Harnessing the power of microbial innovation to develop cutting-edge solutions for agriculture, aquaculture, animal nutrition, wastewater treatment and food industry.</p>
           <div className="hm-btns">
-            <Link href="/products/" className="btn hm-btn-orange">Explore Products</Link>
-            <Link href="/contact/" className="btn hm-btn-line">Talk to Us</Link>
+            <Link href="/products/" className="btn">Explore Products</Link>
+            <Link href="/contact/" className="btn btn-ghost">Talk to Us</Link>
           </div>
         </div>
       </div>
 
-      <p className="hm-hero-note">Footage and cell drawings are illustrative</p>
+      <p className="hm-hero-note">Footage is illustrative</p>
       <button type="button" className="hm-pause" onClick={toggle} aria-label={playing ? 'Pause background motion' : 'Play background motion'}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden>
           <path d={playing ? 'M7 5h3.5v14H7zM13.500 5H17v14h-3.500z' : 'M8 5l11 7-11 7z'} />

@@ -39,14 +39,6 @@ These are illustrative photos, not Synthia Biotech's facilities, staff or produc
 
 ## Home background video
 
-Stock footage from Pexels, free to use under the Pexels license (https://www.pexels.com/license/). Downloaded 2026-12-23, trimmed, cropped, joined with crossfades and compressed into `public/video/`. It is illustrative and does not show Synthia Biotech's facilities, staff or products.
-
-| Order | Shot | Source |
-|---|---|---|
-| 1 | Crop fields from the air | https://www.pexels.com/video/36796034/ |
-| 2 | Fish farm ponds | https://www.pexels.com/video/28751705/ |
-| 3 | Cattle feeding | https://www.pexels.com/video/19220545/ |
-| 4 | Water treatment plant | https://www.pexels.com/video/27114635/ |
-| 5 | Microscope | https://www.pexels.com/video/4114797/ |
+Stock footage from Pexels, free to use under the Pexels license (https://www.pexels.com/license/): https://www.pexels.com/video/pattern-abstract-slow-motion-colours-3995333/ (macro of coloured liquids). Downloaded 2026-12-23; the 52-72s passage was looped with a crossfade, colour-graded to the logo's reds and golds, cropped and compressed into `public/video/`. It is abstract and illustrative: it does not show bacteria or Synthia Biotech's work.
 
 The posters (`hero-poster*.webp`) are the first frame of that loop.

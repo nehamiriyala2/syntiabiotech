@@ -38,7 +38,7 @@ export function Strip({ title = 'Tell us what you need to solve' }: { title?: st
             {' · '}<a href={`mailto:${CONTACT.email}`} className="break-all">{CONTACT.email}</a>
           </p>
         </div>
-        <Link href="/contact/" className="btn btn-invert">Get in Touch</Link>
+        <Link href="/contact/" className="btn">Get in Touch</Link>
       </div>
     </section>
   );
