@@ -15,18 +15,6 @@ import { useEffect } from 'react';
 export default function Reveal() {
   const path = usePathname();
 
-  // the light on glass buttons follows the pointer
-  useEffect(() => {
-    const light = (e: PointerEvent) => {
-      const el = (e.target as Element).closest<HTMLElement>('.btn');
-      if (!el) return;
-      const box = el.getBoundingClientRect();
-      el.style.setProperty('--x', `${e.clientX - box.left}px`);
-      el.style.setProperty('--y', `${e.clientY - box.top}px`);
-    };
-    addEventListener('pointermove', light, { passive: true });
-    return () => removeEventListener('pointermove', light);
-  }, []);
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

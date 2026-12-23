@@ -11,7 +11,7 @@
 /* ---------- hero ---------- */
 .ct-hero { background: var(--mist); padding-block: 72px 112px; }
 .ct-hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px; align-items: center; }
-.ct-hero h1 { font-size: clamp(2.75rem, 6.5vw, 5.75rem); line-height: .98; letter-spacing: -0.045em; }
+.ct-hero h1 { font-size: var(--h1-size); line-height: .98; letter-spacing: -0.045em; }
 .ct-hero h1::after { content: ''; display: block; width: 96px; height: 4px; margin-top: 32px; background: var(--accent); }
 .ct-hero p { max-width: 32rem; margin-top: 32px; font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.65; }
 .ct-visual { position: relative; aspect-ratio: 3 / 2; width: 100%; }
@@ -26,7 +26,7 @@
 .ct-micelle { position: absolute; z-index: -1; top: -150px; left: -190px; width: 620px; fill: none; stroke: var(--glow); stroke-width: 1; opacity: .16; pointer-events: none; }
 .ct-spin { animation: ct-spin 120s linear infinite; }
 @keyframes ct-spin { to { rotate: 360deg; } }
-.ct .ct-intro h2 { color: var(--mist); font-size: clamp(3rem, 5.6vw, 5rem); line-height: 1; letter-spacing: -0.045em; }
+.ct .ct-intro h2 { color: var(--mist); font-size: var(--h2-size); line-height: 1; letter-spacing: -0.045em; }
 .ct-intro h2 em { display: block; width: fit-content; padding: 0 .06em .08em 0; font-style: italic; font-weight: 600; background: var(--metal); background-clip: text; color: transparent; }
 .ct-intro > p { max-width: 27rem; margin-top: 20px; font-size: 1.15rem; line-height: 1.7; color: var(--cream); }
 .ct-details { margin-top: 36px; font-style: normal; }
@@ -52,7 +52,8 @@
 .ct-error { margin-top: 8px; color: var(--brand); font: 600 14px/1.4 var(--font-sans); }
 .ct-error::before { content: '! '; font-weight: 800; }
 .ct-about { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--accent); border-radius: 10px; padding: 6px 6px 6px 18px; font-weight: 600; }
-.ct-about button { min-height: 40px; padding-inline: 12px; color: var(--brand); font-weight: 700; cursor: pointer; }
+.ct-about button { min-height: 40px; padding-inline: 18px; border: 1.5px solid var(--brand); border-radius: 999px; color: var(--brand); font-weight: 700; cursor: pointer; transition: background-color .25s, color .25s; }
+.ct-about button:hover { background: var(--brand); color: #fff; }
 .ct-note { border: 1px solid var(--accent); border-radius: 10px; background: var(--mist); padding: 16px; }
 .ct-form [role='status']:empty { margin-top: -24px; }
 .ct-form .ct-submit { width: 100%; }
