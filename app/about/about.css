@@ -85,10 +85,11 @@
   li[data-on] .sc-leaf { animation: abh-unfurl 1s cubic-bezier(.2, .8, .2, 1) .9s backwards; }
   li[data-on] .sc-leaf-b { animation-delay: 1.2s; }
   li[data-on] .sc-seed { animation: abh-rise .6s ease-out calc(var(--i) * .15s + .3s) backwards; }
-  li[data-on] .sc-half { animation: abh-divide 3.2s cubic-bezier(.6, 0, .3, 1) .4s both; }
-  li[data-on] .sc-drift { animation: abh-drift 2.6s ease-in-out calc(var(--i) * -.7s) infinite alternate; }
-  li[data-on] .sc-blades { animation: abh-stir .9s linear infinite; }
-  li[data-on] .sc-bubble { animation: abh-bubble 2.2s ease-in calc(var(--i) * -.33s) infinite; }
+  /* the living parts never stop, lit or not */
+  .sc-half { animation: abh-divide 3.2s cubic-bezier(.6, 0, .3, 1) infinite alternate; }
+  .sc-drift { animation: abh-drift 2.6s ease-in-out calc(var(--i) * -.7s) infinite alternate; }
+  .sc-blades { animation: abh-stir .9s linear infinite; }
+  .sc-bubble { animation: abh-bubble 2.2s ease-in calc(var(--i) * -.33s) infinite; }
   li[data-on] .sc-broth { animation: abh-fill 1.2s ease-out backwards; }
   @supports (animation-timeline: scroll()) {
     .abh-copy { animation: abh-leave linear both; animation-timeline: scroll(); animation-range: 0 90vh; }

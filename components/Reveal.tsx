@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 /**
  * The site's one scroll-reveal: page headings rise into place, pictures fade in softly,
  * [data-reveal] ("up", "mask", "line" or "words") elements animate, and [data-parallax] drifts.
- * Nothing is ever hidden by CSS: an element is animated only at the moment it scrolls into view,
+ * Nothing is ever hidden by CSS: only this script holds or animates an element,
  * so if this script fails the page is simply static.
  */
 export default function Reveal() {
@@ -86,12 +86,63 @@ export default function Reveal() {
         );
       }
     });
-    // Only what is still below the screen; what is already visible stays as it is.
     // Pinned picture stacks run their own transitions, so they are left alone.
-    document.querySelectorAll('[data-reveal], main h2, main img').forEach((el) => {
-      if (!el.hasAttribute('data-reveal') && el.closest('.ab-stage, .ab-frame, .ab-rail, .hm-deck, [data-reveal]')) return;
-      if (el.getBoundingClientRect().top > innerHeight) { io.observe(el); near.observe(el); }
+    const targets = [...document.querySelectorAll<HTMLElement>('[data-reveal], main h2, main img')]
+      .filter((el) => el.hasAttribute('data-reveal') || !el.closest('.ab-stage, .ab-frame, .ab-rail, .hm-deck, [data-reveal]'));
+
+    // About replays its reveals in both scroll directions, including after a refresh part-way down.
+    // Each element is held on its first frame, played when well inside the screen, and rewound
+    // only after it has left the screen altogether, so nothing blinks while it is being read.
+    const held = new Map<Element, Animation>();
+    let order = 0;
+    const enter = new IntersectionObserver((entries) => {
+      order = 0;
+      for (const e of entries) {
+        const anim = held.get(e.target);
+        if (!e.isIntersecting || !anim || anim.playState !== 'paused') continue;
+        anim.effect?.updateTiming({ delay: order++ * 90 });
+        const wait = loaded(e.target);
+        if (wait) wait.then(() => anim.play());
+        else anim.play();
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    const leave = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const anim = held.get(e.target);
+        if (e.isIntersecting || !anim) continue;
+        anim.pause();
+        anim.currentTime = 0;
+      }
     });
+
+    if (document.querySelector('main.ab')) {
+      for (const el of targets) {
+        const kind = el.dataset.reveal;
+        // A fully clipped element never counts as "in view", so the mask clips the picture
+        // inside the frame, while the frame itself is what is watched.
+        const moving = kind === 'mask' ? el.querySelector('img') ?? el : el;
+        const frames: Keyframe[] = kind === 'mask' ? [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }]
+          : el.tagName === 'IMG' ? [{ opacity: 0, scale: '1.05' }, { opacity: 1, scale: '1' }]
+          : [{ opacity: 0, translate: '0 32px' }, { opacity: 1, translate: '0 0' }];
+        const anim = moving.animate(frames, { duration: kind === 'mask' || el.tagName === 'IMG' ? 1000 : 750, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        // what is already on screen stays as it is, so nothing flashes
+        const box = el.getBoundingClientRect();
+        if (box.bottom > 0 && box.top < innerHeight) anim.finish();
+        else { anim.pause(); anim.currentTime = 0; }
+        held.set(el, anim);
+        enter.observe(el);
+        leave.observe(el);
+        near.observe(el);
+      }
+    } else {
+      // Elsewhere each reveal plays once, for what is still below the screen.
+      targets.forEach((el) => {
+        if (el.getBoundingClientRect().top > innerHeight) { io.observe(el); near.observe(el); }
+      });
+    }
+    // never print a held, invisible block
+    const showAll = () => held.forEach((a) => a.finish());
+    addEventListener('beforeprint', showAll);
 
     const layers = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
     const wide = matchMedia('(min-width: 801px)');
@@ -104,6 +155,10 @@ export default function Reveal() {
     return () => {
       io.disconnect();
       near.disconnect();
+      enter.disconnect();
+      leave.disconnect();
+      held.forEach((a) => a.cancel());
+      removeEventListener('beforeprint', showAll);
       removeEventListener('scroll', move);
     };
   }, [path]);
