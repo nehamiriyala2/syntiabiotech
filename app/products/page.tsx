@@ -22,8 +22,15 @@ export default function Products() {
         line="High-performance microbial solutions developed to address critical challenges in multiple industries." />
 
       <nav aria-label="On this page" className="jump">
+        <ul className="wrap jump-cards">
+          {CATEGORIES.map((c) => (
+            <li key={c.id}>
+              <a href={`#${c.id}`}><img src={`/images/cat-${c.id}.webp`} alt="" />{c.name}</a>
+            </li>
+          ))}
+        </ul>
         <ul className="wrap">
-          {[...CATEGORIES.map((c) => [c.id, c.name]), ['enzyme-applications', 'Enzyme applications'], ['wastewater', 'Wastewater treatment']].map(([id, name]) => (
+          {[['enzyme-applications', 'Enzyme applications'], ['wastewater', 'Wastewater treatment']].map(([id, name]) => (
             <li key={id}><a href={`#${id}`}>{name}</a></li>
           ))}
         </ul>

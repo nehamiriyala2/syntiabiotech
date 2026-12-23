@@ -27,8 +27,10 @@ export default function Steps() {
 
   // how far the pinned panel has travelled through its track
   const measure = () => {
-    const el = track.current!;
-    const pin = el.firstElementChild as HTMLElement;
+    const el = track.current;
+    // the page can be left (or reloaded by the dev server) with a scroll update still queued
+    const pin = el?.firstElementChild as HTMLElement | null | undefined;
+    if (!el || !pin) return null;
     const style = getComputedStyle(pin);
     const range = style.position === 'sticky' ? el.offsetHeight - pin.offsetHeight : 0;
     const start = el.getBoundingClientRect().top - (parseFloat(style.top) || 0);
@@ -39,8 +41,9 @@ export default function Steps() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const { el, range, start } = measure();
-      if (range <= 0) return;
+      const m = measure();
+      if (!m || m.range <= 0) return;
+      const { el, range, start } = m;
       const p = Math.min(1, Math.max(0, -start / range));
       el.style.setProperty('--p', p.toFixed(4));
       setStep(Math.min(STAGES.length - 1, Math.floor(p * STAGES.length)));
@@ -57,8 +60,9 @@ export default function Steps() {
   }, []);
 
   const go = (i: number) => {
-    const { range, start } = measure();
-    if (range <= 0) return setStep(i);
+    const m = measure();
+    if (!m || m.range <= 0) return setStep(i);
+    const { range, start } = m;
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     scrollTo({ top: scrollY + start + (range * (i + 0.5)) / STAGES.length, behavior: smooth ? 'smooth' : 'instant' });
   };

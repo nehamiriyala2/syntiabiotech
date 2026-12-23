@@ -161,6 +161,15 @@ main > :first-child { border-top: var(--header) solid transparent; }
 .jump ul { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 16px; }
 .jump a { display: block; border: 1.5px solid color-mix(in srgb, var(--brand) 45%, transparent); border-radius: 999px; padding: 12.5px 20px; color: var(--brand); font: 700 14.5px var(--font-display); transition: background-color .25s, color .25s, border-color .25s, transform .25s; }
 .jump a:hover { border-color: var(--brand); background: var(--brand); color: #fff; transform: translateY(-2px); }
+/* Products: one card for each category; the one that was chosen (the address's #id) is marked */
+.jump .jump-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; padding-block: 24px 0; }
+.jump .jump-cards a { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 10px 10px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 600 18px/1.3 var(--font-display); text-align: center; overflow-wrap: anywhere; }
+.jump .jump-cards img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.jump .jump-cards a:hover { border-color: color-mix(in srgb, var(--brand) 45%, white); }
+.jump:has(~ #probiotics:target) a[href='#probiotics'], .jump:has(~ #bio-inputs:target) a[href='#bio-inputs'], .jump:has(~ #aquaculture:target) a[href='#aquaculture'], .jump:has(~ #enzymes:target) a[href='#enzymes'] { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 7%, white); }
+@media (max-width: 900px) { .jump .jump-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@media (prefers-reduced-motion: no-preference) { html:has(.jump-cards) { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { .jump a { transition: none; } .jump a:hover { transform: none; } }
 
 .timeline { position: relative; max-width: 40rem; }
 .timeline-line { position: absolute; top: 8px; bottom: 8px; left: 11px; width: 2px; background: var(--accent); transform-origin: top; }

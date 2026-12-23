@@ -118,7 +118,6 @@
 
 /* ---------- 6. products: metallic gold showroom ---------- */
 .hm-products { position: relative; isolation: isolate; overflow: hidden; padding-block: 128px 168px; color: var(--ink); background: var(--mist); }
-.hm-products::before { content: ''; position: absolute; z-index: -1; width: 900px; height: 900px; right: -320px; top: -420px; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 38px, color-mix(in srgb, var(--deep) 14%, transparent) 39px 40px); }
 .hm .hm-products .hm-words em { color: var(--brand); }
 .hm-prod { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 64px; align-items: start; }
 .hm-prod > li:nth-child(even) { margin-top: 56px; }
