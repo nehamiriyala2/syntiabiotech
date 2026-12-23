@@ -22,16 +22,15 @@
 
 /* ---------- 1. hero ---------- */
 .hm-hero { position: relative; display: flex; align-items: center; overflow: hidden; min-height: max(620px, calc(100svh - var(--header))); padding-block: 56px 88px; color: var(--paper);
-  background: radial-gradient(60% 80% at 76% 46%, color-mix(in srgb, var(--brand) 50%, transparent), transparent 70%), radial-gradient(50% 60% at 8% 100%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%), linear-gradient(135deg, var(--night), var(--deep) 60%, var(--night)); }
+  background: radial-gradient(60% 80% at 76% 46%, color-mix(in srgb, var(--wine-warm) 55%, transparent), transparent 70%), radial-gradient(50% 60% at 8% 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%), linear-gradient(135deg, var(--brand), var(--wine) 58%, var(--wine-warm)); }
 .hm-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
 .hm-hero h1 { font-size: clamp(2.6rem, 4.7vw, 4.25rem); line-height: 1.07; letter-spacing: -0.04em; }
 .hm-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
 .hm-word > span { display: inline-block; }
 .hm-rotor { display: block; overflow: hidden; min-height: 1.3em; margin-top: .08em; font-size: .9em; }
 .hm-rotor > span { display: inline-block; padding: 0 .12em .2em 0; font-style: italic; background: linear-gradient(100deg, var(--glow), color-mix(in srgb, var(--gold) 20%, var(--cream)) 40%, var(--accent) 60%, var(--glow)) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hm-hero-copy > p { position: relative; max-width: 34rem; margin: 22px 0 34px; padding-top: 22px; font-size: clamp(1.05rem, 1.3vw, 1.15rem); line-height: 1.75; color: var(--cream); }
+.hm-hero-copy > p { position: relative; max-width: 34rem; margin-top: 22px; padding-top: 22px; font-size: clamp(1.05rem, 1.3vw, 1.15rem); line-height: 1.75; color: var(--cream); }
 .hm-hero-copy > p::before { content: ''; position: absolute; left: 0; top: 0; width: 72px; height: 2px; background: var(--metal); }
-.hm-btns { display: flex; flex-wrap: wrap; gap: 14px; }
 .hm-visual { justify-self: center; width: min(100%, 560px, calc(100svh - var(--header) - 100px)); min-width: min(100%, 420px); aspect-ratio: 1; }
 /* an uneven window onto the culture, with a gold line set off from it */
 .hm-visual { position: relative; }
@@ -95,14 +94,14 @@
 
 /* ---------- 5. why: an editorial spread, each point composed differently ---------- */
 .hm-why { position: relative; isolation: isolate; color: var(--cream); padding-block: 128px;
-  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--glow) 9%, transparent) 0 1px, transparent 1px 12.5%), linear-gradient(200deg, var(--brand-dark), var(--deep) 45%, var(--night)); }
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--glow) 9%, transparent) 0 1px, transparent 1px 12.5%), linear-gradient(200deg, var(--wine), var(--brand) 55%, var(--deep)); }
 .hm .hm-why h2 { color: var(--paper); }
 .hm .hm-why .hm-words em { color: var(--glow); }
 .hm-why ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 24px; margin-top: 72px; }
 .hm-why li { position: relative; }
-.hm-why h3 { color: var(--paper); font-size: clamp(1.4rem, 2.3vw, 2rem); letter-spacing: -0.02em; }
+.hm-why h3 { color: var(--paper); font-size: clamp(1.25rem, 1.9vw, 1.6rem); letter-spacing: -0.02em; }
 .hm-why p { margin-top: 12px; }
-.hm-why b { position: absolute; color: color-mix(in srgb, var(--glow) 20%, transparent); font: italic 700 9rem/1 Georgia, serif; transition: color .4s, translate .5s; pointer-events: none; }
+.hm-why b { position: absolute; color: color-mix(in srgb, var(--glow) 20%, transparent); font: italic 700 8rem/1 Georgia, serif; transition: color .4s, translate .5s; pointer-events: none; }
 .hm-why li:hover b { color: color-mix(in srgb, var(--glow) 42%, transparent); translate: 8px -6px; }
 .hm-why svg { width: 56px; height: 56px; color: var(--glow); transition: rotate .6s cubic-bezier(.2, .7, .2, 1), scale .4s; }
 .hm-why li:hover svg { rotate: -12deg; scale: 1.12; }
@@ -110,10 +109,10 @@
 .hm-why-1 { grid-column: 1 / 8; padding: 32px 0 8px 72px; }
 .hm-why-1 b { left: -6px; top: -30px; }
 .hm-why-1 svg { margin-bottom: 24px; }
-.hm-why-1 h3 { font-size: clamp(2rem, 3.8vw, 3.25rem); }
-.hm-why-1 p { max-width: 26rem; font: italic 1.3rem/1.6 Georgia, serif; }
+.hm-why-1 h3 { font-size: clamp(1.5rem, 2.5vw, 2.125rem); }
+.hm-why-1 p { max-width: 26rem; font: italic 1.15rem/1.65 Georgia, serif; }
 /* ii: an ivory arch */
-.hm-why-2 { grid-column: 9 / 13; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 999px 999px 16px 16px; background: var(--mist); color: var(--ink); padding: 88px 36px 56px; box-shadow: 0 0 0 8px color-mix(in srgb, var(--paper) 8%, transparent), 0 40px 60px -30px #000; }
+.hm-why-2 { grid-column: 9 / 13; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 999px 999px 16px 16px; background: var(--mist); color: var(--ink); padding: 88px 36px 56px; box-shadow: 0 0 0 8px color-mix(in srgb, var(--paper) 8%, transparent), 0 40px 60px -30px color-mix(in srgb, var(--deep) 90%, black); }
 .hm-why-2::before { content: ''; position: absolute; inset: 14px; border: 1px solid var(--accent); border-radius: inherit; pointer-events: none; }
 .hm-why-2 b { position: static; color: var(--accent); font-size: 3rem; }
 .hm-why-2:hover b { color: var(--accent); translate: none; }
@@ -160,8 +159,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .hm-word > span { animation: hm-up .8s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * .12s + .1s) backwards; }
   .hm-rotor > span { animation: hm-up .7s cubic-bezier(.2, .7, .2, 1) backwards, hm-shimmer 6s linear .7s infinite; }
-  .hm-hero-copy > p, .hm-btns { animation: hm-rise .8s ease-out .55s backwards; }
-  .hm-btns { animation-delay: .75s; }
+  .hm-hero-copy > p { animation: hm-rise .8s ease-out .55s backwards; }
   .hm-swim { animation: hm-swim 7s ease-in-out infinite alternate; }
   .hm-flagella { animation: hm-beat .9s ease-in-out infinite alternate; }
   @supports (animation-timeline: view()) {
@@ -219,7 +217,4 @@
   .hm-pillar:nth-child(3) figure { aspect-ratio: 4 / 3; }
   .hm-pillar:nth-child(1) figure img { position: absolute; }
   .hm-pillar:nth-child(n) > div { margin: -48px 12px 0; }
-}
-@media (max-width: 560px) {
-  .hm-btns .btn { flex: 1 1 100%; }
 }

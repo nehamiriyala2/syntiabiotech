@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: 'Synthia Biotech' },
 };
 
-export const viewport: Viewport = { themeColor: '#23070a' };
+export const viewport: Viewport = { themeColor: '#6c2a37' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

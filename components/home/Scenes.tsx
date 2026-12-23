@@ -15,8 +15,8 @@ export function Defs() {
   return (
     <svg width="0" height="0" aria-hidden className="bw-defs">
       <defs>
-        <linearGradient id="bw-air" x1="0" y1="0" x2="0" y2="1">{stops([[0, '#1d0509'], [1, '#6a1520']])}</linearGradient>
-        <linearGradient id="bw-water" x1="0" y1="0" x2="0" y2="1">{stops([[0, '#6e1722'], [0.45, '#4a0d15'], [1, '#1b0407']])}</linearGradient>
+        <linearGradient id="bw-air" x1="0" y1="0" x2="0" y2="1">{stops([[0, '#3a1019'], [1, '#7a2733']])}</linearGradient>
+        <linearGradient id="bw-water" x1="0" y1="0" x2="0" y2="1">{stops([[0, '#80303b'], [0.45, '#641c28'], [1, '#3a1019']])}</linearGradient>
         <linearGradient id="bw-oil" x1="0" y1="0" x2="1" y2="1">{stops([[0, '#fbe9a9'], [0.3, '#dcb858'], [0.6, '#c7a34a'], [1, '#7a5a16']])}</linearGradient>
         <linearGradient id="bw-oil-deep" x1="0" y1="0" x2="0" y2="1">{stops([[0, '#8a6718'], [0.75, '#c7a34a'], [1, '#ecd27f']])}</linearGradient>
         <radialGradient id="bw-drop" cx="35%" cy="30%" r="75%">{stops([[0, '#fff3bf'], [0.35, '#e0bd5c'], [0.8, '#a98427'], [1, '#6f5213']])}</radialGradient>

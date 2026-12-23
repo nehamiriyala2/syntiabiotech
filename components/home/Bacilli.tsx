@@ -51,9 +51,9 @@ export default function Bacilli({ paused }: { paused: boolean }) {
     if (!ctx) return;
 
     const css = getComputedStyle(document.documentElement);
-    const wine = hex(css.getPropertyValue('--maroon'), '#7a0e19');
-    const gold = hex(css.getPropertyValue('--gold'), '#c29a3d');
-    const ivory = hex(css.getPropertyValue('--cream'), '#f6ebd5');
+    const wine = hex(css.getPropertyValue('--maroon'), '#641c28');
+    const gold = hex(css.getPropertyValue('--gold'), '#c7a34a');
+    const ivory = hex(css.getPropertyValue('--cream'), '#faf5e9');
     const black: RGB = [0, 0, 0];
 
     /** One cell body (or two joined ones), painted with shading, grain and highlights. */

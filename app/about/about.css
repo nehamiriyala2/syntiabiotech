@@ -6,10 +6,10 @@
 .ab h2, .ab h3 { text-wrap: balance; }
 .ab-head { margin-bottom: 64px; }
 .ab-head p { max-width: 34rem; margin-top: 20px; font-size: 1.15rem; }
-.ab-dark { position: relative; background: radial-gradient(120% 90% at 80% 0%, var(--deep), var(--night) 65%); color: var(--cream); }
+.ab-dark { position: relative; background: radial-gradient(120% 90% at 80% 0%, var(--wine), var(--brand) 65%); color: var(--cream); }
 
 /* ---------- hero: the name and motto beside three stages that light up in turn ---------- */
-.abh { position: relative; display: flex; align-items: center; overflow: hidden; isolation: isolate; min-height: max(560px, calc(100svh - var(--header))); padding-block: 24px 32px; color: var(--paper); background: linear-gradient(160deg, var(--night), var(--deep) 58%, var(--night)); }
+.abh { position: relative; display: flex; align-items: center; overflow: hidden; isolation: isolate; min-height: max(560px, calc(100svh - var(--header))); padding-block: 24px 32px; color: var(--paper); background: linear-gradient(160deg, var(--brand), var(--wine) 58%, var(--brand)); }
 .abh::before { content: ''; position: absolute; z-index: -1; inset: -20%; background: radial-gradient(30% 38% at 70% 46%, color-mix(in srgb, var(--glow) 20%, transparent), transparent 70%), radial-gradient(34% 40% at 16% 80%, color-mix(in srgb, var(--brand) 55%, transparent), transparent 70%); }
 .abh-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .abh h1 { line-height: .98; letter-spacing: -0.045em; }
@@ -38,12 +38,12 @@
 .abh-wire { stroke: var(--glow); stroke-width: .6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(.65, 0, .25, 1); }
 .abh-links g[data-on] .abh-wire { stroke-dashoffset: 0; }
 
-.abh-lens { position: relative; width: 26cqi; height: 26cqi; padding: 0; border-radius: 50%; cursor: pointer; border: 1px solid color-mix(in srgb, var(--glow) 35%, transparent); background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--brand) 85%, transparent), var(--night) 75%); box-shadow: 0 24px 40px -20px #000; scale: .9; transition: scale .7s cubic-bezier(.2, .7, .2, 1), box-shadow .7s, border-color .7s; }
+.abh-lens { position: relative; width: 26cqi; height: 26cqi; padding: 0; border-radius: 50%; cursor: pointer; border: 1px solid color-mix(in srgb, var(--glow) 35%, transparent); background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--brand) 85%, transparent), var(--night) 75%); box-shadow: 0 24px 40px -20px var(--deep); scale: .9; transition: scale .7s cubic-bezier(.2, .7, .2, 1), box-shadow .7s, border-color .7s; }
 .abh-lens > svg { display: block; width: 100%; height: 100%; }
 .abh-lens > svg:first-child { opacity: .5; transition: opacity .7s; }
 .abh-ring { position: absolute; inset: -7px; width: calc(100% + 14px) !important; height: calc(100% + 14px) !important; rotate: -90deg; fill: none; stroke: var(--glow); stroke-width: 1.2; }
 .abh-ring circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.abh-flow li[data-on] .abh-lens { scale: 1; border-color: var(--glow); box-shadow: 0 0 0 1px color-mix(in srgb, var(--glow) 30%, transparent), 0 0 46px -4px color-mix(in srgb, var(--glow) 45%, transparent), 0 24px 40px -20px #000; }
+.abh-flow li[data-on] .abh-lens { scale: 1; border-color: var(--glow); box-shadow: 0 0 0 1px color-mix(in srgb, var(--glow) 30%, transparent), 0 0 46px -4px color-mix(in srgb, var(--glow) 45%, transparent), 0 24px 40px -20px var(--deep); }
 .abh-flow li[data-on] .abh-lens > svg:first-child { opacity: 1; }
 .abh-flow li[data-on] .abh-ring circle { stroke-dashoffset: 0; }
 

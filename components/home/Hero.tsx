@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState, type CSSProperties } from 'react';
 import Bacilli from './Bacilli';
 
@@ -33,10 +32,6 @@ export default function Hero() {
             </span>
           </h1>
           <p>Harnessing the power of microbial innovation to develop cutting-edge solutions for agriculture, aquaculture, animal nutrition, wastewater treatment and food industry.</p>
-          <div className="hm-btns">
-            <Link href="/products/" className="btn">Explore Products</Link>
-            <Link href="/contact/" className="btn btn-alt">Talk to Us</Link>
-          </div>
         </div>
         <div className="hm-visual">
           <div className="hm-field">

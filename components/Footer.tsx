@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Instagram from '@/components/Instagram';
 import { CONTACT, NAV } from '@/content/site';
 
 export default function Footer() {
@@ -23,7 +24,7 @@ export default function Footer() {
             <div className="foot">
               <h2>Business hours</h2>
               {CONTACT.hours.map(([d, h]) => <p key={d}>{d}: {h}</p>)}
-              <a className="mt-3" href={CONTACT.instagram} target="_blank" rel="noopener">Instagram</a>
+              <div className="mt-4"><Instagram /></div>
             </div>
         </div>
         <p className="legal">© {CONTACT.company}</p>
