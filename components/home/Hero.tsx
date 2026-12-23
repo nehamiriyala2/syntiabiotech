@@ -23,12 +23,6 @@ export default function Hero() {
 
   return (
     <section className="hm-hero" aria-labelledby="hero-title" data-paused={paused || undefined}>
-      {/* decoration: gold dust drifting up; spread by simple arithmetic so server and browser agree */}
-      <div className="hm-particles" aria-hidden>
-        {Array.from({ length: 28 }, (_, i) => (
-          <i key={i} style={{ '--x': `${(i * 37 + 5) % 100}%`, '--y': `${(i * 53 + 11) % 100}%`, '--s': `${3 + (i % 4)}px`, '--t': `${9 + (i % 7)}s`, '--d': `${-((i * 17) % 13)}s` } as CSSProperties} />
-        ))}
-      </div>
       <div className="hm-wrap hm-hero-grid">
         <div className="hm-hero-copy">
           <h1 id="hero-title">
@@ -45,7 +39,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="hm-visual">
-          <Micelle />
+          <Micelle paused={paused} />
         </div>
       </div>
 

@@ -26,6 +26,7 @@
   --ink: color-mix(in srgb, var(--maroon) 24%, black);
   --metal: linear-gradient(115deg, var(--gold), color-mix(in srgb, var(--gold) 40%, var(--cream)) 32%, var(--gold) 52%, color-mix(in srgb, var(--gold) 30%, var(--cream)) 74%, var(--gold));
   --header: 81px;
+  --h2-size: clamp(2rem, 4vw, 3.5rem);   /* one section-heading size on every page */
 }
 
 @theme inline {
@@ -46,30 +47,35 @@ h3 { font-weight: 700; }
 .wrap { width: 100%; max-width: 1248px; margin-inline: auto; padding-inline: 24px; }
 .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
 .band { padding-block: 96px; }
-.mist { background: var(--mist); }
+.mist { background: var(--cream); }
 .band-title, .band-head { margin-bottom: 48px; }
-.page h2 { font-size: clamp(1.75rem, 3.2vw, 2.625rem); letter-spacing: -0.015em; }
+.page h2 { font-size: var(--h2-size); line-height: 1.12; letter-spacing: -0.03em; }
 .page h3 { font-size: 1.25rem; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 /* ---------- buttons: the only button styles on the site ----------
-   Glass pills: .btn primary (burgundy), .btn-alt secondary (ivory glass, for dark backgrounds),
-   .link-btn text, .icon-btn round icon. A warm light follows the pointer (set by Reveal.tsx). */
-.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 52px; padding: 6px 10px 6px 28px; border: 1px solid color-mix(in srgb, var(--glow) 60%, transparent); border-radius: 999px; background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 93%, transparent), color-mix(in srgb, var(--brand-dark) 95%, transparent)); color: var(--paper); font: 700 15px/1.25 var(--font-display); letter-spacing: .02em; cursor: pointer; backdrop-filter: blur(14px) saturate(1.4); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glow) 38%, transparent), inset 0 -12px 18px -8px rgb(0 0 0 / .35), 0 16px 28px -18px color-mix(in srgb, var(--deep) 90%, transparent); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s, border-color .35s; }
-/* the glass sheen and the moving light */
-.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(130px circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--glow) 50%, transparent), transparent 65%); opacity: 0; transition: opacity .35s; }
-.btn::after, .link-btn::after { content: ''; flex: none; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='17' cy='17' r='16' stroke-opacity='.45'/%3E%3Cpath d='M11 17h12M18.500 12l5 5-5 5' stroke-width='1.7'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+   One shape and size. The colours follow the ground the button sits on:
+   on ivory, primary is solid burgundy and .btn-alt is ivory glass;
+   on burgundy (the list further down), primary is solid gold and .btn-alt is gold-edged glass.
+   A light follows the pointer (set by Reveal.tsx) and the arrow slides on hover. */
+.btn { --edge: var(--accent); position: relative; isolation: isolate; overflow: hidden; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 14px; min-height: 54px; padding: 7px 10px 7px 28px; border: 1.5px solid var(--edge); border-radius: 999px; background: linear-gradient(180deg, var(--brand), var(--brand-dark)); color: var(--paper); font: 700 15px/1.25 var(--font-display); letter-spacing: .02em; cursor: pointer; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 35%, transparent), inset 0 -10px 16px -10px rgb(0 0 0 / .45), 0 14px 26px -16px color-mix(in srgb, var(--deep) 85%, transparent); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s, border-color .35s; }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(130px circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--paper) 45%, transparent), transparent 65%); opacity: 0; transition: opacity .35s; }
+.btn::after, .link-btn::after { content: ''; flex: none; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='17' cy='17' r='16' stroke-opacity='.5'/%3E%3Cpath d='M11 17h12M18.500 12l5 5-5 5' stroke-width='1.7'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
 .btn::after { width: 36px; height: 36px; }
 .link-btn::after { width: 28px; height: 28px; }
-.btn:hover { transform: translateY(-2px); border-color: var(--glow); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glow) 55%, transparent), inset 0 -12px 18px -8px rgb(0 0 0 / .3), 0 22px 34px -18px color-mix(in srgb, var(--deep) 95%, transparent), 0 0 0 4px color-mix(in srgb, var(--glow) 16%, transparent); }
+.btn:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 45%, transparent), 0 20px 32px -16px color-mix(in srgb, var(--deep) 90%, transparent), 0 0 0 4px color-mix(in srgb, var(--gold) 35%, transparent); }
 .btn:hover::before, .btn:focus-visible::before { opacity: 1; }
-.btn:hover::after, .link-btn:hover::after { transform: translateX(3px) rotate(-8deg); }
+.btn:hover::after, .link-btn:hover::after { transform: translateX(5px); }
 .btn:active { transform: translateY(0) scale(.98); }
-.btn:disabled { transform: none; box-shadow: none; cursor: progress; opacity: .65; }
-.btn-alt { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 18%, transparent), color-mix(in srgb, var(--paper) 6%, transparent)); }
+.btn:disabled { transform: none; box-shadow: none; cursor: progress; opacity: .75; }
+.btn-alt { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 92%, transparent), color-mix(in srgb, var(--cream) 80%, transparent)); color: var(--deep); backdrop-filter: blur(14px) saturate(1.4); }
+/* burgundy grounds */
+:is(.hm-hero, .hm-who, .abh, .ab-dark, .banner, .site-header) .btn { --edge: color-mix(in srgb, var(--cream) 85%, var(--gold)); background: var(--metal); color: var(--night); }
+:is(.hm-hero, .hm-who, .abh, .ab-dark, .banner, .site-header) .btn-alt { --edge: var(--glow); background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 22%, transparent), color-mix(in srgb, var(--paper) 9%, transparent)); color: var(--paper); }
+:is(.hm-hero, .hm-who, .abh, .ab-dark, .banner, .site-header) .link-btn { color: var(--glow); }
 .link-btn { display: inline-flex; width: fit-content; align-items: center; gap: 10px; min-height: 44px; color: var(--brand); font: 700 15px/1.25 var(--font-display); letter-spacing: .02em; cursor: pointer; }
 .link-btn:hover { text-decoration: underline 1px; text-underline-offset: 6px; }
-.icon-btn { display: inline-grid; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--glow) 50%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 18%, transparent), color-mix(in srgb, var(--paper) 5%, transparent)); color: var(--paper); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glow) 30%, transparent); cursor: pointer; backdrop-filter: blur(12px); transition: background-color .3s, color .3s, transform .3s, box-shadow .3s; }
-.icon-btn:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glow) 50%, transparent), 0 0 0 4px color-mix(in srgb, var(--glow) 18%, transparent); }
+.icon-btn { display: inline-grid; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--glow); background: color-mix(in srgb, var(--night) 72%, transparent); color: var(--paper); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glow) 30%, transparent); cursor: pointer; backdrop-filter: blur(12px); transition: background-color .3s, color .3s, transform .3s, box-shadow .3s; }
+.icon-btn:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glow) 50%, transparent), 0 0 0 4px color-mix(in srgb, var(--glow) 25%, transparent); }
 @media (prefers-reduced-motion: reduce) { .btn, .btn::before, .btn::after, .link-btn::after, .icon-btn { transition: none; } }
 
 .cards { display: grid; gap: 24px; list-style: none; }
@@ -96,7 +102,7 @@ h3 { font-weight: 700; }
 .site-nav ul { display: flex; gap: 36px; font: 600 15.5px var(--font-display); letter-spacing: .01em; }
 .site-nav a { display: block; padding-block: 10px; background: linear-gradient(var(--glow), var(--glow)) left bottom / 0 2px no-repeat; transition: background-size .35s, color .3s; }
 .site-nav a:hover, .site-nav [aria-current='page'] { color: var(--glow); background-size: 100% 2px; }
-.site-header-cta { min-height: 46px; padding-left: 22px; }
+.site-header .site-header-cta { min-height: 46px; padding-block: 5px; padding-left: 22px; }
 .site-header-cta::after { width: 30px; height: 30px; }
 .burger.icon-btn { display: none; }
 .mobile-menu { display: none; }

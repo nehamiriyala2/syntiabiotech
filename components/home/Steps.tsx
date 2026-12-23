@@ -50,10 +50,10 @@ function Scene({ step, label, id }: { step: number; label: string; id: string })
   return (
     <svg viewBox="0 0 620 400" className="hm-scene" role="img" aria-label={label}>
       <defs>
-        <radialGradient id="sc-oil" cx="40%" cy="30%" r="80%">
+        <radialGradient id={`${id}-oil`} cx="40%" cy="30%" r="80%">
           <stop offset="0" stopColor="color-mix(in srgb, var(--gold) 35%, var(--cream))" /><stop offset=".45" stopColor="var(--glow)" /><stop offset="1" stopColor="var(--accent-text)" />
         </radialGradient>
-        <radialGradient id="sc-head" cx="35%" cy="30%" r="75%">
+        <radialGradient id={`${id}-head`} cx="35%" cy="30%" r="75%">
           <stop offset="0" stopColor="color-mix(in srgb, var(--brand) 60%, var(--cream))" /><stop offset=".5" stopColor="color-mix(in srgb, var(--brand) 60%, var(--cream))" /><stop offset="1" stopColor="var(--brand)" />
         </radialGradient>
       </defs>
@@ -68,7 +68,7 @@ function Scene({ step, label, id }: { step: number; label: string; id: string })
       {/* the oil film: flat at first, gathered up, then gone into droplets */}
       <g className="hm-move" style={{ ...move(310, 338, 0, step === 3 ? 0.2 : step === 2 ? 1 : 1.25, step === 3 ? 0.1 : step === 2 ? 1 : 0.62), opacity: step === 3 ? 0 : 1 }}>
         <g className="hm-breathe">
-          <path className="hm-oil" d="M-158 0C-150 -62 -92 -104 0 -104S150 -62 158 0Z" />
+          <path className="hm-oil" fill={`url(#${id}-oil)`} d="M-158 0C-150 -62 -92 -104 0 -104S150 -62 158 0Z" />
           <path d="M-96 -52q28 -36 82 -38" fill="none" stroke="var(--paper)" strokeOpacity=".75" strokeWidth="8" strokeLinecap="round" />
         </g>
       </g>
@@ -76,8 +76,9 @@ function Scene({ step, label, id }: { step: number; label: string; id: string })
         <g key={i} className="hm-move" style={{ ...(step === 3 ? move(x, y) : move(250 + i * 60, 318, 0, 0.3)), opacity: step === 3 ? 1 : 0, transitionDelay: `${i * 180}ms` }}>
           <g className="hm-swim" style={{ animationDelay: `${i * -2.1}s` }}>
             <circle className="hm-halo" r="76" />
-            <circle className="hm-oil" r="36" />
+            <circle className="hm-oil" r="36" fill={`url(#${id}-oil)`} />
             <circle cx="-12" cy="-13" r="8" fill="var(--paper)" opacity=".75" />
+            {[0, 1, 2].map((b) => <circle key={b} className="hm-rise-dot" cx={-22 + b * 22} cy="-62" r={3 - b * 0.5} style={{ animationDelay: `${i * 0.7 + b * 0.9}s` }} />)}
           </g>
         </g>
       ))}
@@ -90,12 +91,18 @@ function Scene({ step, label, id }: { step: number; label: string; id: string })
               const deg = i * 36, a = (deg * Math.PI) / 180, on = step === 2, far = on ? 34 : 88;
               return (
                 <g key={i} className="hm-move" style={{ ...move(Math.cos(a) * far, Math.sin(a) * far, deg + (on ? 90 : 250), 0.72), opacity: on ? 1 : 0, transitionDelay: `${i * 90 + m * 300}ms` }}>
-                  <path className="hm-tail" d="M0 6l4 6l-7 6l7 6l-6 7" />
-                  <circle r="8" fill="url(#sc-head)" />
+                  <path className="hm-tail" d="M0 6q7 4 0 9t0 9t0 8" />
+                  <circle r="8" fill={`url(#${id}-head)`} />
                 </g>
               );
             })}
           </g>
+        </g>
+      ))}
+
+      {step === 1 && CELLS.map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          {[0, 1].map((ring) => <circle key={ring} className="hm-signal" r="62" style={{ animationDelay: `${i * 0.5 + ring * 1.4}s` }} />)}
         </g>
       ))}
 
@@ -110,12 +117,22 @@ function Scene({ step, label, id }: { step: number; label: string; id: string })
         return (
           <g key={i} className="hm-move" style={{ ...m.style, opacity: m.shown ? 1 : 0, transitionDelay: `${(i % 8) * 80}ms` }}>
             <g className="hm-jiggle" style={{ animationDelay: `${rand(i, 4) * -3}s` }}>
-              <path className="hm-tail" d="M0 6l4 6l-7 6l7 6l-6 7" />
-              <circle r="8" fill="url(#sc-head)" />
+              <path className="hm-tail" d="M0 6q7 4 0 9t0 9t0 8" />
+              <circle r="8" fill={`url(#${id}-head)`} />
             </g>
           </g>
         );
       })}
+
+      {step === 2 && (
+        <g className="hm-callouts" data-label>
+          <path d="M150 92H214M150 136L252 112" />
+          <circle cx="214" cy="92" r="3.5" /><circle cx="252" cy="112" r="3.5" />
+          <text x="144" y="97" textAnchor="end">Water-loving head</text>
+          <text x="144" y="141" textAnchor="end">Oil-loving tail</text>
+        </g>
+      )}
+      {step === 3 && <path className="hm-gleam" d="M0 336h620" pathLength="1" />}
 
       <text key={`${id}-${step}`} x={LABELS[step][0]} y={LABELS[step][1]} textAnchor="middle" data-label>{LABELS[step][2]}</text>
     </svg>
@@ -125,6 +142,28 @@ function Scene({ step, label, id }: { step: number; label: string; id: string })
 export default function Steps() {
   const [step, setStep] = useState(0);
   const items = useRef<(HTMLLIElement | null)[]>([]);
+  const root = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const box = list.current?.getBoundingClientRect();
+      if (!box?.height) return;
+      const done = Math.min(1, Math.max(0, (innerHeight / 2 - box.top) / box.height));
+      root.current?.style.setProperty('--p', done.toFixed(3));
+    };
+    const ask = () => { raf ||= requestAnimationFrame(measure); };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    measure();
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener('scroll', ask);
+      removeEventListener('resize', ask);
+    };
+  }, []);
 
   useEffect(() => {
     const io = new IntersectionObserver((entries) => {
@@ -140,7 +179,7 @@ export default function Steps() {
   };
 
   return (
-    <div className="hm-wrap hm-how">
+    <div className="hm-wrap hm-how" ref={root}>
       <div className="hm-lens">
         <div className="hm-lens-view">
           <Scene id="lens" step={step} label={`Stage ${step + 1}: ${STEPS[step].title}. ${STEPS[step].text}`} />
@@ -158,7 +197,7 @@ export default function Steps() {
         <p>Simplified illustration, not to scale</p>
       </div>
 
-      <ol className="hm-how-steps">
+      <ol className="hm-how-steps" ref={list}>
         {STEPS.map((s, i) => (
           <li key={s.title} ref={(el) => { items.current[i] = el; }} data-active={i === step || undefined}>
             <div>
