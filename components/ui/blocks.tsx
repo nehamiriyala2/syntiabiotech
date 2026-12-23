@@ -1,6 +1,4 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { CONTACT } from '@/content/site';
 
 export function Banner({ image, alt, title, line }: { image: string; alt: string; title: string; line: string }) {
   return (
@@ -22,23 +20,6 @@ export function Split({ id, image, alt, flip, mist, children }: { id?: string; i
       <div className={`wrap split${flip ? ' flip' : ''}`}>
         <div className="photo" data-reveal="mask"><img src={`/images/${image}.webp`} alt={alt} loading="lazy" /></div>
         <div data-reveal="up">{children}</div>
-      </div>
-    </section>
-  );
-}
-
-export function Strip({ title = 'Tell us what you need to solve' }: { title?: string }) {
-  return (
-    <section className="strip">
-      <div className="wrap">
-        <div>
-          <h2>{title}</h2>
-          <p>
-            {CONTACT.phones.map((p, i) => <span key={p}>{i > 0 && ' | '}<a href={`tel:+91${p}`}>{p}</a></span>)}
-            {' · '}<a href={`mailto:${CONTACT.email}`} className="break-all">{CONTACT.email}</a>
-          </p>
-        </div>
-        <Link href="/contact/" className="btn">Get in Touch</Link>
       </div>
     </section>
   );

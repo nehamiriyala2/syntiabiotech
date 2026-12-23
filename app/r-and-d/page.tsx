@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Banner, Split, Strip } from '@/components/ui/blocks';
+import { Banner, Split } from '@/components/ui/blocks';
 import { STRAINS } from '@/content/site';
 
 const title = 'R&D | Synthia Biotech';
@@ -39,7 +39,6 @@ export default function Research() {
         </Split>
       ))}
 
-      <Strip title="Have a problem a Bacillus strain might solve?" />
     </main>
   );
 }

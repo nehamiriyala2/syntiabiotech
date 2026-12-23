@@ -1,80 +1,51 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
-
-// Phones get a portrait cut. Visitors who ask for reduced motion match no source, so
-// nothing downloads and the still poster stays.
-const MOTION = '(prefers-reduced-motion: no-preference)';
-const SOURCES = [
-  { file: 'mobile.webm', type: 'video/webm', media: `${MOTION} and (max-width: 767px)` },
-  { file: 'mobile.mp4', type: 'video/mp4', media: `${MOTION} and (max-width: 767px)` },
-  { file: 'desktop.webm', type: 'video/webm', media: `${MOTION} and (min-width: 768px)` },
-  { file: 'desktop.mp4', type: 'video/mp4', media: `${MOTION} and (min-width: 768px)` },
-];
+import { useEffect, useState, type CSSProperties } from 'react';
+import Micelle from './Micelle';
 
 const PHRASES = ['a Sustainable Future', 'Agriculture', 'Aquaculture', 'Animal Nutrition', 'Wastewater Treatment', 'the Food Industry'];
 
+const Word = ({ i, children }: { i: number; children: string }) => (
+  <span className="hm-word"><span style={{ '--i': i } as CSSProperties}>{children}</span></span>
+);
+
 export default function Hero() {
-  const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [phrase, setPhrase] = useState(0);
 
+  // the phrase changes only while the motion runs, so one button pauses both
   useEffect(() => {
-    const v = video.current;
-    if (!v || !matchMedia(MOTION).matches) return;
-    v.muted = true; // React does not always set this before autoplay is judged
-    setPlaying(!v.paused);
-    v.play().catch(() => {}); // blocked autoplay leaves the poster and the play button
-  }, []);
-
-  // the phrase changes only while the video runs, so one button pauses both
-  useEffect(() => {
-    if (!playing) return;
+    if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => setPhrase((p) => (p + 1) % PHRASES.length), 2800);
     return () => clearInterval(t);
-  }, [playing]);
-
-  const toggle = () => {
-    const v = video.current;
-    if (!v) return;
-    if (v.paused) v.play().catch(() => {});
-    else v.pause();
-  };
+  }, [paused]);
 
   return (
-    <section className="hm-hero" aria-labelledby="hero-title">
-      <div className="hm-media" aria-hidden>
-        <picture>
-          <source media="(max-width: 767px)" srcSet="/video/hero-poster-mobile.webp" />
-          <img src="/video/hero-poster.webp" alt="" fetchPriority="high" />
-        </picture>
-        <video ref={video} autoPlay muted loop playsInline preload="auto" tabIndex={-1}
-          onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
-          {SOURCES.map((s) => <source key={s.file} src={`/video/hero-${s.file}`} type={s.type} media={s.media} />)}
-        </video>
-      </div>
-
-      <div className="hm-wrap">
+    <section className="hm-hero" aria-labelledby="hero-title" data-paused={paused || undefined}>
+      <div className="hm-wrap hm-hero-grid">
         <div className="hm-hero-copy">
           <h1 id="hero-title">
             <span className="sr-only">Bacillus-Based Biotechnology for a Sustainable Future</span>
-            <span aria-hidden className="hm-line"><span>Bacillus-Based</span></span>
-            <span aria-hidden className="hm-line"><span>Biotechnology for</span></span>
-            <span aria-hidden className="hm-line hm-rotor"><span key={phrase}>{PHRASES[phrase]}</span></span>
+            <span aria-hidden>
+              <Word i={0}>Bacillus-Based</Word> <Word i={1}>Biotechnology</Word> <Word i={2}>for</Word>
+              <span className="hm-rotor"><span key={phrase}>{PHRASES[phrase]}</span></span>
+            </span>
           </h1>
           <p>Harnessing the power of microbial innovation to develop cutting-edge solutions for agriculture, aquaculture, animal nutrition, wastewater treatment and food industry.</p>
           <div className="hm-btns">
             <Link href="/products/" className="btn">Explore Products</Link>
-            <Link href="/contact/" className="btn btn-ghost">Talk to Us</Link>
+            <Link href="/contact/" className="btn btn-alt">Talk to Us</Link>
           </div>
+        </div>
+        <div className="hm-visual">
+          <Micelle />
         </div>
       </div>
 
-      <p className="hm-hero-note">Footage is illustrative</p>
-      <button type="button" className="hm-pause" onClick={toggle} aria-label={playing ? 'Pause background motion' : 'Play background motion'}>
+      <button type="button" className="hm-pause icon-btn" onClick={() => setPaused(!paused)} aria-label={paused ? 'Play background motion' : 'Pause background motion'}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden>
-          <path d={playing ? 'M7 5h3.5v14H7zM13.500 5H17v14h-3.500z' : 'M8 5l11 7-11 7z'} />
+          <path d={paused ? 'M8 5l11 7-11 7z' : 'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z'} />
         </svg>
       </button>
     </section>

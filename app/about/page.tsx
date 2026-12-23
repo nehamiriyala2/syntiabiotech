@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Hero from '@/components/about/Hero';
 import Journey, { type Stage } from '@/components/about/Journey';
-import ParticleField from '@/components/about/ParticleField';
 import Species from '@/components/about/Species';
 import Story from '@/components/about/Story';
 import { STRAINS } from '@/content/site';
@@ -32,33 +32,21 @@ const STAGES: Stage[] = [
 
 const STORY_LEAD = 'Synthia Biotech Private Limited specializes in manufacturing novel bio-based products and technologies with a unique and competitive cost and performance in agriculture, aquaculture, and animal health and nutrition.';
 const STORY = [
-  'Our experience in fermentation engineering and materials science research, operation and manufacturing has catalyzed scientific and industrial research.',
-  'Our key focus is the bioconversion of readily renewable materials into bio-based chemicals to enhance agricultural productivity, improve aquaculture yields, and control diseases in companion animals, poultry, swine and ruminants.',
-  'Growing demand for healthy diets and wellness has prompted us to develop novel probiotic formulations combined with prebiotics, digestive enzymes, biosurfactants, L-lysine and L-methionine rich peptides, and organic acids for the improvement of soil, water, plant and animal health.',
+  { title: 'Fermentation and materials science', image: 'about-story', alt: 'A scientist looking through a microscope',
+    text: 'Our experience in fermentation engineering and materials science research, operation and manufacturing has catalyzed scientific and industrial research.' },
+  { title: 'Bioconversion of renewable materials', image: 'cat-bio-inputs', alt: 'A hand lifting dark, rich soil',
+    text: 'Our key focus is the bioconversion of readily renewable materials into bio-based chemicals to enhance agricultural productivity, improve aquaculture yields, and control diseases in companion animals, poultry, swine and ruminants.' },
+  { title: 'Probiotic formulations', image: 'rd-coagulans', alt: 'White capsules on a table',
+    text: 'Growing demand for healthy diets and wellness has prompted us to develop novel probiotic formulations combined with prebiotics, digestive enzymes, biosurfactants, L-lysine and L-methionine rich peptides, and organic acids for the improvement of soil, water, plant and animal health.' },
 ];
 
 export default function About() {
   return (
     <main className="ab">
-      <section className="ab-hero" aria-labelledby="ab-title">
-        <img data-parallax className="ab-hero-img" alt="Laboratory flasks holding culture liquids" fetchPriority="high" src="/images/about-banner-1600.webp"
-          srcSet="/images/about-banner-800.webp 800w, /images/about-banner-1600.webp 1600w, /images/about-banner-2400.webp 2400w" sizes="100vw" />
-        <ParticleField className="ab-hero-canvas" />
-        <div className="ab-wrap ab-hero-text">
-          <h1 id="ab-title">
-            <span className="ab-line"><span>About</span></span>{' '}
-            <span className="ab-line"><span>Synthia Biotech</span></span>
-          </h1>
-          <p className="ab-tag">
-            <span>Innovating nature, empowering industries.</span>{' '}
-            <span>Driven by science, powered by nature.</span>
-          </p>
-        </div>
-        <a href="#story" className="ab-scroll">Scroll<span aria-hidden /></a>
-      </section>
+      <Hero />
 
       <section id="story" className="ab-story" aria-labelledby="ab-story-title">
-        <Story lead={STORY_LEAD} paragraphs={STORY} />
+        <Story lead={STORY_LEAD} steps={STORY} />
       </section>
 
       <section className="ab-dark ab-bacillus" aria-labelledby="ab-bacillus-title">
@@ -95,7 +83,7 @@ export default function About() {
           <article className="ab-craft-c" data-reveal="up">
             <h2>R&D focus</h2>
             <p>Our research programs develop improved Bacillus strains and formulations for diverse applications, with a focus on microbial technologies, fermentation sciences and functional ingredient development.</p>
-            <Link href="/r-and-d/" className="ab-link">See our research</Link>
+            <Link href="/r-and-d/" className="link-btn mt-4">See our research</Link>
           </article>
         </div>
       </section>

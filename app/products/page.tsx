@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Banner, Split, Strip } from '@/components/ui/blocks';
+import { Banner, Split } from '@/components/ui/blocks';
 import { ENZYME_INTRO, ENZYME_USES, WASTEWATER } from '@/content/applications';
 import { CATEGORIES } from '@/content/site';
 
@@ -64,7 +64,6 @@ export default function Products() {
         </div>
       </section>
 
-      <Strip title="Ask us about a product" />
     </main>
   );
 }

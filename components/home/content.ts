@@ -1,8 +1,8 @@
 // Home page copy. Facts come from content/source.md; photos are illustrative (see CREDITS.md).
 
 export const PILLARS = [
-  { image: 'pillar-solutions', alt: 'A seedling growing in dark soil', title: 'Sustainable solutions', text: 'Probiotics, biopesticides, biofertilizers and feed supplements made to support health, productivity and the environment.' },
-  { image: 'pillar-research', alt: 'A researcher filling sample tubes with a pipette', title: 'Research', text: 'Research programs that develop improved Bacillus strains and formulations for diverse applications.' },
+  { image: 'pillar-sprout', alt: 'A single green sprout rising from dark soil', title: 'Sustainable solutions', text: 'Probiotics, biopesticides, biofertilizers and feed supplements made to support health, productivity and the environment.' },
+  { image: 'pillar-scientist', alt: 'A researcher in goggles examining a test tube of liquid', title: 'Research', text: 'Research programs that develop improved Bacillus strains and formulations for diverse applications.' },
   { image: 'pillar-quality', alt: 'Rows of sample tubes in a rack', title: 'Quality', text: 'Rigorous testing protocols for consistent product performance and safety.' },
 ];
 

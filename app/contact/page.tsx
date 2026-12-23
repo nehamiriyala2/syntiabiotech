@@ -11,14 +11,13 @@ const FAQ: [string, string][] = [
   ['What does Synthia Biotech make?', `Bacillus-based products in four categories: ${CATEGORIES.map((c) => c.name).join(', ')}.`],
   ['Which industries do you serve?', `${INDUSTRIES.map((i) => i.name).join(', ')}.`],
   ['Which Bacillus species do you research?', `${STRAINS.map((s) => s.name).join(', ')}.`],
-  ['How do I ask about a product?', 'Choose a category in the form on this page, or press Enquire on the Products page and the category is filled in for you.'],
+  ['How do I ask about a product?', 'Send the form on this page, or press Enquire on a product category and we will know which one you mean.'],
   ['Can you make a formulation for a specific problem?', 'We develop tailored formulations to address specific challenges and requirements. Tell us yours in the message.'],
   ['When can I reach you?', CONTACT.hours.map(([d, t]) => `${d}: ${t}`).join('. ') + '.'],
 ];
 
 export default function Contact() {
   const q = encodeURIComponent(CONTACT.address);
-  const maps = `https://www.google.com/maps/search/?api=1&query=${q}`;
   return (
     <main className="ct">
       <section className="ct-hero" aria-labelledby="ct-title">
@@ -35,38 +34,46 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="ct-details" aria-label="Contact details">
-        <ol className="ct-wrap ct-rows">
-          <li data-reveal="up">
-            <span aria-hidden>01</span>
-            <h2>Phone</h2>
-            <p className="ct-big">{CONTACT.phones.map((n) => <a key={n} href={`tel:+91${n}`}>{n}</a>)}</p>
-            <a className="ct-go" href={`tel:+91${CONTACT.phones[0]}`} aria-label={`Call ${CONTACT.phones[0]}`}>→</a>
-          </li>
-          <li data-reveal="up">
-            <span aria-hidden>02</span>
-            <h2>Email</h2>
-            <div>
-              <p className="ct-big"><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
-              <a className="ct-sub" href={CONTACT.instagram} target="_blank" rel="noopener">Instagram</a>
-            </div>
-            <a className="ct-go" href={`mailto:${CONTACT.email}`} aria-label="Send an email">→</a>
-          </li>
-          <li data-reveal="up">
-            <span aria-hidden>03</span>
-            <h2>Address</h2>
-            <div>
-              <address className="ct-big">{CONTACT.address}</address>
-              <a className="ct-sub" target="_blank" rel="noopener" href={maps}>Open in Google Maps</a>
-            </div>
-            <a className="ct-go" target="_blank" rel="noopener" href={maps} aria-label="Open the address in Google Maps">→</a>
-          </li>
-        </ol>
-      </section>
-
-      <section className="ct-message" aria-labelledby="ct-form-title">
+      <section className="ct-connect" aria-labelledby="ct-form-title">
+        {/* decoration only: a micelle, as in the logo */}
+        <svg className="ct-micelle" viewBox="-200 -200 400 400" aria-hidden="true" focusable="false">
+          <circle r="190" strokeDasharray="1 9" />
+          <circle r="150" />
+          <circle r="58" strokeDasharray="3 6" />
+          <g className="ct-spin">
+            {Array.from({ length: 18 }, (_, i) => (
+              <g key={i} transform={`rotate(${i * 20})`}>
+                <path d="M0 -72q9 -14 0 -28t0 -28" />
+                <circle cy="-136" r="8" />
+              </g>
+            ))}
+          </g>
+        </svg>
         <div className="ct-wrap">
-          <h2 id="ct-form-title">Send a message</h2>
+          <div className="ct-intro">
+            <h2 id="ct-form-title" data-reveal="up">Let&rsquo;s <em>Connect</em></h2>
+            <p data-reveal="up">Tell us about your crop, pond, herd or process. Our team will reply by email.</p>
+            <address>
+              <dl className="ct-details">
+                <div data-reveal="up">
+                  <dt>Call us</dt>
+                  <dd>{CONTACT.phones.map((n) => <a key={n} href={`tel:+91${n}`}>+91 {n}</a>)}</dd>
+                </div>
+                <div data-reveal="up">
+                  <dt>Email</dt>
+                  <dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd>
+                </div>
+                <div data-reveal="up">
+                  <dt>Visit</dt>
+                  <dd><span>{CONTACT.company}</span><span>{CONTACT.address}</span></dd>
+                </div>
+                <div data-reveal="up">
+                  <dt>Follow</dt>
+                  <dd><a href={CONTACT.instagram} target="_blank" rel="noreferrer">Instagram</a></dd>
+                </div>
+              </dl>
+            </address>
+          </div>
           <div className="ct-form" data-reveal="up"><Form /></div>
         </div>
       </section>

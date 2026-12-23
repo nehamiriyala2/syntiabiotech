@@ -1,64 +1,67 @@
 'use client';
 
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-const Words = ({ text }: { text: string }) =>
-  text.split(' ').map((w, i) => (
-    <span key={i}>
-      <span className="ab-word" style={{ '--i': i } as CSSProperties}>{w}</span>{' '}
-    </span>
-  ));
+export type StoryStep = { title: string; text: string; image: string; alt: string };
 
 /**
- * The photo stays pinned while the paragraphs arrive one at a time beside it.
- * Text is only hidden once this script runs, so without it (or with reduced motion) everything just shows.
+ * The picture stays pinned while the three steps scroll past; each step brings its own picture.
+ * On narrow screens there is no pinning and every step carries its picture with it.
  */
-export default function Story({ lead, paragraphs }: { lead: string; paragraphs: string[] }) {
-  const root = useRef<HTMLDivElement>(null);
+export default function Story({ lead, steps }: { lead: string; steps: StoryStep[] }) {
+  const [active, setActive] = useState(0);
+  const items = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
-    const el = root.current!;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const items = [...el.querySelectorAll<HTMLElement>('[data-step]')];
-    const list = el.querySelector<HTMLElement>('.ab-story-list')!;
-
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      // the gold line beside the paragraphs fills as they are read
-      const box = list.getBoundingClientRect();
-      list.style.setProperty('--p', String(Math.min(1, Math.max(0, (innerHeight * 0.6 - box.top) / box.height))));
-      for (const item of items) if (item.getBoundingClientRect().top < innerHeight * 0.8) item.dataset.on = '';
-    };
-    const queue = () => { frame ||= requestAnimationFrame(update); };
-
-    el.dataset.ready = '';
-    update();
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener('scroll', queue);
-      removeEventListener('resize', queue);
-    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setActive(items.current.indexOf(e.target as HTMLLIElement));
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    items.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
   }, []);
 
+  const go = (i: number) => {
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    items.current[i]?.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'center' });
+  };
+
   return (
-    <div ref={root} className="ab-wrap ab-story-grid">
-      <h2 id="ab-story-title" className="ab-display" data-step><Words text="Our story" /></h2>
-      <p className="ab-lead" data-step><Words text={lead} /></p>
-      <figure className="ab-story-photo" data-reveal="mask">
-        <img src="/images/about-story.webp" alt="A scientist looking through a microscope" loading="lazy" />
-      </figure>
-      <ol className="ab-story-list">
-        {paragraphs.map((p, i) => (
-          <li key={i} data-step>
-            <span className="ab-rule" aria-hidden />
-            <span className="ab-story-no" aria-hidden>0{i + 1}</span>
-            <p><Words text={p} /></p>
-          </li>
-        ))}
-      </ol>
+    <div className="ab-wrap">
+      <header className="ab-story-head" data-reveal="up">
+        <h2 id="ab-story-title" className="ab-display">Our story</h2>
+        <p>{lead}</p>
+      </header>
+
+      <div className="ab-story-grid">
+        <div className="ab-stage">
+          <div className="ab-stage-view">
+            {steps.map((s, i) => (
+              <img key={s.image} src={`/images/${s.image}.webp`} alt={s.alt} data-state={i === active ? 'on' : i < active ? 'past' : undefined} />
+            ))}
+            <p aria-hidden><b key={active}>0{active + 1}</b> / 0{steps.length}</p>
+          </div>
+          <div className="ab-stage-nav">
+            {steps.map((s, i) => (
+              <button key={s.title} type="button" onClick={() => go(i)} data-done={i < active || undefined} aria-current={i === active ? 'step' : undefined}>
+                <span>0{i + 1}</span>{s.title}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <ol className="ab-story-list">
+          {steps.map((s, i) => (
+            <li key={s.title} ref={(el) => { items.current[i] = el; }} data-active={i === active || undefined}>
+              <div>
+                <span className="ab-story-no" aria-hidden>0{i + 1}</span>
+                <img className="ab-story-inline" src={`/images/${s.image}.webp`} alt={s.alt} loading="lazy" />
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }

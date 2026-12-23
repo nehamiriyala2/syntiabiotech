@@ -10,6 +10,19 @@ import { useEffect } from 'react';
  */
 export default function Reveal() {
   const path = usePathname();
+
+  // the light on glass buttons follows the pointer
+  useEffect(() => {
+    const light = (e: PointerEvent) => {
+      const el = (e.target as Element).closest<HTMLElement>('.btn');
+      if (!el) return;
+      const box = el.getBoundingClientRect();
+      el.style.setProperty('--x', `${e.clientX - box.left}px`);
+      el.style.setProperty('--y', `${e.clientY - box.top}px`);
+    };
+    addEventListener('pointermove', light, { passive: true });
+    return () => removeEventListener('pointermove', light);
+  }, []);
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -20,6 +33,11 @@ export default function Reveal() {
         io.unobserve(e.target);
         const el = e.target as HTMLElement;
         const mask = el.dataset.reveal === 'mask';
+        if (el.dataset.reveal === 'words') {
+          el.querySelectorAll('[data-w]').forEach((w, i) => w.animate([{ transform: 'translateY(115%) rotate(4deg)' }, { transform: 'none' }], { duration: 850, delay: i * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+          el.querySelectorAll('[data-line]').forEach((l, i) => l.animate([{ backgroundSize: '0% 3px' }, { backgroundSize: '100% 3px' }], { duration: 900, delay: 700 + i * 200, easing: 'ease-out', fill: 'backwards' }));
+          continue;
+        }
         if (el.dataset.reveal === 'line') {
           el.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 1800, easing: 'ease-out', fill: 'backwards' });
           continue;

@@ -41,29 +41,66 @@ function molecule(i: number, step: number): { style: CSSProperties; shown: boole
   return { style: move(cx + Math.cos(a) * 54, cy + Math.sin(a) * 54, (a * 180) / Math.PI + 90), shown: true };
 }
 
-function Scene({ step, label }: { step: number; label: string }) {
+// The micelles that assemble in the water at the third stage: centre x, y and size.
+const MICELLES = [[262, 108, 1], [386, 86, 0.85]];
+// Stage labels drawn inside the picture: [x, y, text].
+const LABELS: [number, number, string][] = [[310, 190, 'Oil film on a surface'], [310, 36, 'Cells release biosurfactant'], [310, 36, 'Heads out, tails in'], [310, 36, 'Small droplets lift away']];
+
+function Scene({ step, label, id }: { step: number; label: string; id: string }) {
   return (
     <svg viewBox="0 0 620 400" className="hm-scene" role="img" aria-label={label}>
+      <defs>
+        <radialGradient id="sc-oil" cx="40%" cy="30%" r="80%">
+          <stop offset="0" stopColor="#fff0bd" /><stop offset=".45" stopColor="#e3bd63" /><stop offset="1" stopColor="#8f6621" />
+        </radialGradient>
+        <radialGradient id="sc-head" cx="35%" cy="30%" r="75%">
+          <stop offset="0" stopColor="#ff8d80" /><stop offset=".5" stopColor="#e0323c" /><stop offset="1" stopColor="#7c1019" />
+        </radialGradient>
+      </defs>
+
+      {[84, 148, 212].map((y, i) => <path key={y} className="hm-wave" style={{ animationDelay: `${i * -3}s` }} d={`M-40 ${y}q55 -18 110 0t110 0t110 0t110 0t110 0t110 0t110 0`} />)}
       <rect className="hm-surface" x="0" y="336" width="620" height="64" />
       <path className="hm-surface-top" d="M0 336h620" />
-      {[[60, 60], [250, 40], [580, 150], [40, 220], [560, 300], [380, 30]].map(([x, y], i) => (
-        <circle key={i} className="hm-bubble" cx={x} cy={y} r={3 + (i % 3) * 2} style={{ animationDelay: `${i * -1.7}s` }} />
+      {[[60, 60, 3], [250, 40, 2], [580, 150, 4], [40, 220, 2], [560, 300, 3], [380, 30, 2], [200, 250, 2], [450, 140, 3]].map(([x, y, rr], i) => (
+        <circle key={i} className="hm-bubble" cx={x} cy={y} r={rr} style={{ animationDelay: `${i * -1.3}s` }} />
       ))}
 
       {/* the oil film: flat at first, gathered up, then gone into droplets */}
       <g className="hm-move" style={{ ...move(310, 338, 0, step === 3 ? 0.2 : step === 2 ? 1 : 1.25, step === 3 ? 0.1 : step === 2 ? 1 : 0.62), opacity: step === 3 ? 0 : 1 }}>
-        <path className="hm-oil" d="M-158 0C-150 -62 -92 -104 0 -104S150 -62 158 0Z" />
-        <path d="M-96 -52q28 -36 82 -38" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth="9" strokeLinecap="round" />
+        <g className="hm-breathe">
+          <path className="hm-oil" d="M-158 0C-150 -62 -92 -104 0 -104S150 -62 158 0Z" />
+          <path d="M-96 -52q28 -36 82 -38" fill="none" stroke="#fffaf1" strokeOpacity=".75" strokeWidth="8" strokeLinecap="round" />
+        </g>
       </g>
       {DROPS.map(([x, y], i) => (
-        <g key={i} className="hm-move" style={{ ...(step === 3 ? move(x, y) : move(250 + i * 60, 318, 0, 0.3)), opacity: step === 3 ? 1 : 0 }}>
-          <circle className="hm-oil" r="36" />
-          <circle cx="-12" cy="-13" r="8" fill="#fff" opacity=".7" />
+        <g key={i} className="hm-move" style={{ ...(step === 3 ? move(x, y) : move(250 + i * 60, 318, 0, 0.3)), opacity: step === 3 ? 1 : 0, transitionDelay: `${i * 180}ms` }}>
+          <g className="hm-swim" style={{ animationDelay: `${i * -2.1}s` }}>
+            <circle className="hm-halo" r="76" />
+            <circle className="hm-oil" r="36" />
+            <circle cx="-12" cy="-13" r="8" fill="#fffaf1" opacity=".75" />
+          </g>
+        </g>
+      ))}
+
+      {/* free micelles gather in the water, one molecule after another */}
+      {MICELLES.map(([x, y, size], m) => (
+        <g key={m} transform={`translate(${x} ${y}) scale(${size})`}>
+          <g className="hm-swim" style={{ animationDelay: `${m * -4}s` }}>
+            {Array.from({ length: 10 }, (_, i) => {
+              const deg = i * 36, a = (deg * Math.PI) / 180, on = step === 2, far = on ? 34 : 88;
+              return (
+                <g key={i} className="hm-move" style={{ ...move(Math.cos(a) * far, Math.sin(a) * far, deg + (on ? 90 : 250), 0.72), opacity: on ? 1 : 0, transitionDelay: `${i * 90 + m * 300}ms` }}>
+                  <path className="hm-tail" d="M0 6l4 6l-7 6l7 6l-6 7" />
+                  <circle r="8" fill="url(#sc-head)" />
+                </g>
+              );
+            })}
+          </g>
         </g>
       ))}
 
       {CELLS.map(([x, y, a], i) => (
-        <g key={i} className="hm-move" style={{ ...(step === 0 ? move(x + (i ? 180 : -180), y - 80, a, 0.8) : move(x, y, a, 0.8)), opacity: step === 0 ? 0 : step === 1 ? 1 : 0.45 }}>
+        <g key={i} className="hm-move" style={{ ...(step === 0 ? move(x + (i ? 180 : -180), y - 80, a, 0.8) : move(x, y, a, 0.8)), opacity: step === 0 ? 0 : step === 1 ? 1 : 0.35, transitionDelay: `${i * 160}ms` }}>
           <g className="hm-swim" style={{ animationDelay: `${i * -3}s` }}><Cell /></g>
         </g>
       ))}
@@ -71,15 +108,16 @@ function Scene({ step, label }: { step: number; label: string }) {
       {Array.from({ length: 24 }, (_, i) => {
         const m = molecule(i, step);
         return (
-          <g key={i} className="hm-move" style={{ ...m.style, opacity: m.shown ? 1 : 0, transitionDelay: `${(i % 8) * 45}ms` }}>
+          <g key={i} className="hm-move" style={{ ...m.style, opacity: m.shown ? 1 : 0, transitionDelay: `${(i % 8) * 80}ms` }}>
             <g className="hm-jiggle" style={{ animationDelay: `${rand(i, 4) * -3}s` }}>
               <path className="hm-tail" d="M0 6l4 6l-7 6l7 6l-6 7" />
-              <circle className="hm-head" r="8" />
-              <circle cx="-2.5" cy="-2.5" r="2.4" fill="#fff" opacity=".85" />
+              <circle r="8" fill="url(#sc-head)" />
             </g>
           </g>
         );
       })}
+
+      <text key={`${id}-${step}`} x={LABELS[step][0]} y={LABELS[step][1]} textAnchor="middle" data-label>{LABELS[step][2]}</text>
     </svg>
   );
 }
@@ -105,11 +143,11 @@ export default function Steps() {
     <div className="hm-wrap hm-how">
       <div className="hm-lens">
         <div className="hm-lens-view">
-          <Scene step={step} label={`Stage ${step + 1}: ${STEPS[step].title}. ${STEPS[step].text}`} />
+          <Scene id="lens" step={step} label={`Stage ${step + 1}: ${STEPS[step].title}. ${STEPS[step].text}`} />
         </div>
         <div className="hm-lens-bar">
           {STEPS.map((s, i) => (
-            <button key={s.title} type="button" onClick={() => go(i)} aria-current={i === step ? 'step' : undefined}>0{i + 1}<span className="sr-only"> {s.title}</span></button>
+            <button key={s.title} type="button" onClick={() => go(i)} data-done={i < step || undefined} aria-current={i === step ? 'step' : undefined}>0{i + 1}<span>{s.title}</span></button>
           ))}
         </div>
         <ul className="hm-key">
@@ -127,7 +165,7 @@ export default function Steps() {
               <span aria-hidden>0{i + 1}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
-              <div className="hm-still"><Scene step={i} label={s.title} /></div>
+              <div className="hm-still"><Scene id={`still-${i}`} step={i} label={s.title} /></div>
             </div>
           </li>
         ))}

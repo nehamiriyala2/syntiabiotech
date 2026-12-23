@@ -37,8 +37,11 @@ All photos are from Unsplash, found with its free-license filter (https://unspla
 
 These are illustrative photos, not Synthia Biotech's facilities, staff or products.
 
-## Home background video
+## Home pillar photos
 
-Stock footage from Pexels, free to use under the Pexels license (https://www.pexels.com/license/): https://www.pexels.com/video/pattern-abstract-slow-motion-colours-3995333/ (macro of coloured liquids). Downloaded 2026-12-23; the 52-72s passage was looped with a crossfade, colour-graded to the logo's reds and golds, cropped and compressed into `public/video/`. It is abstract and illustrative: it does not show bacteria or Synthia Biotech's work.
+From Pexels, free to use under the Pexels license (https://www.pexels.com/license/). Downloaded 2026-12-23 and resized. Illustrative: not Synthia Biotech's staff or work.
 
-The posters (`hero-poster*.webp`) are the first frame of that loop.
+| File | Source |
+|---|---|
+| pillar-sprout | https://www.pexels.com/photo/37271972/ |
+| pillar-scientist | https://www.pexels.com/photo/8325983/ |
