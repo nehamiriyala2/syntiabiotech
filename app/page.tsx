@@ -1,33 +1,43 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Cell from '@/components/home/Cell';
 import { INDUSTRY_CARDS, PILLARS, PRODUCT_PHOTOS, WHY } from '@/components/home/content';
 import Hero from '@/components/home/Hero';
 import Steps from '@/components/home/Steps';
+import Tilt from '@/components/home/Tilt';
 import { Strip } from '@/components/ui/blocks';
 import { CATEGORIES, STRAINS } from '@/content/site';
+import './home.css';
 
 const title = 'Synthia Biotech | Bacillus solutions for farms, water and food';
 const description = 'Bacillus-based solutions for agriculture, aquaculture, animal nutrition, wastewater treatment and the food industry.';
 export const metadata: Metadata = { title, description, openGraph: { title, description, images: ['/images/og.jpg'] } };
 
-const Photo = ({ name, alt }: { name: string; alt: string }) => (
-  <div className="photo" data-reveal="mask"><img src={`/images/${name}.webp`} alt={alt} loading="lazy" /></div>
-);
+// One look per strain, in the order of STRAINS: photo, and how its cells are drawn (x, y, angle, spore).
+const LOOKS: { photo: string; alt: string; cells: [number, number, number, ('central' | 'end')?][] }[] = [
+  { photo: 'rd-subtilis', alt: 'Two red culture plates held in gloved hands', cells: [[150, 130, -24, 'central']] },
+  { photo: 'rd-licheniformis', alt: 'Stainless steel fermentation tanks', cells: [[76, 190, -32], [160, 138, -32, 'central'], [244, 86, -32]] },
+  { photo: 'rd-coagulans', alt: 'White capsules on a pale surface', cells: [[130, 92, 16, 'end'], [178, 184, -12, 'end']] },
+  { photo: 'rd-amylo', alt: 'Sprouting grain with visible roots', cells: [[100, 84, 62], [196, 134, 20, 'central'], [118, 200, -38]] },
+];
 
 export default function Home() {
   return (
-    <main className="page">
+    <main className="hm">
       <Hero />
+      <Tilt />
 
-      <section className="band">
-        <div className="wrap">
-          <h2 className="band-title">Driven by science, powered by nature</h2>
-          <div className="cards cards-3">
+      <section className="hm-pillars" aria-labelledby="hm-pillars-title">
+        <div className="hm-wrap">
+          <h2 id="hm-pillars-title" className="hm-display">
+            <span data-reveal="up">Driven by science,</span> <span data-reveal="up">powered by nature</span>
+          </h2>
+          <div className="hm-pillar-row">
             {PILLARS.map((p, i) => (
-              <article key={p.title} className="card lift" data-reveal="up">
-                <Photo name={p.image} alt={p.alt} />
-                <div className="pad">
-                  <span className="num">0{i + 1}</span>
+              <article key={p.title} className="hm-pillar">
+                <figure data-reveal="mask"><img src={`/images/${p.image}.webp`} alt={p.alt} loading="lazy" /></figure>
+                <div data-reveal="up">
+                  <span aria-hidden>0{i + 1}</span>
                   <h3>{p.title}</h3>
                   <p>{p.text}</p>
                 </div>
@@ -37,92 +47,107 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band mist">
-        <div className="wrap grid12 who">
-          <div className="who-photos">
-            <Photo name="who-colonies" alt="Bacterial colonies on a culture plate" />
-            <Photo name="who-lab" alt="A scientist using a pipette" />
-          </div>
-          <div className="who-text" data-reveal="up">
-            <p className="eyebrow">Who we are</p>
-            <h2>Innovating nature, empowering industries</h2>
+      <section className="hm-who" aria-labelledby="hm-who-title">
+        <div className="hm-wrap hm-who-grid">
+          <figure className="hm-who-a" data-reveal="mask"><img src="/images/who-colonies.webp" alt="Bacterial colonies on a culture plate" loading="lazy" /></figure>
+          <figure className="hm-who-b" data-reveal="mask"><img src="/images/who-lab.webp" alt="A scientist using a pipette" loading="lazy" /></figure>
+          <div className="hm-who-text" data-reveal="up">
+            <p className="hm-eyebrow">Who we are</p>
+            <h2 id="hm-who-title">Innovating nature, empowering industries</h2>
             <p>Synthia Biotech Private Limited specializes in manufacturing novel bio-based products and technologies in agriculture, aquaculture, and animal health and nutrition.</p>
             <p>Our key focus is the bioconversion of readily renewable materials into bio-based chemicals.</p>
-            <Link href="/about/" className="btn">About the company</Link>
+            <Link href="/about/" className="btn hm-btn-orange">About the company</Link>
           </div>
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <h2 className="band-title">Industries we serve</h2>
-          <div className="cards cards-5">
+      <section className="hm-industries" aria-labelledby="hm-industries-title">
+        <div className="hm-wrap">
+          <h2 id="hm-industries-title" className="hm-display" data-reveal="up">Industries we serve</h2>
+          <ul className="hm-ind">
             {INDUSTRY_CARDS.map((c) => (
-              <article key={c.title} className="card lift compact" data-reveal="up">
-                <Photo name={c.image} alt={c.alt} />
-                <div className="pad"><h3>{c.title}</h3><p>{c.text}</p></div>
-              </article>
+              <li key={c.title} data-reveal="up">
+                <article className="hm-tilt" data-tilt>
+                  <img src={`/images/${c.image}.webp`} alt={c.alt} loading="lazy" />
+                  <div><h3>{c.title}</h3><p>{c.text}</p></div>
+                </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="band mist">
-        <div className="wrap">
-          <h2 className="band-title">Why Synthia</h2>
-          <div className="cards cards-2">
+      <section className="hm-why" aria-labelledby="hm-why-title">
+        <div className="hm-wrap hm-why-grid">
+          <h2 id="hm-why-title" className="hm-display">Why Synthia</h2>
+          <ul>
             {WHY.map((w) => (
-              <div key={w.title} className="card why" data-reveal="up">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={w.icon} /></svg>
-                <div><h3>{w.title}</h3><p>{w.text}</p></div>
-              </div>
+              <li key={w.title} data-reveal="up">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={w.icon} /></svg>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <h2 className="band-title">Product categories</h2>
-          <div className="cards cards-4">
+      <section className="hm-products" aria-labelledby="hm-products-title">
+        <div className="hm-wrap">
+          <h2 id="hm-products-title" className="hm-display" data-reveal="up">Product categories</h2>
+          <ul className="hm-prod">
             {CATEGORIES.map((c) => (
-              <article key={c.id} className="card lift product" data-reveal="up">
-                <Photo name={PRODUCT_PHOTOS[c.id].image} alt={PRODUCT_PHOTOS[c.id].alt} />
-                <div className="pad">
-                  <h3>{c.name}</h3>
-                  <p>{c.text}</p>
-                  <Link href={`/contact/?category=${c.id}`} className="btn">Enquire<span className="sr-only"> about {c.name}</span></Link>
+              <li key={c.id} data-reveal="up">
+                <article className="hm-tilt" data-tilt>
+                  <figure><img src={`/images/${PRODUCT_PHOTOS[c.id].image}.webp`} alt={PRODUCT_PHOTOS[c.id].alt} loading="lazy" /></figure>
+                  <div>
+                    <h3>{c.name}</h3>
+                    <p>{c.text}</p>
+                    <Link href={`/contact/?category=${c.id}`} className="btn">Enquire<span className="sr-only"> about {c.name}</span></Link>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="hm-science" aria-labelledby="hm-how-title">
+        <header className="hm-wrap" data-reveal="up">
+          <h2 id="hm-how-title" className="hm-display">How Bacillus works</h2>
+          <p>One area of our research: biosurfactants and oil.</p>
+        </header>
+        <Steps />
+      </section>
+
+      <section className="hm-strains" aria-labelledby="hm-strains-title">
+        <div className="hm-wrap">
+          <h2 id="hm-strains-title" className="hm-display" data-reveal="up">The strains we research</h2>
+          <ol>
+            {STRAINS.map((s, i) => (
+              <li key={s.name} className={`hm-strain hm-s${i + 1}`} style={{ top: `calc(var(--header) + ${16 + i * 14}px)` }}>
+                <div className="hm-strain-text">
+                  <span aria-hidden>0{i + 1}</span>
+                  <h3><i>{s.name}</i></h3>
+                  <p>{s.text}</p>
+                  <ul>{s.focus.map((f) => <li key={f}>{f}</li>)}</ul>
                 </div>
-              </article>
+                <figure>
+                  <img src={`/images/${LOOKS[i].photo}.webp`} alt={LOOKS[i].alt} loading="lazy" />
+                  <svg viewBox="0 0 320 260" aria-hidden>
+                    <circle cx="160" cy="130" r="122" className="hm-dish" />
+                    {LOOKS[i].cells.map(([x, y, a, spore], k) => (
+                      <g key={k} transform={`translate(${x} ${y}) rotate(${a})`}>
+                        <g className="hm-swim" style={{ animationDelay: `${k * -2}s` }}><Cell spore={spore} /></g>
+                      </g>
+                    ))}
+                  </svg>
+                  <figcaption>Illustration</figcaption>
+                </figure>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="band mist">
-        <div className="wrap">
-          <div className="band-head">
-            <h2>How Bacillus works</h2>
-            <p>One area of our research: biosurfactants and oil.</p>
-            <span className="note">Simplified illustration</span>
-          </div>
-          <Steps />
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="wrap">
-          <h2 className="band-title">The strains we research</h2>
-          <div className="cards cards-4">
-            {STRAINS.map((s) => (
-              <article key={s.name} className="card pad lift strain" data-reveal="up">
-                <h3><i>{s.name}</i></h3>
-                <p>{s.text}</p>
-                <ul>{s.focus.map((f) => <li key={f}>{f}</li>)}</ul>
-              </article>
-            ))}
-          </div>
-          <p className="mt-10"><Link href="/r-and-d/" className="btn btn-alt">Explore R&D</Link></p>
+          </ol>
+          <Link href="/r-and-d/" className="btn">Explore R&D</Link>
         </div>
       </section>
 

@@ -1,74 +1,137 @@
-// "How Bacillus works": four flat SVG graphics. A simplified illustration of one research area.
-const r = (v: number) => Math.round(v * 10) / 10;
+'use client';
 
-function Molecule({ x, y, a, s = 1 }: { x: number; y: number; a: number; s?: number }) {
-  return (
-    <g transform={`translate(${r(x)} ${r(y)}) rotate(${r(a)}) scale(${s})`}>
-      <path d="M-3 5q-4 5 0 10t0 10M3 5q4 5 0 10t0 10" fill="none" stroke="#B8912F" strokeWidth="2" />
-      <circle r="6" fill="#B3161D" />
-    </g>
-  );
-}
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import Cell from './Cell';
 
-function Micelle({ cx, cy, radius, n, s }: { cx: number; cy: number; radius: number; n: number; s: number }) {
-  return (
-    <>
-      <circle cx={cx} cy={cy} r={radius * 0.55} fill="#C99A2E" />
-      {Array.from({ length: n }, (_, i) => {
-        const a = (i * 2 * Math.PI) / n;
-        return <Molecule key={i} x={cx + radius * Math.cos(a)} y={cy + radius * Math.sin(a)} a={(a * 180) / Math.PI + 90} s={s} />;
-      })}
-    </>
-  );
-}
-
-const surface = <rect x="10" y="132" width="220" height="6" rx="3" fill="#4A0D12" />;
-const oil = (
-  <>
-    <path d="M50 132c6-22 34-18 50-30s40-4 48 10 34 6 36 20z" fill="#C99A2E" />
-    <path d="M84 110q18-12 34-6" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" />
-  </>
-);
-
+// "How Bacillus works": a simplified illustration of one research area.
+// Surfactin-type biosurfactants are drawn as a ring-shaped water-loving head with one oil-loving tail.
 const STEPS = [
-  { title: 'Oil clings', text: 'Oil spreads over a surface and stays there.', art: <>{surface}{oil}</> },
-  {
-    title: 'Bacillus at work', text: 'Some Bacillus strains make biosurfactants.',
-    art: (
-      <>
-        {surface}{oil}
-        {[[28, 24, 18], [150, 18, -24], [108, 52, 8]].map(([x, y, a]) => (
-          <rect key={x} x={x} y={y} width="46" height="18" rx="9" fill="#C4766A" transform={`rotate(${a} ${x + 23} ${y + 9})`} />
-        ))}
-        {[[84, 58, 20], [68, 84, -30], [160, 62, 40], [184, 88, -10], [132, 82, 5]].map(([x, y, a]) => <Molecule key={x} x={x} y={y} a={a} s={0.8} />)}
-      </>
-    ),
-  },
-  { title: 'Micelles form', text: 'Tails turn into the oil and heads face the water.', art: <Micelle cx={120} cy={72} radius={48} n={14} s={1} /> },
-  {
-    title: 'Droplets lift', text: 'The oil breaks into small droplets.',
-    art: (
-      <>
-        {surface}
-        <Micelle cx={62} cy={62} radius={30} n={10} s={0.7} />
-        <Micelle cx={150} cy={38} radius={24} n={9} s={0.6} />
-        <Micelle cx={184} cy={94} radius={20} n={8} s={0.55} />
-      </>
-    ),
-  },
+  { title: 'Oil clings', text: 'Oil spreads over a surface and stays there.' },
+  { title: 'Bacillus at work', text: 'Some Bacillus strains make biosurfactants.' },
+  { title: 'Micelles form', text: 'Tails turn into the oil and heads face the water.' },
+  { title: 'Droplets lift', text: 'The oil breaks into small droplets.' },
 ];
 
-export default function Steps() {
+const r = (v: number) => Math.round(v * 10) / 10;
+const rand = (i: number, salt: number) => {
+  const v = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
+  return v - Math.floor(v);
+};
+const move = (x: number, y: number, rotate = 0, sx = 1, sy = sx): CSSProperties => ({ transform: `translate(${r(x)}px, ${r(y)}px) rotate(${r(rotate)}deg) scale(${sx}, ${sy})` });
+
+// x, y, angle of each cell; they drift in at step 2 and stay
+const CELLS = [[118, 116, -18], [494, 96, 24], [446, 214, -8]];
+const DROPS = [[160, 170], [322, 92], [466, 198]];
+
+function molecule(i: number, step: number): { style: CSSProperties; shown: boolean } {
+  const drop = i % 3, k = Math.floor(i / 3);
+  if (step < 2) {
+    // released around the cells (before that, still inside them and unseen)
+    const [cx, cy] = CELLS[drop];
+    return step === 0
+      ? { style: move(cx, cy, 0, 0.3), shown: false }
+      : { style: move(cx + (rand(i, 1) - 0.5) * 200, cy - 10 + rand(i, 2) * 100, rand(i, 3) * 360), shown: true };
+  }
+  if (step === 2) {
+    // packed along the face of the oil, tails inside
+    const a = Math.PI + (Math.PI * (i + 0.5)) / 24;
+    return { style: move(310 + Math.cos(a) * 160, 338 + Math.sin(a) * 104, (a * 180) / Math.PI + 90), shown: true };
+  }
+  const a = (Math.PI * 2 * k) / 8, [cx, cy] = DROPS[drop];
+  return { style: move(cx + Math.cos(a) * 54, cy + Math.sin(a) * 54, (a * 180) / Math.PI + 90), shown: true };
+}
+
+function Scene({ step, label }: { step: number; label: string }) {
   return (
-    <ol className="cards cards-4">
-      {STEPS.map((s, i) => (
-        <li key={s.title} className="card pad" data-reveal="up">
-          <svg viewBox="0 0 240 144" role="img" aria-label={s.title} className="step-art">{s.art}</svg>
-          <span className="num">0{i + 1}</span>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
-        </li>
+    <svg viewBox="0 0 620 400" className="hm-scene" role="img" aria-label={label}>
+      <rect className="hm-surface" x="0" y="336" width="620" height="64" />
+      <path className="hm-surface-top" d="M0 336h620" />
+      {[[60, 60], [250, 40], [580, 150], [40, 220], [560, 300], [380, 30]].map(([x, y], i) => (
+        <circle key={i} className="hm-bubble" cx={x} cy={y} r={3 + (i % 3) * 2} style={{ animationDelay: `${i * -1.7}s` }} />
       ))}
-    </ol>
+
+      {/* the oil film: flat at first, gathered up, then gone into droplets */}
+      <g className="hm-move" style={{ ...move(310, 338, 0, step === 3 ? 0.2 : step === 2 ? 1 : 1.25, step === 3 ? 0.1 : step === 2 ? 1 : 0.62), opacity: step === 3 ? 0 : 1 }}>
+        <path className="hm-oil" d="M-158 0C-150 -62 -92 -104 0 -104S150 -62 158 0Z" />
+        <path d="M-96 -52q28 -36 82 -38" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth="9" strokeLinecap="round" />
+      </g>
+      {DROPS.map(([x, y], i) => (
+        <g key={i} className="hm-move" style={{ ...(step === 3 ? move(x, y) : move(250 + i * 60, 318, 0, 0.3)), opacity: step === 3 ? 1 : 0 }}>
+          <circle className="hm-oil" r="36" />
+          <circle cx="-12" cy="-13" r="8" fill="#fff" opacity=".7" />
+        </g>
+      ))}
+
+      {CELLS.map(([x, y, a], i) => (
+        <g key={i} className="hm-move" style={{ ...(step === 0 ? move(x + (i ? 180 : -180), y - 80, a, 0.8) : move(x, y, a, 0.8)), opacity: step === 0 ? 0 : step === 1 ? 1 : 0.45 }}>
+          <g className="hm-swim" style={{ animationDelay: `${i * -3}s` }}><Cell /></g>
+        </g>
+      ))}
+
+      {Array.from({ length: 24 }, (_, i) => {
+        const m = molecule(i, step);
+        return (
+          <g key={i} className="hm-move" style={{ ...m.style, opacity: m.shown ? 1 : 0, transitionDelay: `${(i % 8) * 45}ms` }}>
+            <g className="hm-jiggle" style={{ animationDelay: `${rand(i, 4) * -3}s` }}>
+              <path className="hm-tail" d="M0 6l4 6l-7 6l7 6l-6 7" />
+              <circle className="hm-head" r="8" />
+              <circle cx="-2.5" cy="-2.5" r="2.4" fill="#fff" opacity=".85" />
+            </g>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export default function Steps() {
+  const [step, setStep] = useState(0);
+  const items = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setStep(items.current.indexOf(e.target as HTMLLIElement));
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    items.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const go = (i: number) => {
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    items.current[i]?.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'center' });
+  };
+
+  return (
+    <div className="hm-wrap hm-how">
+      <div className="hm-lens">
+        <div className="hm-lens-view">
+          <Scene step={step} label={`Stage ${step + 1}: ${STEPS[step].title}. ${STEPS[step].text}`} />
+        </div>
+        <div className="hm-lens-bar">
+          {STEPS.map((s, i) => (
+            <button key={s.title} type="button" onClick={() => go(i)} aria-current={i === step ? 'step' : undefined}>0{i + 1}<span className="sr-only"> {s.title}</span></button>
+          ))}
+        </div>
+        <ul className="hm-key">
+          <li><i className="k-oil" />Oil</li>
+          <li><i className="k-cell" />Bacillus cell</li>
+          <li><i className="k-head" />Biosurfactant</li>
+        </ul>
+        <p>Simplified illustration, not to scale</p>
+      </div>
+
+      <ol className="hm-how-steps">
+        {STEPS.map((s, i) => (
+          <li key={s.title} ref={(el) => { items.current[i] = el; }} data-active={i === step || undefined}>
+            <div>
+              <span aria-hidden>0{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <div className="hm-still"><Scene step={i} label={s.title} /></div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
