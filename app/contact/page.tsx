@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Form from '@/components/contact/Form';
-import Instagram from '@/components/Instagram';
 import { CATEGORIES, CONTACT, INDUSTRIES, STRAINS } from '@/content/site';
 import './contact.css';
 
@@ -66,10 +65,6 @@ export default function Contact() {
                 <div data-reveal="up">
                   <dt>Visit</dt>
                   <dd><span>{CONTACT.company}</span><span>{CONTACT.address}</span></dd>
-                </div>
-                <div data-reveal="up">
-                  <dt>Follow</dt>
-                  <dd><Instagram /></dd>
                 </div>
               </dl>
             </address>

@@ -109,7 +109,6 @@ export default function Hero() {
           </h2>
 
           <p className="abh-tag">Innovating nature, empowering industries. Driven by science, powered by nature.</p>
-          <a href="#story" className="abh-story link-btn">Our story</a>
         </div>
 
         <div className="abh-stage">

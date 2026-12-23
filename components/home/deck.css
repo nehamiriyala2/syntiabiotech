@@ -37,8 +37,21 @@
   .hm-card ul { gap: 6px; margin-top: 10px; }
   .hm-card ul li { padding: 4px 10px; font-size: 12.5px; }
 }
+/* short laptop windows (1080p at 150% is about 550px tall): tighter strips and text, still stacking */
+@media (max-height: 700px) and (min-width: 701px) {
+  .hm-strains .hm-deck { --off: 30px; --top: calc(var(--header) + 8px); --card-h: min(520px, 100svh - var(--top) - 3 * var(--off) - 8px); margin-top: 32px; }
+  .hm-card-tab { font-size: .9rem; }
+  .hm-card-tab b { font-size: 1.05rem; }
+  .hm .hm-card figure { margin: 10px 0 10px 10px; }
+  .hm-card-info { padding-block: 10px; }
+  .hm-card-info > svg { display: none; }
+  .hm .hm-card h3 { margin-top: 0; font-size: 1.4rem; }
+  .hm-card-info > p { margin-top: 8px; padding-top: 8px; font-size: 14.5px; line-height: 1.45; }
+  .hm-card ul { gap: 6px; margin-top: 10px; }
+  .hm-card ul li { padding: 3px 10px; font-size: 12.5px; }
+}
 /* very short screens (phones on their side): no stacking, every card at its full height */
-@media (max-height: 560px) {
+@media (max-height: 440px) {
   .hm-deck > li { position: static; height: auto; margin: 0; }
   .hm-deck > li + li { margin-top: 24px; }
   .hm-deck::after { display: none; }

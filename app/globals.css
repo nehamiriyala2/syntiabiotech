@@ -98,7 +98,7 @@ h3 { font-weight: 700; }
 /* ---------- header and footer ---------- */
 .site-header { position: sticky; top: 0; z-index: 30; background: var(--wine); color: color-mix(in srgb, var(--cream) 94%, var(--wine)); border-bottom: 1px solid color-mix(in srgb, var(--glow) 30%, transparent); box-shadow: 0 8px 24px -20px color-mix(in srgb, var(--deep) 80%, transparent); }
 .site-header-row { display: flex; height: 80px; align-items: center; justify-content: space-between; gap: 16px; }
-.site-logo img { width: auto; height: 54px; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cream) 30%, transparent)); }
+.site-logo img, .foot-logo { width: auto; max-width: 100%; height: 54px; object-fit: contain; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cream) 30%, transparent)); }
 .site-nav ul { display: flex; gap: 36px; font: 600 15.5px var(--font-display); letter-spacing: .01em; }
 .site-nav a { display: block; padding-block: 10px; background: var(--metal) left bottom / 0 2px no-repeat; transition: background-size .35s, color .3s; }
 .site-nav a:hover, .site-nav [aria-current='page'] { color: var(--glow); background-size: 100% 2px; }
@@ -110,14 +110,6 @@ h3 { font-weight: 700; }
 .site-footer a:hover { color: var(--glow); }
 .site-footer address { font-style: normal; }
 .foot { grid-column: span 3; }
-.foot-logo { width: 170px; height: auto; border-radius: 12px; background: var(--paper); padding: 12px; }
-/* Instagram (Instagram.tsx): a gold-ringed icon that fills with gold on hover.
-   The doubled class outranks the link rules of the footer and the contact page. */
-.social.social { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid color-mix(in srgb, var(--glow) 70%, transparent); border-radius: 50%; color: var(--glow); transition: color .3s, background-color .3s, transform .3s; }
-.social.social:hover { background: var(--glow); color: var(--night); transform: translateY(-3px); }
-.social svg { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-.social:hover svg { transform: rotate(-8deg) scale(1.08); }
-@media (prefers-reduced-motion: reduce) { .social.social, .social svg { transition: none; } .social.social:hover, .social:hover svg { transform: none; } }
 .legal { margin-top: 48px; border-top: 1px solid color-mix(in srgb, var(--glow) 25%, transparent); padding-top: 20px; font-size: 14px; }
 
 .band-head p { margin-top: 12px; }

@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Instagram from '@/components/Instagram';
 import { CONTACT, NAV } from '@/content/site';
 
 export default function Footer() {
@@ -8,7 +7,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="grid12">
           <div className="foot">
-            <img src="/logo/synthia-logo-full.webp" alt="Synthia Biotech" width={170} height={133} loading="lazy" className="foot-logo" />
+            <img src="/logo/synthia-logo-header-clear.webp" alt="Synthia Biotech" width={208} height={56} loading="lazy" className="foot-logo" />
             <p className="mt-4">Bacillus-based biotechnology. {CONTACT.company}.</p>
           </div>
           <div className="foot">
@@ -24,7 +23,6 @@ export default function Footer() {
             <div className="foot">
               <h2>Business hours</h2>
               {CONTACT.hours.map(([d, h]) => <p key={d}>{d}: {h}</p>)}
-              <div className="mt-4"><Instagram /></div>
             </div>
         </div>
         <p className="legal">© {CONTACT.company}</p>
