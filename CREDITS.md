@@ -4,7 +4,7 @@ All photos are from Unsplash, found with its free-license filter (https://unspla
 
 | File | Used for | Source |
 |---|---|---|
-| hero-*, og | Home hero, social preview | https://unsplash.com/photos/3bnkCh71WjY |
+| og | Social preview | https://unsplash.com/photos/3bnkCh71WjY |
 | pillar-solutions | Pillar 01 | https://unsplash.com/photos/4KnaYSLHnAI |
 | pillar-research | Pillar 02 | https://unsplash.com/photos/scientist-using-pipette-with-test-tubes-in-lab-RlOAwXt2fEA |
 | pillar-quality | Pillar 03 | https://unsplash.com/photos/QHBtGNo580Y |
@@ -36,3 +36,17 @@ All photos are from Unsplash, found with its free-license filter (https://unspla
 | cat-enzymes | Products page | https://unsplash.com/photos/gloved-hand-holding-laboratory-beaker-cuqp2Jzz_lY |
 
 These are illustrative photos, not Synthia Biotech's facilities, staff or products.
+
+## Home background video
+
+Stock footage from Pexels, free to use under the Pexels license (https://www.pexels.com/license/). Downloaded 2026-12-23, trimmed, cropped, joined with crossfades and compressed into `public/video/`. It is illustrative and does not show Synthia Biotech's facilities, staff or products.
+
+| Order | Shot | Source |
+|---|---|---|
+| 1 | Crop fields from the air | https://www.pexels.com/video/36796034/ |
+| 2 | Fish farm ponds | https://www.pexels.com/video/28751705/ |
+| 3 | Cattle feeding | https://www.pexels.com/video/19220545/ |
+| 4 | Water treatment plant | https://www.pexels.com/video/27114635/ |
+| 5 | Microscope | https://www.pexels.com/video/4114797/ |
+
+The posters (`hero-poster*.webp`) are the first frame of that loop.

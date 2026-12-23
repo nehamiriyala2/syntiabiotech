@@ -8,6 +8,13 @@ import { NAV } from '@/content/site';
 export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const check = () => setScrolled(scrollY > 8);
+    check();
+    addEventListener('scroll', check, { passive: true });
+    return () => removeEventListener('scroll', check);
+  }, [path]);
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
@@ -24,11 +31,16 @@ export default function Header() {
     );
   });
 
+  const dark = path.startsWith('/about'); // About keeps a dark header all the way down
+
+  const ivory = path.startsWith('/contact'); // Contact has an ivory header
+
+  // the header is clear over the Home video and the About hero until the page scrolls or the menu opens
   return (
-    <header className="site-header">
+    <header className="site-header" data-dark={dark ? '' : undefined} data-tone={ivory ? 'ivory' : undefined} data-over={(path === '/' || path.startsWith('/about')) && !scrolled && !open ? '' : undefined}>
       <div className="wrap site-header-row">
-        <Link href="/" aria-label="Synthia Biotech home">
-          <img src="/logo/synthia-logo-header.webp" alt="Synthia Biotech" width={190} height={52} />
+        <Link href="/" aria-label="Synthia Biotech home" className="site-logo">
+          <img src={`/logo/synthia-logo-header${path === '/' || dark || ivory ? '-clear' : ''}.webp`} alt="Synthia Biotech" width={208} height={56} />
         </Link>
         <nav aria-label="Main" className="site-nav"><ul>{links}</ul></nav>
         <Link href="/contact/" className="btn site-header-cta">Get in Touch</Link>

@@ -1,12 +1,7 @@
-'use client';
-
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { CONTACT, NAV } from '@/content/site';
 
 export default function Footer() {
-  // The Contact page already shows the details and hours in its body.
-  const slim = usePathname().startsWith('/contact');
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -19,7 +14,6 @@ export default function Footer() {
             <h2>Pages</h2>
             {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
           </div>
-          {!slim && (<>
             <div className="foot">
               <h2>Contact</h2>
               <address>{CONTACT.address}</address>
@@ -31,7 +25,6 @@ export default function Footer() {
               {CONTACT.hours.map(([d, h]) => <p key={d}>{d}: {h}</p>)}
               <a className="mt-3" href={CONTACT.instagram} target="_blank" rel="noopener">Instagram</a>
             </div>
-          </>)}
         </div>
         <p className="legal">© {CONTACT.company}</p>
       </div>

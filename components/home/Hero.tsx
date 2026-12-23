@@ -1,0 +1,70 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+
+// Phones get a portrait cut. Visitors who ask for reduced motion match no source, so
+// nothing downloads and the still poster stays.
+const MOTION = '(prefers-reduced-motion: no-preference)';
+const SOURCES = [
+  { file: 'mobile.webm', type: 'video/webm', media: `${MOTION} and (max-width: 767px)` },
+  { file: 'mobile.mp4', type: 'video/mp4', media: `${MOTION} and (max-width: 767px)` },
+  { file: 'desktop.webm', type: 'video/webm', media: `${MOTION} and (min-width: 768px)` },
+  { file: 'desktop.mp4', type: 'video/mp4', media: `${MOTION} and (min-width: 768px)` },
+];
+
+export default function Hero() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v || !matchMedia(MOTION).matches) return;
+    v.muted = true; // React does not always set this before autoplay is judged
+    setPlaying(!v.paused);
+    v.play().catch(() => {}); // blocked autoplay leaves the poster and the play button
+  }, []);
+
+  const toggle = () => {
+    const v = video.current;
+    if (!v) return;
+    if (v.paused) v.play().catch(() => {});
+    else v.pause();
+  };
+
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-media" aria-hidden>
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/video/hero-poster-mobile.webp" />
+          <img src="/video/hero-poster.webp" alt="" fetchPriority="high" />
+        </picture>
+        <video ref={video} autoPlay muted loop playsInline preload="auto" tabIndex={-1}
+          onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+          {SOURCES.map((s) => <source key={s.file} src={`/video/hero-${s.file}`} type={s.type} media={s.media} />)}
+        </video>
+      </div>
+
+      <div className="wrap">
+        <div className="hero-copy">
+          <h1 id="hero-title">
+            {['Bacillus-Based', 'Biotechnology for a', 'Sustainable Future'].map((line) => (
+              <span key={line} className="line"><span>{line} </span></span>
+            ))}
+          </h1>
+          <p>Harnessing the power of microbial innovation to develop cutting-edge solutions for agriculture, aquaculture, animal nutrition, wastewater treatment and food industry.</p>
+          <div className="btns">
+            <Link href="/products/" className="btn">Explore Products</Link>
+            <Link href="/contact/" className="btn btn-ghost">Talk to Us</Link>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" className="hero-pause" onClick={toggle} aria-label={playing ? 'Pause background video' : 'Play background video'}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden>
+          <path d={playing ? 'M7 5h3.5v14H7zM13.500 5H17v14h-3.500z' : 'M8 5l11 7-11 7z'} />
+        </svg>
+      </button>
+    </section>
+  );
+}

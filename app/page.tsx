@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { INDUSTRY_CARDS, PILLARS, PRODUCT_PHOTOS, WHY } from '@/components/home/content';
+import Hero from '@/components/home/Hero';
 import Steps from '@/components/home/Steps';
 import { Strip } from '@/components/ui/blocks';
 import { CATEGORIES, STRAINS } from '@/content/site';
@@ -16,20 +17,7 @@ const Photo = ({ name, alt }: { name: string; alt: string }) => (
 export default function Home() {
   return (
     <main className="page">
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-media">
-          <img data-parallax alt="Green crop fields under a blue sky" fetchPriority="high" src="/images/hero-1400.webp"
-            srcSet="/images/hero-800.webp 800w, /images/hero-1400.webp 1400w, /images/hero-2000.webp 2000w, /images/hero-2800.webp 2800w" sizes="100vw" />
-        </div>
-        <div className="wrap hero-text">
-          <h1 id="hero-title">Bacillus solutions for farms, water and food</h1>
-          <p>For agriculture, aquaculture, animal nutrition, wastewater treatment and the food industry.</p>
-          <div className="btns">
-            <Link href="/products/" className="btn">Explore products</Link>
-            <Link href="/contact/" className="btn btn-alt">Get in Touch</Link>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       <section className="band">
         <div className="wrap">

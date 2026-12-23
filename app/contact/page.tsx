@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Form from '@/components/contact/Form';
-import { Banner } from '@/components/ui/blocks';
 import { CATEGORIES, CONTACT, INDUSTRIES, STRAINS } from '@/content/site';
+import './contact.css';
 
 const title = 'Contact | Synthia Biotech';
 const description = `Contact Synthia Biotech, Hyderabad. Phone ${CONTACT.phones.join(' or ')}.`;
@@ -18,51 +18,78 @@ const FAQ: [string, string][] = [
 
 export default function Contact() {
   const q = encodeURIComponent(CONTACT.address);
+  const maps = `https://www.google.com/maps/search/?api=1&query=${q}`;
   return (
-    <main className="page">
-      <Banner image="contact-banner" alt="A green leaf covered in water droplets" title="Contact us"
-        line="Get in touch with our team to discuss how our microbial solutions can address your specific needs." />
-
-      <section className="band">
-        <div className="wrap cards cards-3">
-          <div className="card pad">
-            <h2 className="card-title">Phone</h2>
-            {CONTACT.phones.map((p) => <p key={p}><a href={`tel:+91${p}`}>{p}</a></p>)}
+    <main className="ct">
+      <section className="ct-hero" aria-labelledby="ct-title">
+        <div className="ct-wrap ct-hero-grid">
+          <div>
+            <h1 id="ct-title">Contact us</h1>
+            <p>Get in touch with our team to discuss how our microbial solutions can address your specific needs.</p>
           </div>
-          <div className="card pad">
-            <h2 className="card-title">Email</h2>
-            <p><a className="break-all" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
-            <p><a href={CONTACT.instagram} target="_blank" rel="noopener">Instagram</a></p>
-          </div>
-          <div className="card pad">
-            <h2 className="card-title">Address</h2>
-            <address className="mt-2 not-italic">{CONTACT.address}</address>
-            <p><a className="underline" target="_blank" rel="noopener" href={`https://www.google.com/maps/search/?api=1&query=${q}`}>Open in Google Maps</a></p>
+          <div className="ct-visual" data-reveal="up">
+            <div>
+              <img alt="A researcher using a pipette in a laboratory" fetchPriority="high" src="/images/who-lab.webp" />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="band mist">
-        <div className="wrap contact-grid">
-          <div>
-            <h2 className="band-title">Send a message</h2>
-            <Form />
-          </div>
-          <div>
-            <h2 className="band-title">Find us</h2>
-            <iframe className="map" title="Map showing the Synthia Biotech address" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+      <section className="ct-details" aria-label="Contact details">
+        <ol className="ct-wrap ct-rows">
+          <li data-reveal="up">
+            <span aria-hidden>01</span>
+            <h2>Phone</h2>
+            <p className="ct-big">{CONTACT.phones.map((n) => <a key={n} href={`tel:+91${n}`}>{n}</a>)}</p>
+            <a className="ct-go" href={`tel:+91${CONTACT.phones[0]}`} aria-label={`Call ${CONTACT.phones[0]}`}>→</a>
+          </li>
+          <li data-reveal="up">
+            <span aria-hidden>02</span>
+            <h2>Email</h2>
+            <div>
+              <p className="ct-big"><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+              <a className="ct-sub" href={CONTACT.instagram} target="_blank" rel="noopener">Instagram</a>
+            </div>
+            <a className="ct-go" href={`mailto:${CONTACT.email}`} aria-label="Send an email">→</a>
+          </li>
+          <li data-reveal="up">
+            <span aria-hidden>03</span>
+            <h2>Address</h2>
+            <div>
+              <address className="ct-big">{CONTACT.address}</address>
+              <a className="ct-sub" target="_blank" rel="noopener" href={maps}>Open in Google Maps</a>
+            </div>
+            <a className="ct-go" target="_blank" rel="noopener" href={maps} aria-label="Open the address in Google Maps">→</a>
+          </li>
+        </ol>
+      </section>
+
+      <section className="ct-message" aria-labelledby="ct-form-title">
+        <div className="ct-wrap">
+          <h2 id="ct-form-title">Send a message</h2>
+          <div className="ct-form" data-reveal="up"><Form /></div>
+        </div>
+      </section>
+
+      <section className="ct-visit" aria-labelledby="ct-map-title">
+        <div className="ct-wrap">
+          <div className="ct-map-col">
+            <h2 id="ct-map-title">Find us</h2>
+            <iframe className="ct-map" title="Map showing the Synthia Biotech address" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
               src={`https://www.google.com/maps?q=${q}&output=embed`} />
-            <h3 className="mt-8">Business hours</h3>
-            <dl className="hours">
+          </div>
+          <div className="ct-hours-col" data-reveal="up">
+            <h3>Business hours</h3>
+            <dl className="ct-hours">
               {CONTACT.hours.map(([d, t]) => <div key={d}><dt>{d}</dt><dd>{t}</dd></div>)}
             </dl>
           </div>
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap faq">
-          <h2 className="band-title">Common questions</h2>
+      <section className="ct-faq" aria-labelledby="ct-faq-title">
+        <div className="ct-wrap">
+          <h2 id="ct-faq-title">Common questions</h2>
           {FAQ.map(([question, answer]) => (
             <details key={question}><summary>{question}</summary><p>{answer}</p></details>
           ))}
