@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState, type CSSProperties } from 'react';
-import Micelle from './Micelle';
+import Bacilli from './Bacilli';
 
 const PHRASES = ['a Sustainable Future', 'Agriculture', 'Aquaculture', 'Animal Nutrition', 'Wastewater Treatment', 'the Food Industry'];
 
@@ -39,7 +39,10 @@ export default function Hero() {
           </div>
         </div>
         <div className="hm-visual">
-          <Micelle paused={paused} />
+          <div className="hm-field">
+            <Bacilli paused={paused} />
+          </div>
+          <p className="hm-caption">Illustration: <i>Bacillus</i> cells and biosurfactants</p>
         </div>
       </div>
 
