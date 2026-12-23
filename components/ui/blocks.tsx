@@ -3,11 +3,15 @@ import type { ReactNode } from 'react';
 export function Banner({ image, alt, title, line }: { image: string; alt: string; title: string; line: string }) {
   return (
     <section className="banner">
-      <img data-parallax alt={alt} fetchPriority="high" src={`/images/${image}-1600.webp`}
-        srcSet={`/images/${image}-800.webp 800w, /images/${image}-1600.webp 1600w, /images/${image}-2400.webp 2400w`} sizes="100vw" />
-      <div className="wrap">
-        <h1>{title}</h1>
-        <p>{line}</p>
+      <div className="wrap banner-grid">
+        <div>
+          <h1>{title}</h1>
+          <p>{line}</p>
+        </div>
+        <div className="banner-photo">
+          <img alt={alt} fetchPriority="high" src={`/images/${image}-1600.webp`}
+            srcSet={`/images/${image}-800.webp 800w, /images/${image}-1600.webp 1600w, /images/${image}-2400.webp 2400w`} sizes="(max-width: 800px) 92vw, 520px" />
+        </div>
       </div>
     </section>
   );
