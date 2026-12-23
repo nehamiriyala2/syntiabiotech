@@ -5,7 +5,10 @@ import { useEffect } from 'react';
 
 /**
  * The site's one scroll-reveal: page headings rise into place, pictures fade in softly,
- * [data-reveal] ("up", "mask", "line" or "words") elements animate, and [data-parallax] drifts.
+ * [data-reveal] elements animate, and [data-parallax] drifts (its value is the speed).
+ * Kinds: up, mask, line, words (headings); left, right (slide); text (words one by one,
+ * with data-from="left|right"); zoom (pictures); arch (rises inside its frame);
+ * card (lifts in, then its numeral, icon and tags follow); num (labels and numbers).
  * Nothing is ever hidden by CSS: only this script holds or animates an element,
  * so if this script fails the page is simply static.
  */
@@ -60,6 +63,40 @@ export default function Reveal() {
         io.unobserve(e.target);
         const el = e.target as HTMLElement;
         const mask = el.dataset.reveal === 'mask';
+        const kind = el.dataset.reveal;
+        const ease = 'cubic-bezier(.2,.7,.2,1)';
+        const delay = Math.min(order, 6) * 90;
+        const far = innerWidth < 700 ? 20 : 40;
+        const slide = (from?: string) => (from === 'left' ? -far : from === 'right' ? far : 0);
+        const enterFrom = (node: Element, start: Keyframe, duration: number, after = 0) =>
+          play(node, [{ opacity: 0, ...start }, { opacity: 1, translate: '0 0', scale: '1' }], { duration, delay: delay + after, easing: ease, fill: 'backwards' });
+        if (kind === 'left' || kind === 'right') { enterFrom(el, { translate: `${slide(kind)}px 0` }, 850); order++; continue; }
+        if (kind === 'num') { enterFrom(el, { translate: '-14px 0', scale: '.86' }, 650, 150); order++; continue; }
+        if (kind === 'text') {
+          enterFrom(el, { translate: `${slide(el.dataset.from)}px 0` }, 800);
+          el.querySelectorAll('[data-w]').forEach((w, i) => w.animate([{ opacity: 0, translate: '0 .6em' }, { opacity: 1, translate: '0 0' }], { duration: 500, delay: delay + 120 + i * 20, easing: ease, fill: 'backwards' }));
+          order++;
+          continue;
+        }
+        if (kind === 'zoom') {
+          enterFrom(el, { scale: '.93' }, 900);
+          el.querySelector('img')?.animate([{ scale: '1.14' }, { scale: '1' }], { duration: 1400, delay, easing: ease, fill: 'backwards' });
+          order++;
+          continue;
+        }
+        if (kind === 'arch' && el.firstElementChild) {
+          play(el.firstElementChild, [{ clipPath: 'inset(100% 0 0 0)', translate: '0 30px' }, { clipPath: 'inset(0% 0 0 0)', translate: '0 0' }], { duration: 900, delay, easing: ease, fill: 'backwards' });
+          order++;
+          continue;
+        }
+        if (kind === 'card') {
+          // cards take turns coming from below and from above
+          const turn = [...el.parentElement!.children].indexOf(el) % 2 ? -28 : 36;
+          enterFrom(el, { translate: `0 ${turn}px`, scale: '.96' }, 800);
+          el.querySelectorAll(':scope b, :scope svg, :scope ul li').forEach((part, i) => part.animate([{ opacity: 0, translate: '0 10px', scale: '.8' }, { opacity: 1, translate: '0 0', scale: '1' }], { duration: 500, delay: delay + 350 + i * 90, easing: ease, fill: 'backwards' }));
+          order++;
+          continue;
+        }
         if (el.dataset.reveal === 'words') {
           el.querySelectorAll('[data-w]').forEach((w, i) => w.animate([{ transform: 'translateY(115%) rotate(4deg)' }, { transform: 'none' }], { duration: 850, delay: i * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
           el.querySelectorAll('[data-line]').forEach((l, i) => l.animate([{ backgroundSize: '0% 3px' }, { backgroundSize: '100% 3px' }], { duration: 900, delay: 700 + i * 200, easing: 'ease-out', fill: 'backwards' }));
@@ -147,7 +184,7 @@ export default function Reveal() {
     const layers = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
     const wide = matchMedia('(min-width: 801px)');
     const move = () => layers.forEach((l) => {
-      l.style.transform = wide.matches ? `translateY(${Math.min(scrollY, innerHeight) * 0.12}px)` : '';
+      l.style.transform = wide.matches ? `translateY(${Math.min(scrollY, innerHeight) * (Number(l.dataset.parallax) || 0.12)}px)` : '';
     });
     addEventListener('scroll', move, { passive: true });
     move();

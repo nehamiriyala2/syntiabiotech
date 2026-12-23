@@ -16,7 +16,7 @@
   --brand: var(--maroon);
   --brand-dark: color-mix(in srgb, var(--maroon) 92%, black);
   --deep: color-mix(in srgb, var(--maroon) 90%, black);
-  --wine: color-mix(in srgb, var(--maroon) 92%, var(--cream));      /* header, footer */
+  --wine: color-mix(in srgb, var(--maroon) 92%, var(--cream));      /* footer */
   --wine-warm: color-mix(in srgb, var(--maroon) 85%, var(--cream)); /* the light end of burgundy gradients */
   --night: color-mix(in srgb, var(--maroon) 80%, black);
   --accent: var(--gold);
@@ -55,25 +55,26 @@ h3 { font-weight: 700; }
 .page h3 { font-size: 1.25rem; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 /* ---------- buttons: the only button styles on the site ----------
-   One shape and size: primary is a soft gold, .btn-alt is a gold-edged outline
-   (ivory on light grounds, clear glass on burgundy).
-   A light follows the pointer (set by Reveal.tsx) and the arrow slides on hover. */
-.btn { --edge: color-mix(in srgb, var(--gold) 80%, black); position: relative; isolation: isolate; overflow: hidden; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 12px; min-height: 46px; padding: 5px 8px 5px 22px; border: 1px solid var(--edge); border-radius: 999px; background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 52%, var(--cream)), var(--gold)); color: var(--night); font: 700 14px/1.25 var(--font-display); letter-spacing: .02em; cursor: pointer; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 60%, transparent), 0 8px 18px -14px color-mix(in srgb, var(--deep) 70%, transparent); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s, border-color .35s; }
-.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(130px circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--paper) 45%, transparent), transparent 65%); opacity: 0; transition: opacity .35s; }
-.btn::after, .link-btn::after { content: ''; flex: none; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='17' cy='17' r='16' stroke-opacity='.5'/%3E%3Cpath d='M11 17h12M18.500 12l5 5-5 5' stroke-width='1.7'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-.btn::after { width: 26px; height: 26px; }
-.link-btn::after { width: 28px; height: 28px; }
-.btn:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 70%, transparent), 0 14px 22px -16px color-mix(in srgb, var(--deep) 80%, transparent); }
+   A cut-leaf shape (two round corners, two tight ones) that swaps its corners on hover,
+   a raised lower edge, and the arrow set in its own burgundy tile. Primary is soft gold,
+   .btn-alt is ivory. A light follows the pointer (set by Reveal.tsx). */
+.btn { --edge: color-mix(in srgb, var(--gold) 80%, black); --lip: color-mix(in srgb, var(--gold) 62%, var(--maroon)); --drop: 0 14px 20px -16px color-mix(in srgb, var(--deep) 85%, transparent); position: relative; isolation: isolate; overflow: hidden; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 16px; min-height: 48px; padding: 5px 6px 5px 22px; border: 1px solid var(--edge); border-radius: 16px 4px 16px 4px; background: linear-gradient(170deg, color-mix(in srgb, var(--gold) 38%, var(--cream)), color-mix(in srgb, var(--gold) 90%, var(--cream)) 70%); color: var(--night); font: 700 14px/1.25 var(--font-display); letter-spacing: .02em; cursor: pointer; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 75%, transparent), 0 3px 0 var(--lip), var(--drop); transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s, border-radius .45s cubic-bezier(.2, .7, .2, 1); }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(130px circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--paper) 55%, transparent), transparent 65%); opacity: 0; transition: opacity .35s; }
+.btn::after, .link-btn::after { content: ''; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23faf5e9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 7l5 5-5 5'/%3E%3C/svg%3E") var(--arrow-at, center) center / 16px no-repeat, linear-gradient(160deg, var(--wine-warm), var(--brand) 70%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 25%, transparent); transition: background-position .3s, border-radius .45s cubic-bezier(.2, .7, .2, 1); }
+.btn::after { width: 36px; height: 36px; border-radius: 11px 3px 11px 3px; }
+.link-btn::after { width: 30px; height: 30px; border-radius: 9px 3px 9px 3px; }
+.btn:hover { border-radius: 4px 16px 4px 16px; transform: translateY(-2px); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 75%, transparent), 0 4px 0 var(--lip), var(--drop); }
+.btn:hover::after { border-radius: 3px 11px 3px 11px; }
+.link-btn:hover::after { border-radius: 3px 9px 3px 9px; }
+.btn:hover::after, .link-btn:hover::after { --arrow-at: calc(50% + 3px); background-position: calc(50% + 3px) center, 0 0; }
 .btn:hover::before, .btn:focus-visible::before { opacity: 1; }
-.btn:hover::after, .link-btn:hover::after { transform: translateX(5px); }
-.btn:active { transform: translateY(0) scale(.98); }
-.btn:disabled { transform: none; box-shadow: none; cursor: progress; opacity: .75; }
-.btn-alt { background: var(--paper); color: var(--deep); }
-/* burgundy grounds */
-:is(.hm-hero, .hm-who, .abh, .ab-dark, .banner, .site-header) .btn-alt { --edge: var(--glow); background: color-mix(in srgb, var(--paper) 12%, transparent); color: var(--paper); }
-:is(.hm-hero, .hm-who, .abh, .ab-dark, .banner, .site-header) .link-btn { color: var(--glow); }
-.link-btn { display: inline-flex; width: fit-content; align-items: center; gap: 10px; min-height: 44px; color: var(--brand); font: 700 15px/1.25 var(--font-display); letter-spacing: .02em; cursor: pointer; }
+.btn:active { transform: translateY(2px); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper) 60%, transparent), 0 1px 0 var(--lip); }
+.btn:disabled { transform: none; cursor: progress; opacity: .75; }
+.btn-alt { --lip: color-mix(in srgb, var(--gold) 70%, var(--cream)); background: linear-gradient(170deg, var(--paper), var(--mist)); color: var(--deep); }
+.link-btn { display: inline-flex; width: fit-content; align-items: center; gap: 12px; min-height: 44px; color: var(--brand); font: 700 15px/1.25 var(--font-display); letter-spacing: .02em; cursor: pointer; }
 .link-btn:hover { text-decoration: underline 1px; text-underline-offset: 6px; }
+:is(.hm-hero, .hm-who, .abh, .ab-dark, .banner) .link-btn { color: var(--glow); }
+@media (prefers-reduced-motion: reduce) { .btn, .btn::before, .btn::after, .link-btn::after, .icon-btn { transition: none; } .btn:hover { transform: none; } }
 .icon-btn { display: inline-grid; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--glow); background: color-mix(in srgb, var(--night) 72%, transparent); color: var(--paper); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glow) 30%, transparent); cursor: pointer; backdrop-filter: blur(12px); transition: background-color .3s, color .3s, transform .3s, box-shadow .3s; }
 .icon-btn:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glow) 50%, transparent), 0 0 0 4px color-mix(in srgb, var(--glow) 25%, transparent); }
 @media (prefers-reduced-motion: reduce) { .btn, .btn::before, .btn::after, .link-btn::after, .icon-btn { transition: none; } }
@@ -96,13 +97,14 @@ h3 { font-weight: 700; }
 .num { display: block; margin-bottom: 8px; color: var(--brand); font: 800 2rem var(--font-display); }
 
 /* ---------- header and footer ---------- */
-.site-header { position: sticky; top: 0; z-index: 30; background: var(--wine); color: color-mix(in srgb, var(--cream) 94%, var(--wine)); border-bottom: 1px solid color-mix(in srgb, var(--glow) 30%, transparent); box-shadow: 0 8px 24px -20px color-mix(in srgb, var(--deep) 80%, transparent); }
+.site-header { position: sticky; top: 0; z-index: 30; background: #fff; color: var(--deep); border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); box-shadow: 0 8px 24px -20px color-mix(in srgb, var(--deep) 45%, transparent); }
 .site-header-row { display: flex; height: 80px; align-items: center; justify-content: space-between; gap: 16px; }
-.site-logo img, .foot-logo { width: auto; max-width: 100%; height: 54px; object-fit: contain; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cream) 30%, transparent)); }
+.site-logo img, .foot-logo { width: auto; max-width: 100%; height: 54px; object-fit: contain; }
+.foot-logo { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cream) 30%, transparent)); }
 .site-nav ul { display: flex; gap: 36px; font: 600 15.5px var(--font-display); letter-spacing: .01em; }
-.site-nav a { display: block; padding-block: 10px; background: var(--metal) left bottom / 0 2px no-repeat; transition: background-size .35s, color .3s; }
-.site-nav a:hover, .site-nav [aria-current='page'] { color: var(--glow); background-size: 100% 2px; }
-.burger.icon-btn { display: none; }
+.site-nav a { display: block; padding-block: 10px; background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 2px no-repeat; transition: background-size .35s, color .3s; }
+.site-nav a:hover, .site-nav [aria-current='page'] { color: var(--accent-text); background-size: 100% 2px; }
+.burger.icon-btn { display: none; border-color: var(--gold); background: transparent; color: var(--deep); box-shadow: none; }
 .mobile-menu { display: none; }
 .site-footer { background: var(--wine); color: var(--cream); border-top: 2px solid color-mix(in srgb, var(--gold) 70%, transparent); padding: 56px 0 20px; font-size: 16px; }
 .site-footer h2 { margin-bottom: 14px; color: var(--glow); font-size: 1.05rem; }
@@ -164,9 +166,9 @@ h3 { font-weight: 700; }
 @media (max-width: 900px) {
   .site-nav, .site-header-cta { display: none; }
   .burger.icon-btn { display: inline-grid; }
-  .mobile-menu:not([hidden]) { display: block; border-top: 1px solid color-mix(in srgb, var(--glow) 28%, transparent); background: var(--wine); padding: 8px 24px 24px; }
-  .mobile-menu li a { display: block; padding-block: 12px; font-weight: 600; border-bottom: 1px solid color-mix(in srgb, var(--cream) 14%, transparent); }
-  .mobile-menu li [aria-current] { color: var(--glow); }
+  .mobile-menu:not([hidden]) { display: block; border-top: 1px solid var(--line); background: #fff; padding: 8px 24px 24px; }
+  .mobile-menu li a { display: block; padding-block: 12px; font-weight: 600; border-bottom: 1px solid var(--line); }
+  .mobile-menu li [aria-current] { color: var(--accent-text); }
   .mobile-menu .btn { margin-top: 16px; }
 }
 @media (max-width: 800px) {

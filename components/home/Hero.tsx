@@ -33,7 +33,7 @@ export default function Hero() {
           </h1>
           <p>Harnessing the power of microbial innovation to develop cutting-edge solutions for agriculture, aquaculture, animal nutrition, wastewater treatment and food industry.</p>
         </div>
-        <div className="hm-visual">
+        <div className="hm-visual" data-parallax="0.07">
           <div className="hm-field">
             <Bacilli paused={paused} />
           </div>
