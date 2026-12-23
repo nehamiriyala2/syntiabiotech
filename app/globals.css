@@ -99,12 +99,15 @@ h3 { font-weight: 700; }
 .num { display: block; margin-bottom: 8px; color: var(--brand); font: 800 2rem var(--font-display); }
 
 /* ---------- header and footer ---------- */
-.site-header { position: sticky; top: 0; z-index: 30; background: #fff; color: var(--deep); border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); box-shadow: 0 8px 24px -20px color-mix(in srgb, var(--deep) 45%, transparent); }
-.site-header-row { display: flex; height: 80px; align-items: center; justify-content: space-between; gap: 16px; }
-.site-logo img, .foot-logo { width: auto; max-width: 100%; height: 54px; object-fit: contain; }
-.site-nav ul { display: flex; gap: 36px; font: 600 15.5px var(--font-display); letter-spacing: .01em; }
-.site-nav a { display: block; padding-block: 10px; background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 2px no-repeat; transition: background-size .35s, color .3s; }
-.site-nav a:hover, .site-nav [aria-current='page'] { color: var(--accent-text); background-size: 100% 2px; }
+/* a rounded bar floating over the page; 11px above it + 70px of bar = --header */
+.site-header { position: sticky; top: 0; z-index: 30; height: var(--header); margin-bottom: calc(-1 * var(--header)); padding-top: 11px; color: var(--deep); pointer-events: none; }
+.site-header > * { pointer-events: auto; }
+.site-header-row { display: flex; width: calc(100% - 32px); max-width: 1216px; height: 70px; align-items: center; justify-content: space-between; gap: 16px; padding-inline: 24px 11px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, #fff 94%, transparent); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 14px 34px -20px color-mix(in srgb, var(--deep) 45%, transparent); }
+.site-logo img, .foot-logo { width: auto; max-width: 100%; height: 50px; object-fit: contain; }
+.site-nav ul { display: flex; gap: 6px; font: 600 15.5px var(--font-display); letter-spacing: .01em; }
+.site-nav a { display: block; padding: 10px 18px; border: 1px solid transparent; border-radius: 999px; transition: background-color .25s, border-color .25s, color .25s; }
+.site-nav a:hover { background: color-mix(in srgb, var(--brand) 6%, transparent); }
+.site-nav [aria-current='page'] { border-color: color-mix(in srgb, var(--brand) 16%, transparent); background: color-mix(in srgb, var(--brand) 9%, transparent); color: var(--brand); }
 .burger.icon-btn { display: none; border-color: var(--brand); background: transparent; color: var(--brand); }
 .mobile-menu { display: none; }
 .site-footer { background: var(--wine); color: var(--cream); border-top: 2px solid color-mix(in srgb, var(--gold) 70%, transparent); padding: 56px 0 20px; font-size: 16px; }
@@ -115,6 +118,13 @@ h3 { font-weight: 700; }
 .foot { grid-column: span 3; }
 .foot-logo { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cream) 35%, transparent)); }
 .legal { margin-top: 48px; border-top: 1px solid color-mix(in srgb, var(--glow) 28%, transparent); padding-top: 20px; font-size: 14px; }
+
+main > :first-child:not(.banner) { border-top: var(--header) solid transparent; }
+.hm .hm-hero { min-height: max(620px, 100svh); }
+.ab .abh { min-height: max(560px, 100svh); }
+@media (max-width: 900px) { .hm .hm-hero, .ab .abh { min-height: 0; } }
+.page .banner { min-height: calc(420px + var(--header)); padding-top: calc(72px + var(--header)); }
+@media (max-width: 800px) { .page .banner { min-height: calc(320px + var(--header)); padding-top: calc(48px + var(--header)); } }
 
 .band-head p { margin-top: 12px; }
 
@@ -168,7 +178,7 @@ h3 { font-weight: 700; }
 @media (max-width: 900px) {
   .site-nav, .site-header-cta { display: none; }
   .burger.icon-btn { display: inline-grid; }
-  .mobile-menu:not([hidden]) { display: block; border-top: 1px solid var(--line); background: #fff; padding: 8px 24px 24px; }
+  .mobile-menu:not([hidden]) { display: block; max-height: calc(100svh - var(--header) - 16px); overflow-y: auto; width: calc(100% - 32px); margin: 8px auto 0; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: 0 24px 40px -22px color-mix(in srgb, var(--deep) 55%, transparent); padding: 8px 24px 24px; }
   .mobile-menu li a { display: block; padding-block: 12px; font-weight: 600; border-bottom: 1px solid var(--line); }
   .mobile-menu li [aria-current] { color: var(--accent-text); }
   .mobile-menu .btn { margin-top: 16px; }
