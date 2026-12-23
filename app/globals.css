@@ -107,13 +107,14 @@ h3 { font-weight: 700; }
 .site-nav a:hover, .site-nav [aria-current='page'] { color: var(--accent-text); background-size: 100% 2px; }
 .burger.icon-btn { display: none; border-color: var(--brand); background: transparent; color: var(--brand); }
 .mobile-menu { display: none; }
-.site-footer { background: #fff; color: var(--ink); border-top: 2px solid color-mix(in srgb, var(--gold) 70%, transparent); padding: 56px 0 20px; font-size: 16px; }
-.site-footer h2 { margin-bottom: 14px; color: var(--deep); font-size: 1.05rem; }
+.site-footer { background: var(--wine); color: var(--cream); border-top: 2px solid color-mix(in srgb, var(--gold) 70%, transparent); padding: 56px 0 20px; font-size: 16px; }
+.site-footer h2 { margin-bottom: 14px; color: var(--glow); font-size: 1.05rem; }
 .site-footer a { display: block; width: fit-content; padding-block: 2px; }
-.site-footer a:hover { color: var(--accent-text); text-decoration: underline 1px; text-underline-offset: 4px; }
+.site-footer a:hover { color: var(--glow); text-decoration: underline 1px; text-underline-offset: 4px; }
 .site-footer address { font-style: normal; }
 .foot { grid-column: span 3; }
-.legal { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 14px; }
+.foot-logo { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cream) 35%, transparent)); }
+.legal { margin-top: 48px; border-top: 1px solid color-mix(in srgb, var(--glow) 28%, transparent); padding-top: 20px; font-size: 14px; }
 
 .band-head p { margin-top: 12px; }
 
