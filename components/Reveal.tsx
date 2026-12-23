@@ -4,7 +4,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 /**
- * Entrance motion for [data-reveal] ("up", "mask" or "line") elements and light parallax for [data-parallax].
+ * The site's one scroll-reveal: page headings rise into place, pictures fade in softly,
+ * [data-reveal] ("up", "mask", "line" or "words") elements animate, and [data-parallax] drifts.
  * Nothing is ever hidden by CSS: an element is animated only at the moment it scrolls into view,
  * so if this script fails the page is simply static.
  */
@@ -38,6 +39,15 @@ export default function Reveal() {
           el.querySelectorAll('[data-line]').forEach((l, i) => l.animate([{ backgroundSize: '0% 3px' }, { backgroundSize: '100% 3px' }], { duration: 900, delay: 700 + i * 200, easing: 'ease-out', fill: 'backwards' }));
           continue;
         }
+        // translate and scale are separate from transform, so hover and layout transforms survive
+        if (el.tagName === 'H2' && !el.dataset.reveal) {
+          el.animate([{ opacity: 0, translate: '0 36px' }, { opacity: 1, translate: '0 0' }], { duration: 850, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+          continue;
+        }
+        if (el.tagName === 'IMG') {
+          el.animate([{ opacity: 0, scale: '1.05' }, { opacity: 1, scale: '1' }], { duration: 1100, easing: 'ease-out', fill: 'backwards' });
+          continue;
+        }
         if (el.dataset.reveal === 'line') {
           el.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 1800, easing: 'ease-out', fill: 'backwards' });
           continue;
@@ -51,7 +61,9 @@ export default function Reveal() {
       }
     });
     // Only what is still below the screen; what is already visible stays as it is.
-    document.querySelectorAll('[data-reveal]').forEach((el) => {
+    // Pinned picture stacks run their own transitions, so they are left alone.
+    document.querySelectorAll('[data-reveal], main h2, main img').forEach((el) => {
+      if (!el.hasAttribute('data-reveal') && el.closest('.ab-stage, .ab-frame, .ab-rail, [data-reveal]')) return;
       if (el.getBoundingClientRect().top > innerHeight) io.observe(el);
     });
 

@@ -17,7 +17,6 @@ const FAQ: [string, string][] = [
 ];
 
 export default function Contact() {
-  const q = encodeURIComponent(CONTACT.address);
   return (
     <main className="ct">
       <section className="ct-hero" aria-labelledby="ct-title">
@@ -75,22 +74,6 @@ export default function Contact() {
             </address>
           </div>
           <div className="ct-form" data-reveal="up"><Form /></div>
-        </div>
-      </section>
-
-      <section className="ct-visit" aria-labelledby="ct-map-title">
-        <div className="ct-wrap">
-          <div className="ct-map-col">
-            <h2 id="ct-map-title">Find us</h2>
-            <iframe className="ct-map" title="Map showing the Synthia Biotech address" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-              src={`https://www.google.com/maps?q=${q}&output=embed`} />
-          </div>
-          <div className="ct-hours-col" data-reveal="up">
-            <h3>Business hours</h3>
-            <dl className="ct-hours">
-              {CONTACT.hours.map(([d, t]) => <div key={d}><dt>{d}</dt><dd>{t}</dd></div>)}
-            </dl>
-          </div>
         </div>
       </section>
 

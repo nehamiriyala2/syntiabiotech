@@ -51,10 +51,10 @@ function Scene({ step, label, id }: { step: number; label: string; id: string })
     <svg viewBox="0 0 620 400" className="hm-scene" role="img" aria-label={label}>
       <defs>
         <radialGradient id="sc-oil" cx="40%" cy="30%" r="80%">
-          <stop offset="0" stopColor="#fff0bd" /><stop offset=".45" stopColor="#e3bd63" /><stop offset="1" stopColor="#8f6621" />
+          <stop offset="0" stopColor="color-mix(in srgb, var(--gold) 35%, var(--cream))" /><stop offset=".45" stopColor="var(--glow)" /><stop offset="1" stopColor="var(--accent-text)" />
         </radialGradient>
         <radialGradient id="sc-head" cx="35%" cy="30%" r="75%">
-          <stop offset="0" stopColor="#ff8d80" /><stop offset=".5" stopColor="#e0323c" /><stop offset="1" stopColor="#7c1019" />
+          <stop offset="0" stopColor="color-mix(in srgb, var(--brand) 60%, var(--cream))" /><stop offset=".5" stopColor="color-mix(in srgb, var(--brand) 60%, var(--cream))" /><stop offset="1" stopColor="var(--brand)" />
         </radialGradient>
       </defs>
 
@@ -69,7 +69,7 @@ function Scene({ step, label, id }: { step: number; label: string; id: string })
       <g className="hm-move" style={{ ...move(310, 338, 0, step === 3 ? 0.2 : step === 2 ? 1 : 1.25, step === 3 ? 0.1 : step === 2 ? 1 : 0.62), opacity: step === 3 ? 0 : 1 }}>
         <g className="hm-breathe">
           <path className="hm-oil" d="M-158 0C-150 -62 -92 -104 0 -104S150 -62 158 0Z" />
-          <path d="M-96 -52q28 -36 82 -38" fill="none" stroke="#fffaf1" strokeOpacity=".75" strokeWidth="8" strokeLinecap="round" />
+          <path d="M-96 -52q28 -36 82 -38" fill="none" stroke="var(--paper)" strokeOpacity=".75" strokeWidth="8" strokeLinecap="round" />
         </g>
       </g>
       {DROPS.map(([x, y], i) => (
@@ -77,7 +77,7 @@ function Scene({ step, label, id }: { step: number; label: string; id: string })
           <g className="hm-swim" style={{ animationDelay: `${i * -2.1}s` }}>
             <circle className="hm-halo" r="76" />
             <circle className="hm-oil" r="36" />
-            <circle cx="-12" cy="-13" r="8" fill="#fffaf1" opacity=".75" />
+            <circle cx="-12" cy="-13" r="8" fill="var(--paper)" opacity=".75" />
           </g>
         </g>
       ))}

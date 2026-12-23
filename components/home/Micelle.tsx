@@ -10,18 +10,18 @@ export default function Micelle() {
     <svg viewBox="0 0 600 600" className="hm-micelle" aria-hidden>
       <defs>
         <radialGradient id="mc-head" cx="38%" cy="32%" r="75%">
-          <stop offset="0" stopColor="#ff6a5c" /><stop offset=".45" stopColor="#d72626" /><stop offset="1" stopColor="#5e0d12" />
+          <stop offset="0" stopColor="color-mix(in srgb, var(--brand) 60%, var(--cream))" /><stop offset=".45" stopColor="var(--brand)" /><stop offset="1" stopColor="var(--brand-dark)" />
         </radialGradient>
         <linearGradient id="mc-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#8f6621" /><stop offset=".45" stopColor="#f6e2a0" /><stop offset=".7" stopColor="#b8912f" /><stop offset="1" stopColor="#f0d57e" />
+          <stop offset="0" stopColor="var(--accent-text)" /><stop offset=".45" stopColor="color-mix(in srgb, var(--gold) 35%, var(--cream))" /><stop offset=".7" stopColor="var(--accent)" /><stop offset="1" stopColor="var(--glow)" />
         </linearGradient>
         <radialGradient id="mc-core">
-          <stop offset="0" stopColor="#fff6d8" stopOpacity=".95" /><stop offset=".35" stopColor="#e3bd63" stopOpacity=".45" /><stop offset="1" stopColor="#b3161d" stopOpacity="0" />
+          <stop offset="0" stopColor="color-mix(in srgb, var(--gold) 35%, var(--cream))" stopOpacity=".95" /><stop offset=".35" stopColor="var(--glow)" stopOpacity=".45" /><stop offset="1" stopColor="var(--brand)" stopOpacity="0" />
         </radialGradient>
       </defs>
 
       <circle className="mc-core" cx="300" cy="300" r="150" fill="url(#mc-core)" />
-      <circle className="mc-orbit" cx="300" cy="300" r="292" fill="none" stroke="#e3bd63" strokeOpacity=".35" strokeDasharray="1 14" strokeWidth="2.5" strokeLinecap="round" />
+      <circle className="mc-orbit" cx="300" cy="300" r="292" fill="none" stroke="var(--glow)" strokeOpacity=".35" strokeDasharray="1 14" strokeWidth="2.5" strokeLinecap="round" />
       <circle className="mc-ring" cx="300" cy="300" r="262" fill="none" stroke="url(#mc-gold)" strokeWidth="13" pathLength="1" />
 
       <g className="mc-wheel">
