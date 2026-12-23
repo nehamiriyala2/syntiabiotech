@@ -1,38 +1,71 @@
 import type { Metadata } from 'next';
 import Form from '@/components/contact/Form';
-import { CONTACT } from '@/content/site';
+import { Banner } from '@/components/ui/blocks';
+import { CATEGORIES, CONTACT, INDUSTRIES, STRAINS } from '@/content/site';
 
 const title = 'Contact | Synthia Biotech';
 const description = `Contact Synthia Biotech, Hyderabad. Phone ${CONTACT.phones.join(' or ')}.`;
-export const metadata: Metadata = { title, description, openGraph: { title, description, images: ['/hero/og.jpg'] } };
+export const metadata: Metadata = { title, description, openGraph: { title, description, images: ['/images/og.jpg'] } };
+
+const FAQ: [string, string][] = [
+  ['What does Synthia Biotech make?', `Bacillus-based products in four categories: ${CATEGORIES.map((c) => c.name).join(', ')}.`],
+  ['Which industries do you serve?', `${INDUSTRIES.map((i) => i.name).join(', ')}.`],
+  ['Which Bacillus species do you research?', `${STRAINS.map((s) => s.name).join(', ')}.`],
+  ['How do I ask about a product?', 'Choose a category in the form on this page, or press Enquire on the Products page and the category is filled in for you.'],
+  ['Can you make a formulation for a specific problem?', 'We develop tailored formulations to address specific challenges and requirements. Tell us yours in the message.'],
+  ['When can I reach you?', CONTACT.hours.map(([d, t]) => `${d}: ${t}`).join('. ') + '.'],
+];
 
 export default function Contact() {
-  const h = 'text-sm uppercase tracking-[0.18em] text-gold-light';
-  const link = 'inline-block py-1 font-display text-xl hover:text-gold-light';
+  const q = encodeURIComponent(CONTACT.address);
   return (
-    <main className="grid bg-warm md:min-h-svh md:grid-cols-[2fr_3fr]">
-      <section className="bg-wine px-5 pb-16 pt-36 text-warm md:px-12 md:pt-40">
-        <h1 className="font-display text-[clamp(2.2rem,5vw,4rem)]">Contact us</h1>
-        <p className="mt-6 max-w-[26rem] text-lg leading-relaxed text-warm/85">Get in touch with our team to discuss how our microbial solutions can address your specific needs.</p>
-        <h2 className={`${h} mt-12`}>Phone</h2>
-        <ul className="mt-2">{CONTACT.phones.map((p) => <li key={p}><a className={link} href={`tel:+91${p}`}>{p}</a></li>)}</ul>
-        <h2 className={`${h} mt-8`}>Email</h2>
-        <a className="mt-2 inline-block break-all py-1 text-lg hover:text-gold-light" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-        <h2 className={`${h} mt-8`}>Address</h2>
-        <address className="mt-2 max-w-[22rem] not-italic leading-relaxed">{CONTACT.address}</address>
-        <a className="mt-1 inline-block py-1 text-sm underline hover:text-gold-light" target="_blank" rel="noopener"
-          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`}>Open in Google Maps</a>
-        <h2 className={`${h} mt-8`}>Business hours</h2>
-        <dl className="mt-3 max-w-xs space-y-1">
-          {CONTACT.hours.map(([d, t]) => <div key={d} className="flex justify-between gap-4"><dt className="text-warm/70">{d}</dt><dd>{t}</dd></div>)}
-        </dl>
-        <h2 className={`${h} mt-8`}>Follow us</h2>
-        <a className="mt-2 inline-block py-1 underline hover:text-gold-light" href={CONTACT.instagram} target="_blank" rel="noopener">Instagram</a>
+    <main className="page">
+      <Banner image="contact-banner" alt="A green leaf covered in water droplets" title="Contact us"
+        line="Get in touch with our team to discuss how our microbial solutions can address your specific needs." />
+
+      <section className="band">
+        <div className="wrap cards cards-3">
+          <div className="card pad">
+            <h2 className="card-title">Phone</h2>
+            {CONTACT.phones.map((p) => <p key={p}><a href={`tel:+91${p}`}>{p}</a></p>)}
+          </div>
+          <div className="card pad">
+            <h2 className="card-title">Email</h2>
+            <p><a className="break-all" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+            <p><a href={CONTACT.instagram} target="_blank" rel="noopener">Instagram</a></p>
+          </div>
+          <div className="card pad">
+            <h2 className="card-title">Address</h2>
+            <address className="mt-2 not-italic">{CONTACT.address}</address>
+            <p><a className="underline" target="_blank" rel="noopener" href={`https://www.google.com/maps/search/?api=1&query=${q}`}>Open in Google Maps</a></p>
+          </div>
+        </div>
       </section>
-      <section className="px-5 py-16 text-ink md:px-16 md:pt-40">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="mb-8 font-display text-2xl">Send a message</h2>
-          <Form />
+
+      <section className="band mist">
+        <div className="wrap contact-grid">
+          <div>
+            <h2 className="band-title">Send a message</h2>
+            <Form />
+          </div>
+          <div>
+            <h2 className="band-title">Find us</h2>
+            <iframe className="map" title="Map showing the Synthia Biotech address" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+              src={`https://www.google.com/maps?q=${q}&output=embed`} />
+            <h3 className="mt-8">Business hours</h3>
+            <dl className="hours">
+              {CONTACT.hours.map(([d, t]) => <div key={d}><dt>{d}</dt><dd>{t}</dd></div>)}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap faq">
+          <h2 className="band-title">Common questions</h2>
+          {FAQ.map(([question, answer]) => (
+            <details key={question}><summary>{question}</summary><p>{answer}</p></details>
+          ))}
         </div>
       </section>
     </main>

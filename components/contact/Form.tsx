@@ -56,7 +56,7 @@ export default function Form() {
     }
   }
 
-  const input = 'mt-2 w-full rounded-xl border border-ink/25 bg-white px-4 py-3 text-base text-ink focus:border-crimson';
+  const input = 'mt-2 w-full rounded-lg border border-ink/25 bg-white px-4 py-3 text-base text-ink focus:border-crimson';
   const field = (name: keyof Errors, label: string, props: React.InputHTMLAttributes<HTMLInputElement>) => (
     <label className="block font-semibold">
       {label}
@@ -86,13 +86,13 @@ export default function Form() {
       </label>
       {/* spam trap: people never see or tick this */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" />
-      <button type="submit" disabled={state === 'sending'} className="rounded-full bg-crimson px-10 py-4 font-semibold text-warm hover:bg-red disabled:opacity-60">
+      <button type="submit" disabled={state === 'sending'} className="btn disabled:opacity-60">
         {state === 'sending' ? 'Sending…' : 'Send message'}
       </button>
       <div role="status" aria-live="polite">
-        {state === 'sent' && <p className="rounded-xl border border-gold bg-white p-4">Thank you. Your message has been sent and we will reply by email.</p>}
+        {state === 'sent' && <p className="rounded-lg border border-gold bg-white p-4">Thank you. Your message has been sent and we will reply by email.</p>}
         {(state === 'failed' || state === 'unconfigured') && (
-          <p className="rounded-xl border border-crimson bg-white p-4">
+          <p className="rounded-lg border border-crimson bg-white p-4">
             {state === 'failed' ? 'Your message could not be sent. Please try again, or' : 'The form is not connected yet, so your message was not sent. Please'} email us at{' '}
             <a className="font-semibold underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
           </p>

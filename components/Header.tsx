@@ -7,37 +7,42 @@ import { NAV } from '@/content/site';
 
 export default function Header() {
   const path = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [path]);
   useEffect(() => {
-    const onScroll = () => setScrolled(scrollY > 24);
-    onScroll();
-    addEventListener('scroll', onScroll, { passive: true });
-    return () => removeEventListener('scroll', onScroll);
+    const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    addEventListener('keydown', close);
+    return () => removeEventListener('keydown', close);
   }, []);
-  const solid = scrolled || path !== '/';
+
+  const links = NAV.map(({ href, label }) => {
+    const active = path === href || path === href.replace(/\/$/, '');
+    return (
+      <li key={href}>
+        <Link href={href} onClick={() => setOpen(false)} aria-current={active ? 'page' : undefined}>{label}</Link>
+      </li>
+    );
+  });
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-30 transition-colors duration-500 ${solid ? 'bg-wine/90 backdrop-blur-md' : ''}`}>
-      <div className="flex flex-col items-center gap-1 px-4 py-3 md:grid md:grid-cols-[1fr_auto_1fr] md:px-12">
-        <Link href="/" aria-label="Synthia Biotech home" className="md:justify-self-start">
-          <img src="/logo/synthia-logo-compact.svg" alt="Synthia Biotech" width={156} height={40} className="h-8 w-auto md:h-10" />
+    <header className="site-header">
+      <div className="wrap site-header-row">
+        <Link href="/" aria-label="Synthia Biotech home">
+          <img src="/logo/synthia-logo-header.webp" alt="Synthia Biotech" width={190} height={52} />
         </Link>
-        <nav aria-label="Main">
-          <ul className="flex justify-center gap-1 text-sm text-warm sm:gap-4 md:gap-8 md:text-base">
-            {NAV.map(({ href, label }) => {
-              const active = path === href || path === href.replace(/\/$/, '');
-              return (
-                <li key={href}>
-                  <Link href={href} aria-current={active ? 'page' : undefined}
-                    className={`block border-b px-2 py-2 transition-colors hover:text-gold-light ${active ? 'border-gold-light' : 'border-transparent'}`}>
-                    {label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        <nav aria-label="Main" className="site-nav"><ul>{links}</ul></nav>
+        <Link href="/contact/" className="btn site-header-cta">Get in Touch</Link>
+        <button type="button" className="burger" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+          <span className="sr-only">Menu</span>
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <path d={open ? 'M6 6l12 12M18 6L6 18' : 'M3 7h18M3 12h18M3 17h18'} />
+          </svg>
+        </button>
       </div>
+      <nav id="mobile-menu" aria-label="Main" className="mobile-menu" hidden={!open}>
+        <ul>{links}</ul>
+        <Link href="/contact/" className="btn" onClick={() => setOpen(false)}>Get in Touch</Link>
+      </nav>
     </header>
   );
 }

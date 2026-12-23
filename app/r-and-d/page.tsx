@@ -1,29 +1,45 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import StrainStory from '@/components/rd/StrainStory';
+import { Banner, Split, Strip } from '@/components/ui/blocks';
+import { STRAINS } from '@/content/site';
 
 const title = 'R&D | Synthia Biotech';
 const description = 'Research on Bacillus subtilis, B. licheniformis, B. coagulans and B. amyloliquefaciens at Synthia Biotech.';
-export const metadata: Metadata = { title, description, openGraph: { title, description, images: ['/hero/og.jpg'] } };
+export const metadata: Metadata = { title, description, openGraph: { title, description, images: ['/images/og.jpg'] } };
+
+// One illustrative photo per strain, in the order of STRAINS.
+const PHOTOS = [
+  ['rd-subtilis', 'Gloved hands holding two culture plates'],
+  ['rd-licheniformis', 'A row of stainless steel fermentation tanks'],
+  ['rd-coagulans', 'White capsules on a table'],
+  ['rd-amylo', 'Sprouting grain with its roots visible'],
+];
 
 export default function Research() {
   return (
-    <main className="bg-wine text-warm">
-      <section className="px-5 pb-16 pt-40 md:px-12 md:pt-48">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-sm uppercase tracking-[0.18em] text-gold-light">R&D and innovation</p>
-          <h1 className="mt-6 max-w-[18ch] font-display text-[clamp(2rem,5.5vw,4.5rem)] leading-[1.12]">Research is the backbone of what we make</h1>
-          <div className="mt-10 grid gap-6 text-lg leading-relaxed text-warm/85 md:grid-cols-2 md:gap-16">
-            <p>With a focus on microbial technologies, fermentation sciences and functional ingredient development, we push to create safe, effective and sustainable products for real-world impact.</p>
-            <p>By integrating modern biotechnology with practical applications, we develop feed additives, eco-friendly agricultural inputs and industrial biotechnologies.</p>
+    <main className="page">
+      <Banner image="rd-banner" alt="A gloved hand pouring liquid from a flask" title="Research and development"
+        line="Research programs that develop improved Bacillus strains and formulations for diverse applications." />
+
+      <section className="band">
+        <div className="wrap intro">
+          <h2>Research is the backbone of what we make</h2>
+          <div>
+            <p>With a focus on microbial technologies, fermentation sciences and functional ingredient development, we work to create safe, effective and sustainable products for real-world impact.</p>
+            <p>By integrating modern biotechnology with practical applications, we develop novel feed additives, eco-friendly agricultural inputs and industrial biotechnologies, with testing protocols for quality and performance.</p>
           </div>
         </div>
       </section>
-      <section className="px-5 md:px-12"><StrainStory /></section>
-      <section className="px-5 py-24 text-center">
-        <p className="mx-auto max-w-[28ch] font-display text-2xl leading-snug">Have a problem a Bacillus strain might solve?</p>
-        <Link href="/contact/" className="mt-8 inline-block rounded-full bg-crimson px-8 py-4 font-semibold hover:bg-red">Talk to us</Link>
-      </section>
+
+      {STRAINS.map((s, i) => (
+        <Split key={s.name} image={PHOTOS[i][0]} alt={PHOTOS[i][1]} flip={i % 2 === 1} mist={i % 2 === 0}>
+          <h2><i>{s.name}</i></h2>
+          <p>{s.text}</p>
+          <h3 className="mt-8">Current research focus</h3>
+          <ul className="ticks">{s.focus.map((f) => <li key={f}>{f}</li>)}</ul>
+        </Split>
+      ))}
+
+      <Strip title="Have a problem a Bacillus strain might solve?" />
     </main>
   );
 }

@@ -1,33 +1,31 @@
 import type { Metadata, Viewport } from 'next';
-import { Figtree, Unbounded } from 'next/font/google';
+import { Inter, Manrope } from 'next/font/google';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import Reveal from '@/components/Reveal';
 import './globals.css';
 
-const unbounded = Unbounded({ subsets: ['latin'], weight: '500', variable: '--font-unbounded' });
-const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree' });
+const manrope = Manrope({ subsets: ['latin'], weight: ['700', '800'], variable: '--font-manrope' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
-const title = 'Synthia Biotech | Bacillus-Based Biotechnology';
-const description =
-  'Synthia Biotech Private Limited develops Bacillus-based solutions for agriculture, aquaculture, animal nutrition, wastewater treatment and the food industry.';
-
+// The address the site is served from; social preview images are built from it.
+// Set SITE_URL when the domain changes.
 export const metadata: Metadata = {
-  metadataBase: new URL('https://synthiabiotech.com'),
-  title,
-  description,
-  icons: { icon: '/logo/synthia-logo.svg' },
-  openGraph: { title, description, type: 'website', images: ['/hero/og.jpg'] },
+  metadataBase: new URL(process.env.SITE_URL ?? 'https://syntiabiotech.vercel.app'),
+  icons: { icon: '/logo/icon.png', apple: '/logo/icon.png' },
+  openGraph: { type: 'website', siteName: 'Synthia Biotech' },
 };
 
-export const viewport: Viewport = { themeColor: '#16090B' };
+export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${unbounded.variable} ${figtree.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
       <body className="font-sans antialiased">
         <Header />
         {children}
         <Footer />
+        <Reveal />
       </body>
     </html>
   );

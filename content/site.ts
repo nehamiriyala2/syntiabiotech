@@ -42,8 +42,6 @@ export type Category = {
   name: string;
   text: string;
   uses: { title: string; text: string }[];
-  /** Add a photo here later (e.g. '/images/probiotics.webp'); it replaces the generated visual. */
-  image?: string;
 };
 
 export const CATEGORIES: Category[] = [
@@ -67,6 +65,7 @@ export const CATEGORIES: Category[] = [
       { title: 'Plant growth promotion', text: 'Produces phytohormones (IAA, gibberellins) that stimulate root and shoot development.' },
       { title: 'Biocontrol', text: 'Fights fungal and bacterial pathogens using antimicrobial peptides and biofilms.' },
       { title: 'Drought and stress tolerance', text: 'Enhances plant resilience under harsh environmental conditions.' },
+      { title: 'Eco-friendly alternative', text: 'Reduces the need for chemical fertilizers and pesticides.' },
     ],
   },
   {
@@ -77,6 +76,7 @@ export const CATEGORIES: Category[] = [
       { title: 'Pathogen control', text: 'Produces antimicrobial compounds that inhibit harmful bacteria like Vibrio spp.' },
       { title: 'Water quality', text: 'Breaks down organic waste and reduces ammonia, nitrites and nitrates, preventing toxic buildup.' },
       { title: 'Biofloc formation', text: 'Supports microbial communities that enhance nutrient recycling and water clarity.' },
+      { title: 'Eco-friendly alternative', text: 'Reduces reliance on antibiotics, making aquaculture more sustainable.' },
     ],
   },
   {
