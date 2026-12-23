@@ -10,7 +10,7 @@ export function Banner({ image, alt, title, line }: { image: string; alt: string
         </div>
         <div className="banner-photo">
           <img alt={alt} fetchPriority="high" src={`/images/${image}-1600.webp`}
-            srcSet={`/images/${image}-800.webp 800w, /images/${image}-1600.webp 1600w, /images/${image}-2400.webp 2400w`} sizes="(max-width: 800px) 92vw, 520px" />
+            srcSet={`/images/${image}-800.webp 800w, /images/${image}-1600.webp 1600w, /images/${image}-2400.webp 2400w`} sizes="(max-width: 800px) 120vw, 700px" />
         </div>
       </div>
     </section>

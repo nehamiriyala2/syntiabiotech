@@ -9,7 +9,7 @@
 /* the shade that falls on a covered card */
 .hm-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--night); opacity: calc(var(--depth) * .14); pointer-events: none; }
 .hm-card-tab { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding-inline: 28px; border-bottom: 1px solid color-mix(in srgb, var(--glow) 35%, transparent); background: color-mix(in srgb, var(--paper) 8%, transparent); font: 700 1.05rem/1 var(--font-display); }
-.hm-card-tab b { color: var(--glow); font: italic 700 1.3rem Georgia, serif; }
+.hm-card-tab b { color: var(--glow); font: italic 700 1.3rem var(--font-display); }
 .hm .hm-card figure { position: relative; min-height: 0; margin: 18px 0 18px 18px; border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 14px; }
 .hm-card figure img { position: absolute; inset: 0; }
 .hm-card-info { display: flex; flex-direction: column; justify-content: center; min-height: 0; padding: 20px clamp(24px, 3.4vw, 52px); }
@@ -26,14 +26,14 @@
 /* phones: picture above, text below; the picture takes whatever height the text leaves */
 @media (max-width: 700px) {
   .hm-strains .hm-deck { --off: 34px; --top: calc(var(--header) + 8px); --card-h: min(620px, 100svh - var(--top) - 3 * var(--off) - 8px); margin-top: 32px; }
-  .hm-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--off) minmax(0, 1fr) auto; border-radius: 16px; }
+  .hm-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--off) clamp(130px, 28svh, 250px) minmax(0, 1fr); border-radius: 16px; }
   .hm-card-tab { gap: 10px; padding-inline: 16px; font-size: .9rem; }
   .hm-card-tab b { font-size: 1.05rem; }
   .hm .hm-card figure { margin: 10px 10px 0; }
-  .hm-card-info { padding: 14px 18px 18px; }
+  .hm-card-info { justify-content: flex-start; padding: 14px 18px 18px; }
   .hm-card-info > svg { display: none; }
   .hm .hm-card h3 { margin-top: 0; font-size: var(--h3-size); }
-  .hm-card-info > p { margin-top: 8px; padding-top: 8px; font-size: 15px; line-height: 1.5; }
+  .hm-card-info > p { margin-top: 8px; padding-top: 8px; font-size: 16px; line-height: 1.45; }
   .hm-card ul { gap: 6px; margin-top: 10px; }
   .hm-card ul li { padding: 4px 10px; font-size: 12.5px; }
 }
@@ -46,7 +46,7 @@
   .hm-card-info { padding-block: 10px; }
   .hm-card-info > svg { display: none; }
   .hm .hm-card h3 { margin-top: 0; font-size: var(--h3-size); }
-  .hm-card-info > p { margin-top: 8px; padding-top: 8px; font-size: 14.5px; line-height: 1.45; }
+  .hm-card-info > p { margin-top: 8px; padding-top: 8px; font-size: 16px; line-height: 1.4; }
   .hm-card ul { gap: 6px; margin-top: 10px; }
   .hm-card ul li { padding: 3px 10px; font-size: 12.5px; }
 }

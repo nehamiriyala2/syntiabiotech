@@ -1,19 +1,19 @@
 /* Contact page: burgundy, metallic gold and warm ivory only. Classes start with ct-. */
 .ct {
   --rule: color-mix(in srgb, var(--deep) 16%, transparent);
-  background: var(--mist); color: var(--deep); overflow-x: clip;
+  background: #fff; color: var(--ink); overflow-x: clip;
 }
 .ct-wrap { width: 100%; max-width: 1248px; margin-inline: auto; padding-inline: 24px; }
-.ct h1, .ct h2 { color: var(--deep); letter-spacing: -0.03em; text-wrap: balance; }
+.ct h1, .ct h2 { color: var(--ink); letter-spacing: -0.03em; text-wrap: balance; }
 .ct h2 { font-size: var(--h2-size); line-height: 1.1; }
 .ct :focus-visible { outline-color: var(--accent); }
 
 /* ---------- hero ---------- */
-.ct-hero { background: var(--mist); padding-block: 72px 112px; }
+.ct-hero { background: #fff; padding-block: 72px 112px; }
 .ct-hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px; align-items: center; }
 .ct-hero h1 { font-size: var(--h1-size); line-height: .98; letter-spacing: -0.045em; }
 .ct-hero h1::after { content: ''; display: block; width: 96px; height: 4px; margin-top: 32px; background: var(--accent); }
-.ct-hero p { max-width: 32rem; margin-top: 32px; font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.65; }
+.ct-hero p { max-width: 32rem; margin-top: 32px; color: var(--muted); }
 .ct-visual { position: relative; aspect-ratio: 3 / 2; width: 100%; }
 .ct-visual::before { content: ''; position: absolute; inset: 28px -20px -28px 28px; background: var(--deep); }
 .ct-visual::after { content: ''; position: absolute; top: -20px; left: -20px; width: 112px; height: 112px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
@@ -28,7 +28,7 @@
 @keyframes ct-spin { to { rotate: 360deg; } }
 .ct .ct-intro h2 { color: var(--mist); font-size: var(--h2-size); line-height: 1; letter-spacing: -0.045em; }
 .ct-intro h2 em { display: block; width: fit-content; padding: 0 .06em .08em 0; font-style: italic; font-weight: 600; background: var(--metal); background-clip: text; color: transparent; }
-.ct-intro > p { max-width: 27rem; margin-top: 20px; font-size: 1.15rem; line-height: 1.7; color: var(--cream); }
+.ct-intro > p { max-width: 27rem; margin-top: 20px; color: var(--cream); }
 .ct-details { margin-top: 36px; font-style: normal; }
 .ct-details > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding-block: 18px; border-top: 1px solid color-mix(in srgb, var(--glow) 28%, transparent); }
 .ct-details dt { color: var(--glow); font: 700 14px/1.9 var(--font-display); }
@@ -36,7 +36,7 @@
 .ct-details a:hover { color: var(--glow); text-decoration: underline 1px; text-underline-offset: 5px; }
 
 /* ---------- form ---------- */
-.ct-form form { display: grid; gap: 24px; border-radius: 20px; padding: clamp(24px, 4vw, 56px); background: var(--paper); color: var(--deep); border-top: 6px solid var(--accent); box-shadow: 0 40px 70px -40px var(--night); }
+.ct-form form { display: grid; gap: 24px; border-radius: 20px; padding: clamp(24px, 4vw, 56px); background: var(--paper); color: var(--ink); border-top: 6px solid var(--accent); box-shadow: 0 40px 70px -40px var(--night); }
 .ct-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .ct-fields > :first-child { grid-column: 1 / -1; }
 /* the label text sits above its box */
@@ -64,14 +64,14 @@
 .ct-faq h2 { margin-bottom: 48px; }
 .ct-faq details { border-top: 1px solid var(--rule); interpolate-size: allow-keywords; }
 .ct-faq details:last-child { border-bottom: 1px solid var(--rule); }
-.ct-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; cursor: pointer; list-style: none; padding-block: 28px; color: var(--deep); font: 700 clamp(1.1rem, 1.8vw, 1.35rem)/1.4 var(--font-display); transition: padding-left .3s; }
+.ct-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; cursor: pointer; list-style: none; padding-block: 28px; color: var(--ink); font: 700 clamp(1.1rem, 1.8vw, 1.35rem)/1.4 var(--font-display); transition: padding-left .3s; }
 .ct-faq summary::-webkit-details-marker { display: none; }
 .ct-faq summary::after { content: ''; flex: none; width: 18px; height: 18px; background: linear-gradient(var(--deep), var(--deep)) center / 100% 2px no-repeat, linear-gradient(var(--deep), var(--deep)) center / 2px 100% no-repeat; transition: rotate .35s; }
 .ct-faq summary:hover { padding-left: 10px; }
 .ct-faq details[open] summary::after { rotate: 135deg; }
 .ct-faq details::details-content { height: 0; overflow: clip; transition: height .4s ease, content-visibility .4s allow-discrete; }
 .ct-faq details[open]::details-content { height: auto; }
-.ct-faq p { max-width: 62ch; border-left: 3px solid var(--accent); margin-bottom: 28px; padding-left: 20px; font-size: 1.1rem; line-height: 1.75; }
+.ct-faq p { max-width: 62ch; border-left: 3px solid var(--accent); margin-bottom: 28px; padding-left: 20px; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {
   .ct *, .ct *::after, .ct *::details-content { transition: none !important; animation: none !important; }
