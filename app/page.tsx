@@ -75,7 +75,7 @@ export default function Home() {
           <Heading id="hm-why-title" text="Why *Synthia*" />
           <ul>
             {WHY.map((w, i) => (
-              <li key={w.title} data-reveal="card">
+              <li key={w.title} className={`hm-why-${i + 1}`} data-reveal="card">
                 <b aria-hidden>{['i', 'ii', 'iii', 'iv'][i]}</b>
                 <Icon d={w.icon} />
                 <div>

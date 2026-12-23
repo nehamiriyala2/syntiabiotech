@@ -11,7 +11,7 @@
 /* ---------- hero ---------- */
 .ct-hero { background: var(--mist); padding-block: 72px 112px; }
 .ct-hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px; align-items: center; }
-.ct-hero h1 { font-size: clamp(3.25rem, 8.5vw, 7.5rem); line-height: .98; letter-spacing: -0.045em; }
+.ct-hero h1 { font-size: clamp(2.75rem, 6.5vw, 5.75rem); line-height: .98; letter-spacing: -0.045em; }
 .ct-hero h1::after { content: ''; display: block; width: 96px; height: 4px; margin-top: 32px; background: var(--accent); }
 .ct-hero p { max-width: 32rem; margin-top: 32px; font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.65; }
 .ct-visual { position: relative; aspect-ratio: 3 / 2; width: 100%; }
