@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import Film from '@/components/films/Film';
 import { filmStages } from '@/components/films/films';
 import { categoryHref, categoryName, PRODUCTS, type Product } from '@/content/products';
@@ -35,7 +36,7 @@ export default function ProductDetail({ p }: { p: Product }) {
             <span aria-current="page">{name}</span>
           </nav>
           <p className="eyebrow">{categoryName(p.category)}</p>
-          <h1>{name}</h1>
+          <h1 style={{ '--chars': name.length } as CSSProperties}>{name}</h1>
           <p className="pd-type">{p.type}</p>
           <p className="pd-tag">{p.tagline}</p>
           <p className="pd-lead">{intro(p.description)}</p>

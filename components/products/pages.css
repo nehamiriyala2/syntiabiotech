@@ -18,7 +18,9 @@
 .pd-crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; color: var(--muted); font-weight: 600; font-size: 15px; }
 .pd-crumbs a { color: var(--brand); font-weight: 700; }
 .pd-intro { padding-block: 24px 56px; background: linear-gradient(180deg, var(--mist), #fff); }
-.pd-intro h1 { --h1-size: clamp(3rem, 9vw, 7rem); overflow-wrap: anywhere; }
+/* a name never breaks: the longer it is, the smaller it is set, to fit its column */
+.pd-hero > div { container-type: inline-size; }
+.pd-intro h1 { --h1-size: min(7rem, 9vw + .5rem, 145cqi / var(--chars)); white-space: nowrap; }
 .pd-intro .pd-type { font-size: 1.5rem; }
 .pd-intro .pd-tag { font-size: 1.35rem; }
 .pd-lead { max-width: 44rem; font-size: 1.15em; }
