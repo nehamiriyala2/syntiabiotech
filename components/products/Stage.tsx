@@ -7,14 +7,15 @@ import { DEMOS } from './demos';
 import { paint, scatter, stageAt } from './paint';
 
 /**
- * The picture that stays beside a product while its text scrolls past. Products with a
- * demonstration get the cleaning drawn over the photo, following the scroll or the slider;
- * the others get a slow studio reveal.
+ * A product's demonstration, drawn over (or from) its photo and moved by the scroll in both
+ * directions, or by the slider. In a "story" the five explanations sit beside it and change with
+ * the stage; in a catalogue row only the stage's title is shown.
  */
-export default function Stage({ slug, image, alt, eager }: { slug: string; image: string; alt: string; eager?: boolean }) {
+export default function Stage({ slug, image, alt, story }: { slug: string; image: string; alt: string; story?: boolean }) {
   const demo = DEMOS[slug];
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const photo = useRef<HTMLImageElement>(null);
   const bar = useRef<HTMLInputElement>(null);
   const render = useRef<(p: number) => void>(() => {});
   const held = useRef(false);
@@ -22,27 +23,17 @@ export default function Stage({ slug, image, alt, eager }: { slug: string; image
 
   useEffect(() => {
     const el = root.current!;
-    const chapter = el.closest<HTMLElement>('.chapter')!;
+    const track = el.closest<HTMLElement>('[data-story]')!;
     gsap.registerPlugin(ScrollTrigger);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!demo) {
-      if (still) return;
-      const mm = gsap.context(() => {
-        const trigger = { trigger: chapter, start: 'top bottom', end: 'bottom top', scrub: true };
-        gsap.fromTo(el.querySelector('img'), { scale: 1.18, yPercent: -3 }, { scale: 1.02, yPercent: 3, ease: 'none', scrollTrigger: trigger });
-        gsap.fromTo(el.querySelector('.stage-sheen'), { xPercent: -130 }, { xPercent: 230, ease: 'none', scrollTrigger: { ...trigger, start: 'top 75%', end: 'center 20%' } });
-      }, el);
-      return () => mm.revert();
-    }
-
     const c = canvas.current!;
+    const img = photo.current!;
     const ctx = c.getContext('2d')!;
     const blobs = scatter(slug.split('').reduce((n, ch) => n * 31 + ch.charCodeAt(0), 7) % 99991 || 1, demo.soil === 'smudge' ? 9 : 24);
-    let p = still ? 0.5 : 0;
+    let p = still ? 0.8 : 0;
     let live = false;
     let shown = demo;
-    // the residue area is given on the photo (800 x 840); follow it through the cover crop
+    // the area is given on the photo (800 x 840); follow it through the cover crop
     const fit = () => {
       const w = c.clientWidth;
       const h = c.clientHeight;
@@ -56,8 +47,7 @@ export default function Stage({ slug, image, alt, eager }: { slug: string; image
       shown = { ...demo, area: [left, top, right - left, bottom - top] };
     };
     const draw = () => {
-      if (!live) return;
-      paint(ctx, c.clientWidth, c.clientHeight, shown, blobs, p);
+      if (live) paint(ctx, c.clientWidth, c.clientHeight, shown, blobs, p, img);
     };
     render.current = (next: number) => {
       p = next;
@@ -82,34 +72,45 @@ export default function Stage({ slug, image, alt, eager }: { slug: string; image
       else { c.width = 0; c.height = 0; }
     }, { rootMargin: '300px 0px' });
     near.observe(el);
+    // fragrance draws the photo itself, so it has to be there
+    if (demo.fragrance) { img.loading = 'eager'; img.decode().then(draw).catch(() => {}); }
 
     const trigger = still ? null : ScrollTrigger.create({
-      trigger: chapter,
-      start: 'top 45%',
-      end: 'bottom bottom',
+      trigger: track,
+      start: story ? 'top 81px' : 'top 65%',
+      end: story ? 'bottom bottom' : 'center 42%',
       onUpdate: (self) => { held.current = false; render.current(self.progress); },
       onRefresh: (self) => { if (!held.current) render.current(self.progress); },
     });
     render.current(trigger ? trigger.progress : p);
     return () => { trigger?.kill(); resize.disconnect(); near.disconnect(); };
-  }, [demo, slug]);
+  }, [demo, slug, story]);
 
   return (
-    <div className="stage" ref={root}>
+    <div className={`stage${story ? ' stage-story' : ''}`} ref={root}>
       <div className="stage-frame">
-        <img src={image} alt={alt} width="800" height="840" loading={eager ? 'eager' : 'lazy'} />
-        {demo ? <canvas ref={canvas} aria-hidden="true" /> : <span className="stage-sheen" aria-hidden="true" />}
+        <img ref={photo} src={image} alt={alt} width="1200" height="1260" loading={story ? 'eager' : 'lazy'} />
+        <canvas ref={canvas} aria-hidden="true" />
       </div>
-      {demo ? (
-        <div className="stage-note">
-          <p><b>{stage + 1}/{demo.stages.length}</b> {demo.stages[stage]}</p>
-          <input ref={bar} type="range" min="0" max="100" defaultValue="0" aria-label={`Move through the ${slug} demonstration`}
-            aria-valuetext={demo.stages[stage]} onChange={(e) => { held.current = true; render.current(Number(e.target.value) / 100); }} />
-          <small>Illustrative demonstration, not a test result. Photo is not the product packaging.</small>
-        </div>
-      ) : (
-        <div className="stage-note"><small>Illustrative photo, not the product packaging.</small></div>
-      )}
+      <div className="stage-note">
+        {story ? (
+          <ol className="stage-steps">
+            {demo.stages.map(([title, note], i) => (
+              <li key={title} className={i === stage ? 'on' : ''}>
+                <small>Stage {i + 1} of {demo.stages.length}</small>
+                <h3>{title}</h3>
+                <p>{note}</p>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p><b>{stage + 1}/{demo.stages.length}</b> {demo.stages[stage][0]}</p>
+        )}
+        {story && <div className="stage-dots" aria-hidden="true">{demo.stages.map(([t], i) => <i key={t} className={i <= stage ? 'on' : ''} />)}</div>}
+        <input ref={bar} type="range" min="0" max="100" defaultValue="0" aria-label="Move through the demonstration"
+          aria-valuetext={demo.stages[stage][0]} onChange={(e) => { held.current = true; render.current(Number(e.target.value) / 100); }} />
+        <small className="stage-caveat">Illustrative demonstration, not a test result. Photo is not the product packaging.</small>
+      </div>
     </div>
   );
 }

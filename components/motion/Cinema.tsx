@@ -69,10 +69,19 @@ export default function Cinema() {
 
     // pictures that load late move everything below them
     let timer = 0;
-    const refresh = () => { clearTimeout(timer); timer = window.setTimeout(() => ScrollTrigger.refresh(), 200); };
+    const refresh = () => { clearTimeout(timer); timer = window.setTimeout(() => ScrollTrigger.refresh(true), 200); };
     const watch = new ResizeObserver(refresh);
     watch.observe(document.body);
-    return () => { clearTimeout(timer); watch.disconnect(); mm.revert(); };
+
+    // arriving at an address with an anchor: the pinned sections above it change height after the
+    // first paint, so go to it again once they have settled, unless the visitor has started scrolling
+    const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    const settle = target ? window.setTimeout(() => { ScrollTrigger.refresh(); target.scrollIntoView({ behavior: 'instant' }); }, 600) : 0;
+    const stop = () => clearTimeout(settle);
+    addEventListener('wheel', stop, { passive: true, once: true });
+    addEventListener('touchstart', stop, { passive: true, once: true });
+
+    return () => { clearTimeout(timer); stop(); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); watch.disconnect(); mm.revert(); };
   }, []);
   return null;
 }

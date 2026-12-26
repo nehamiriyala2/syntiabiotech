@@ -35,6 +35,8 @@ const SOIL: Record<Demo['soil'], [string, string]> = {
   stain: ['rgba(122,40,28,.85)', 'rgba(150,70,30,.45)'],
   smudge: ['rgba(235,240,240,.5)', 'rgba(210,220,224,.2)'],
   deposit: ['rgba(206,190,150,.85)', 'rgba(150,130,90,.45)'],
+  skin: ['rgba(120,82,54,.75)', 'rgba(150,104,72,.35)'],
+  dry: ['rgba(140,98,70,.7)', 'rgba(255,250,240,.55)'],
 };
 
 function blobPath(ctx: Ctx, b: Blob, r: number) {
@@ -60,6 +62,34 @@ function residue(ctx: Ctx, soil: Demo['soil'], b: Blob, r: number) {
     for (let i = 1; i <= 5; i++) {
       ctx.beginPath();
       ctx.ellipse((i % 2) * r * 0.06, 0, r * 0.18 * i, r * 0.24 * i, b.turn, b.shape[i] * 2, b.shape[i] * 2 + 4.6);
+      ctx.stroke();
+    }
+    return;
+  }
+  if (soil === 'skin') {
+    // fine specks and a little shine of oil
+    for (let i = 0; i < 9; i++) {
+      const a = b.turn + i * 2.39996;
+      const far = r * 1.3 * Math.sqrt((i + 0.5) / 9);
+      ctx.fillStyle = i % 3 ? core : 'rgba(255,246,225,.75)';
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * far, Math.sin(a) * far, r * (i % 3 ? 0.09 : 0.16) * b.shape[i], 0, TAU);
+      ctx.fill();
+    }
+    return;
+  }
+  if (soil === 'dry') {
+    // short crossing creases, like the surface of dry skin
+    ctx.lineWidth = Math.max(r * 0.05, 0.7);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 6; i++) {
+      const a = b.turn + (i % 3) * 1.05 + b.shape[i] * 0.3;
+      const [ox, oy] = [Math.cos(i * 2.4) * r * 1.1 * b.shape[i], Math.sin(i * 2.4) * r * 0.9];
+      const [dx, dy] = [Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55];
+      ctx.strokeStyle = i % 3 ? core : edge;
+      ctx.beginPath();
+      ctx.moveTo(ox - dx, oy - dy);
+      ctx.quadraticCurveTo(ox + dy * 0.3, oy - dx * 0.3, ox + dx, oy + dy);
       ctx.stroke();
     }
     return;
@@ -174,6 +204,8 @@ function tool(ctx: Ctx, kind: Demo['tool'], x: number, top: number, bottom: numb
       ctx.quadraticCurveTo(sx + (i - 4) * unit, top, sx + (i - 4) * unit * 0.8, mid + ((i * 7) % 5) * unit * 4);
       ctx.stroke();
     }
+  } else if (kind === 'swirl' || kind === 'spread') {
+    // drawn over the whole area by the scene itself
   } else if (kind === 'squeegee') {
     ctx.fillStyle = '#1f2b2d';
     ctx.fillRect(x - unit * 1.2, top, unit * 2.4, h);
@@ -225,6 +257,111 @@ function tool(ctx: Ctx, kind: Demo['tool'], x: number, top: number, bottom: numb
   ctx.restore();
 }
 
+/** wash water turning in the drum */
+function swirl(ctx: Ctx, x0: number, y0: number, bw: number, bh: number, p: number) {
+  const on = span(p, 0.3, 0.5) * (1 - span(p, 0.92, 1));
+  if (on <= 0) return;
+  ctx.save();
+  ctx.translate(x0 + bw / 2, y0 + bh / 2);
+  ctx.rotate(p * 16);
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 7; i++) {
+    const r = (Math.min(bw, bh) / 2) * (0.25 + i * 0.12);
+    ctx.strokeStyle = `rgba(${i % 2 ? '150,220,235' : '255,255,255'},${0.65 * on})`;
+    ctx.lineWidth = 2 + (i % 3) * 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, i * 1.3, i * 1.3 + 1.2 + on);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** cream laid down in passes, then a soft layer that stays */
+function cream(ctx: Ctx, x0: number, y0: number, bw: number, bh: number, p: number) {
+  const laid = ease(span(p, 0.2, 0.7));
+  const soak = ease(span(p, 0.68, 0.92));
+  if (laid <= 0) return;
+  const rows = 4;
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (let i = 0; i < rows; i++) {
+    const t = clamp(laid * rows - i);
+    if (!t) continue;
+    const y = y0 + (i + 0.5) * (bh / rows);
+    const dir = i % 2 ? -1 : 1;
+    const from = x0 + bw * (dir > 0 ? 0.1 : 0.9);
+    // one pass of the hand: a few uneven, soft streaks
+    for (let j = 0; j < 7; j++) {
+      const off = (j - 3) * (bh / rows) * 0.11;
+      const reach = bw * 0.8 * t * (0.86 + ((j * 0.618) % 1) * 0.14);
+      ctx.strokeStyle = `rgba(255,252,244,${(0.34 - soak * 0.27) * (1 - Math.abs(j - 3) / 6)})`;
+      ctx.lineWidth = (bh / rows) * (0.16 + (j % 3) * 0.05);
+      ctx.beginPath();
+      ctx.moveTo(from, y + off);
+      ctx.bezierCurveTo(from + dir * reach * 0.3, y + off - bh * 0.07, from + dir * reach * 0.65, y + off + bh * 0.05, from + dir * reach, y + off - bh * 0.015);
+      ctx.stroke();
+    }
+  }
+  // moisture held under the layer
+  if (soak > 0) {
+    for (let i = 0; i < 26; i++) {
+      bubble(ctx, x0 + bw * ((i * 0.618) % 1), y0 + bh * ((i * 0.755) % 1) + (1 - soak) * 12, bw * 0.012 * (1 + (i % 3) * 0.5), soak * 0.8);
+    }
+    ctx.strokeStyle = `rgba(255,255,255,${soak * 0.8})`;
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.roundRect(x0, y0, bw * soak, bh, 24);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** a plain pump bottle that slides in, is pressed, and dispenses onto the spot */
+function pump(ctx: Ctx, w: number, h: number, tx: number, ty: number, p: number) {
+  const inn = ease(span(p, 0.08, 0.18)) * (1 - ease(span(p, 0.42, 0.52)));
+  if (inn <= 0) return;
+  const s = Math.min(w, h) / 100;
+  const press = Math.sin(span(p, 0.19, 0.27) * Math.PI) + Math.sin(span(p, 0.29, 0.37) * Math.PI);
+  const x = w - 17 * s + (1 - inn) * 34 * s;
+  const y = 10 * s;
+  ctx.save();
+  ctx.fillStyle = '#f6f1e4';
+  ctx.strokeStyle = '#c7a34a';
+  ctx.lineWidth = s * 0.5;
+  ctx.beginPath();
+  ctx.roundRect(x - 9 * s, y + 13 * s, 18 * s, 30 * s, 5 * s);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#641c28';
+  ctx.fillRect(x - 9 * s, y + 23 * s, 18 * s, 10 * s);
+  ctx.fillStyle = '#c7a34a';
+  ctx.fillRect(x - 4 * s, y + 8 * s, 8 * s, 5 * s);
+  ctx.fillRect(x - 1.2 * s, y + (press * 2.5 + 1) * s, 2.4 * s, 8 * s);
+  ctx.beginPath();
+  ctx.roundRect(x - 13 * s, y + (press * 2.5 - 1) * s, 17 * s, 3.6 * s, 1.5 * s);
+  ctx.fill();
+  // the ribbon of liquid from the nozzle to the spot
+  const flow = span(p, 0.2, 0.3);
+  const stop = span(p, 0.38, 0.45);
+  if (flow > stop) {
+    const nx = x - 12 * s, ny = y + (press * 2.5 + 2) * s;
+    const at = (t: number): [number, number] => [nx + (tx - nx) * t, ny + (ty - ny) * t * t];
+    ctx.strokeStyle = 'rgba(236,250,246,.92)';
+    ctx.lineWidth = 2.6 * s;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(...at(stop));
+    for (let t = stop; t <= flow; t += 0.05) ctx.lineTo(...at(t));
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(236,250,246,.9)';
+    ctx.beginPath();
+    ctx.ellipse(tx, ty, 9 * s * flow, 4.5 * s * flow, 0, 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 /** the cleaning itself, on top of the product photo */
 function scene(ctx: Ctx, w: number, h: number, demo: Demo, blobs: Blob[], p: number) {
   const [ax, ay, aw, ah] = demo.area;
@@ -242,7 +379,7 @@ function scene(ctx: Ctx, w: number, h: number, demo: Demo, blobs: Blob[], p: num
     ctx.rect(Math.max(front, x0), y0, Math.max(x0 + bw - Math.max(front, x0), 0), bh);
     ctx.clip();
     const film = ctx.createRadialGradient(x0 + bw / 2, y0 + bh / 2, 0, x0 + bw / 2, y0 + bh / 2, Math.max(bw, bh) * 0.62);
-    const tone = demo.soil === 'smudge' ? '220,228,230' : demo.soil === 'deposit' ? '196,180,140' : demo.soil === 'grease' ? '170,120,30' : '96,68,38';
+    const tone = demo.soil === 'skin' ? '150,110,80' : demo.soil === 'dry' ? '150,112,86' : demo.soil === 'smudge' ? '220,228,230' : demo.soil === 'deposit' ? '196,180,140' : demo.soil === 'grease' ? '170,120,30' : '96,68,38';
     film.addColorStop(0, `rgba(${tone},${demo.soil === 'smudge' ? 0.42 : 0.22})`);
     film.addColorStop(1, `rgba(${tone},0)`);
     ctx.fillStyle = film;
@@ -344,6 +481,9 @@ function scene(ctx: Ctx, w: number, h: number, demo: Demo, blobs: Blob[], p: num
     }
   }
 
+  if (demo.tool === 'swirl') swirl(ctx, x0, y0, bw, bh, p);
+  if (demo.tool === 'spread') cream(ctx, x0, y0, bw, bh, p);
+  if (demo.pump) pump(ctx, w, h, x0 + bw * 0.55, y0 + bh * 0.4, p);
   tool(ctx, demo.tool, front, y0, y0 + bh, w, span(p, 0.6, 0.66) * (1 - span(p, 0.88, 0.93)));
 
   // a few glints once the surface is clear
@@ -408,14 +548,14 @@ function pod(ctx: Ctx, w: number, h: number, p: number, liquid?: [string, string
   ctx.save();
   ctx.globalAlpha = cover;
   const bg = ctx.createLinearGradient(0, 0, 0, h);
-  bg.addColorStop(0, '#160d14');
-  bg.addColorStop(1, '#08070c');
+  bg.addColorStop(0, '#4a1520');
+  bg.addColorStop(1, '#22080e');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
   const level = h * 0.36;
   const water = ctx.createLinearGradient(0, level, 0, h);
-  water.addColorStop(0, 'rgba(92,170,196,.55)');
-  water.addColorStop(1, 'rgba(24,70,100,.75)');
+  water.addColorStop(0, 'rgba(222,200,200,.42)');
+  water.addColorStop(1, 'rgba(160,110,118,.5)');
   ctx.fillStyle = water;
   const splash = Math.sin(span(p, 0.14, 0.3) * Math.PI);
   ctx.beginPath();
@@ -452,6 +592,27 @@ function pod(ctx: Ctx, w: number, h: number, p: number, liquid?: [string, string
     ctx.fillRect(0, level, w, h - level);
   }
 
+  // pieces of the outer layer coming away
+  const shed = ease(span(p, 0.28, 0.6));
+  if (shed > 0 && shed < 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = `rgba(255,255,255,${(1 - shed) * cover})`;
+    ctx.lineWidth = Math.max(r * 0.06, 2);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * TAU;
+      ctx.save();
+      ctx.translate(Math.cos(a) * r * shed * 1.5, Math.sin(a) * r * shed * 1.2);
+      ctx.rotate((i % 2 ? 1 : -1) * shed * 1.4);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 1.14, r * 0.9, 0, a - 0.26, a + 0.26);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   ctx.translate(x, y);
   ctx.rotate((1 - drop) * -0.5 + Math.sin(p * 9) * 0.05);
   podShape(ctx, r * (1 - melt * 0.35), cover * (1 - melt), cover * (1 - ease(span(p, 0.34, 0.56))), liquid);
@@ -464,9 +625,152 @@ function pod(ctx: Ctx, w: number, h: number, p: number, liquid?: [string, string
   }
 }
 
-export function paint(ctx: Ctx, w: number, h: number, demo: Demo, blobs: Blob[], p: number) {
+/**
+ * Fragrance: the whole photo is drawn here so the view can move across the bottle. "mist" rises into
+ * an arched window, closes in on the cap, sprays and lets scent orbit; "ribbon" assembles from
+ * upright slices, turns into place and releases rising ribbons inside widening frames.
+ */
+function fragrance(ctx: Ctx, w: number, h: number, demo: Demo, img: HTMLImageElement, p: number) {
+  const { style, nozzle } = demo.fragrance!;
+  const bg = ctx.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h * 0.45, Math.max(w, h) * 0.75);
+  bg.addColorStop(0, '#7a2434');
+  bg.addColorStop(1, '#22080e');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  if (!img.naturalWidth) return;
+  // the card that holds the photo, and where the nozzle falls on it
+  const ch = h * 0.92, cw = Math.min(ch * (800 / 840), w * 0.8), cx = (w - cw) / 2, cy = (h - ch) / 2;
+  const k = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+  const iw = img.naturalWidth * k, ih = img.naturalHeight * k;
+  const nx = cx + (cw - iw) / 2 + nozzle[0] * iw, ny = cy + (ch - ih) / 2 + nozzle[1] * ih;
+  const s = Math.min(w, h) / 100;
+  const photo = (zoom: number, turn = 0) => {
+    ctx.save();
+    ctx.translate(nx, ny);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-nx, -ny);
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(turn);
+    ctx.translate(-w / 2, -h / 2);
+    ctx.drawImage(img, cx + (cw - iw) / 2, cy + (ch - ih) / 2, iw, ih);
+    ctx.restore();
+  };
+  const close = ease(span(p, 0.2, 0.36)) * (1 - ease(span(p, 0.46, 0.6)));
+
+  if (style === 'mist') {
+    const rise = ease(span(p, 0.02, 0.2));
+    ctx.save();
+    ctx.translate(0, (1 - rise) * h * 0.42);
+    const arch = Math.min(cw / 2, ch * 0.4) * (1 - span(p, 0.2, 0.3));
+    ctx.beginPath();
+    ctx.roundRect(cx, cy, cw, ch, [arch + 18, arch + 18, 18, 18]);
+    ctx.clip();
+    photo(1 + close * 1.3);
+    ctx.restore();
+  } else {
+    const slices = 6;
+    const turn = (1 - ease(span(p, 0.2, 0.46))) * -0.2;
+    for (let i = 0; i < slices; i++) {
+      const t = ease(clamp(span(p, 0, 0.24) * 1.6 - i * 0.12));
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(cx + (i * cw) / slices, cy, cw / slices + 1, ch);
+      ctx.clip();
+      ctx.translate(0, (1 - t) * (i % 2 ? h : -h) * 0.45);
+      photo(1 + close * 0.7, turn);
+      ctx.restore();
+    }
+  }
+
+  // the cap, ringed and named while the view is close
+  if (close > 0.05) {
+    ctx.strokeStyle = `rgba(232,206,140,${close})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(nx, ny + 3 * s, 16 * s * close, 0, TAU);
+    ctx.moveTo(nx + 16 * s * close, ny + 3 * s);
+    ctx.lineTo(nx + 30 * s, ny + 3 * s);
+    ctx.stroke();
+    ctx.fillStyle = `rgba(255,248,230,${close})`;
+    ctx.font = `700 ${4.2 * s}px sans-serif`;
+    ctx.fillText('Atomiser', nx + 31 * s, ny + 4.5 * s);
+  }
+
+  if (style === 'mist') {
+    // a widening cone of fine droplets
+    const spray = span(p, 0.56, 0.66);
+    if (spray > 0) {
+      const rand = seeded(29);
+      const fade = 1 - span(p, 0.9, 1) * 0.6;
+      for (let i = 0; i < 420; i++) {
+        const delay = rand(), angle = -0.12 + (rand() - 0.5) * 0.9, speed = 0.5 + rand() * 0.7, size = 0.25 + rand() * 0.7;
+        const age = clamp((p - 0.56 - delay * 0.16) / 0.22);
+        if (!age) continue;
+        const far = (1 - (1 - age) ** 2) * w * 0.55 * speed;
+        ctx.fillStyle = `rgba(255,244,214,${(1 - age * 0.8) * 0.85 * fade})`;
+        ctx.beginPath();
+        ctx.arc(nx + Math.cos(angle) * far, ny + Math.sin(angle) * far + age * age * 14 * s, size * s * (0.6 + age), 0, TAU);
+        ctx.fill();
+      }
+    }
+    // the scent: beads travelling on three rings
+    const scent = ease(span(p, 0.74, 0.92));
+    if (scent > 0) {
+      for (let ring = 0; ring < 3; ring++) {
+        const rx = w * (0.24 + ring * 0.09) * scent, ry = h * (0.09 + ring * 0.035) * scent, y = h * (0.45 + ring * 0.12);
+        ctx.strokeStyle = `rgba(232,206,140,${0.75 * scent})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(w / 2, y, rx, ry, -0.16, 0, TAU);
+        ctx.stroke();
+        for (let i = 0; i < 6; i++) {
+          const a = i * 1.05 + p * 14 * (ring % 2 ? -1 : 1);
+          const cos = Math.cos(-0.16), sin = Math.sin(-0.16);
+          const [ex, ey] = [Math.cos(a) * rx, Math.sin(a) * ry];
+          bubble(ctx, w / 2 + ex * cos - ey * sin, y + ex * sin + ey * cos, (1 + (i % 3) * 0.5) * s, scent);
+        }
+      }
+    }
+  } else {
+    // ribbons of scent drawn upwards from the nozzle
+    const grow = ease(span(p, 0.48, 0.86));
+    if (grow > 0) {
+      ctx.lineCap = 'round';
+      ['232,206,140', '236,170,180', '255,248,230', '199,163,74'].forEach((tone, r) => {
+        const at = (t: number): [number, number] => [
+          nx + t * w * (0.12 + r * 0.14) + Math.sin(t * (7 + r) + r * 2 + p * 9) * w * 0.055 * t,
+          ny - Math.sin(t * Math.PI) * h * 0.1 + t * t * h * (0.14 + r * 0.19),
+        ];
+        ctx.strokeStyle = `rgba(${tone},.8)`;
+        ctx.lineWidth = (2.6 - r * 0.3) * s * 0.8;
+        ctx.beginPath();
+        ctx.moveTo(...at(0));
+        for (let t = 0.03; t <= grow; t += 0.03) ctx.lineTo(...at(t));
+        ctx.stroke();
+        for (let i = 1; i <= 7; i++) {
+          const [x, y] = at((grow * i) / 7.5);
+          bubble(ctx, x + Math.sin(i * 3 + r) * 3 * s, y + Math.cos(i * 2) * 3 * s, (0.8 + (i % 3) * 0.6) * s, grow);
+        }
+      });
+    }
+    const frames = span(p, 0.74, 1);
+    if (frames > 0) {
+      for (let i = 0; i < 3; i++) {
+        const t = ease(clamp(frames * 1.5 - i * 0.22));
+        const grow2 = (10 + i * 7) * s * t;
+        ctx.strokeStyle = `rgba(232,206,140,${t * (0.8 - i * 0.22)})`;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx - grow2 * 0.6, cy + 8 * s - grow2 * 0.4, cw + grow2 * 1.2, ch - 16 * s + grow2 * 0.8);
+      }
+    }
+  }
+}
+
+export function paint(ctx: Ctx, w: number, h: number, demo: Demo, blobs: Blob[], p: number, img?: HTMLImageElement) {
   ctx.clearRect(0, 0, w, h);
-  if (demo.pod) {
+  if (demo.fragrance && img) {
+    fragrance(ctx, w, h, demo, img, p);
+  } else if (demo.pod) {
     // the photo appears after the pod has dissolved, and the last part shows it in use
     if (p > 0.66) scene(ctx, w, h, demo, blobs, clamp((p - 0.66) / 0.34));
     pod(ctx, w, h, p, demo.liquid);

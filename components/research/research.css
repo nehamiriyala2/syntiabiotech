@@ -24,9 +24,9 @@
 .sci-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 12px; list-style: none; font-size: 14px; }
 .sci-legend li { display: flex; align-items: center; gap: 7px; }
 .sci-legend i { width: 12px; height: 12px; border-radius: 50%; }
-.k-surf { background: var(--gold); box-shadow: 0 0 0 2px var(--maroon); }
-.k-bio { background: var(--cream); box-shadow: 0 0 0 2px var(--maroon); }
-.k-enz { background: var(--maroon); border-radius: 50% 0 50% 50% !important; }
+.k-surf { background: var(--gold); box-shadow: 0 0 0 2px var(--brand); }
+.k-bio { background: var(--cream); box-shadow: 0 0 0 2px var(--brand); }
+.k-enz { background: var(--brand); border-radius: 50% 0 50% 50% !important; }
 .k-res { background: #8a6a4a; }
 .sci-outcomes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-block: 24px 48px; list-style: none; }
 .sci-outcomes li { padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; font-weight: 700; font-size: 15px; }
@@ -47,9 +47,9 @@
 .sci-svg .bit { opacity: 0; }
 .sci-svg .micelle { fill: #dff0f4; fill-opacity: .55; stroke: #6fa3b8; stroke-width: 1.5; }
 .sci-svg .surfactant { opacity: 0; transform: translate(var(--x), -170px); transition-delay: calc(var(--i) * .08s); }
-.sci-svg .surfactant circle { fill: var(--g-surf); stroke: var(--maroon); stroke-width: 1.5; }
+.sci-svg .surfactant circle { fill: var(--g-surf); stroke: var(--brand); stroke-width: 1.5; }
 .sci-svg .surfactant.bio circle { fill: var(--g-bio); }
-.sci-svg .surfactant path { fill: none; stroke: var(--maroon); stroke-width: 2.5; }
+.sci-svg .surfactant path { fill: none; stroke: var(--brand); stroke-width: 2.5; }
 .sci-svg .enzyme { fill: var(--g-enz); opacity: 0; transform: translate(0, -180px) rotate(90deg); stroke: #fff; stroke-width: 2; }
 .sci-svg[data-step='3'] .surfactant, .sci-svg[data-step='4'] .surfactant { opacity: 1; transform: translate(var(--x), -38px); }
 .sci-svg[data-step='3'] .fat .whole, .sci-svg[data-step='4'] .fat .whole { transform: scale(.86, 1.12); }
