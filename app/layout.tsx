@@ -3,10 +3,17 @@ import { Bricolage_Grotesque, Source_Sans_3 } from 'next/font/google';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import Reveal from '@/components/Reveal';
+import { PRODUCT_CATEGORIES, PRODUCTS } from '@/content/products';
 import './globals.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage' });
 const body = Source_Sans_3({ subsets: ['latin'], variable: '--font-source' });
+
+const MENU = PRODUCT_CATEGORIES.map(([id, name]) => ({
+  id,
+  name,
+  items: PRODUCTS.filter((p) => p.category === id).map((p) => ({ slug: p.slug, name: `${p.name}${p.tm ? '™' : ''}`, type: p.type })),
+}));
 
 // The address the site is served from; social preview images are built from it.
 // Set SITE_URL when the domain changes.
@@ -22,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="font-sans antialiased">
-        <Header />
+        <Header menu={MENU} />
         {children}
         <Footer />
         <Reveal />

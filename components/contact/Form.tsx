@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
+import { PRODUCTS } from '@/content/products';
 import { CATEGORIES, CONTACT } from '@/content/site';
 
 // Put NEXT_PUBLIC_WEB3FORMS_KEY=your-key in .env.local, then rebuild.
@@ -19,14 +20,15 @@ function check(d: FormData): Errors {
 }
 
 export default function Form() {
-  // set by the Enquire links (?category=…); sent with the message, not asked for
+  // set by the Enquire links (?category=… or ?product=…); sent with the message, not asked for
   const [category, setCategory] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed' | 'unconfigured'>('idle');
 
   useEffect(() => {
-    const id = new URLSearchParams(location.search).get('category');
-    setCategory(CATEGORIES.find((c) => c.id === id)?.name ?? '');
+    const query = new URLSearchParams(location.search);
+    const chosen = CATEGORIES.find((c) => c.id === query.get('category')) ?? PRODUCTS.find((p) => p.slug === query.get('product'));
+    setCategory(chosen?.name ?? '');
   }, []);
 
   async function submit(ev: FormEvent<HTMLFormElement>) {

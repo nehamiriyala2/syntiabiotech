@@ -13,19 +13,26 @@
   --gold: #c7a34a;
   --cream: #faf5e9;
 
-  --brand: var(--maroon);
-  --brand-dark: color-mix(in srgb, var(--maroon) 92%, black);
-  --deep: color-mix(in srgb, var(--maroon) 90%, black);
-  --wine: color-mix(in srgb, var(--maroon) 92%, var(--cream));      /* footer */
-  --wine-warm: color-mix(in srgb, var(--maroon) 85%, var(--cream)); /* the light end of burgundy gradients */
-  --night: color-mix(in srgb, var(--maroon) 80%, black);
+  /* the five colours a palette change needs */
+  --bg: #ffffff;
+  --text: #17231f;
+  --section-dark: var(--maroon);
+  --button: var(--maroon);
+  --highlight: color-mix(in srgb, var(--gold) 75%, var(--cream)); /* for dark areas */
+
+  --brand: var(--button);
+  --brand-dark: color-mix(in srgb, var(--section-dark) 92%, black);
+  --deep: color-mix(in srgb, var(--section-dark) 90%, black);
+  --wine: color-mix(in srgb, var(--section-dark) 92%, var(--cream));      /* footer */
+  --wine-warm: color-mix(in srgb, var(--section-dark) 85%, var(--cream)); /* the light end of burgundy gradients */
+  --night: color-mix(in srgb, var(--section-dark) 80%, black);
   --accent: var(--gold);
-  --glow: color-mix(in srgb, var(--gold) 75%, var(--cream));
+  --glow: var(--highlight);
   --accent-text: color-mix(in srgb, var(--gold) 58%, black);
   --paper: #ffffff;
   --mist: #f5f8f6;
   --line: #dde4e1;
-  --ink: #17231f;
+  --ink: var(--text);
   --muted: #52625c;
   --metal: linear-gradient(115deg, var(--gold), color-mix(in srgb, var(--gold) 40%, var(--cream)) 32%, var(--gold) 52%, color-mix(in srgb, var(--gold) 30%, var(--cream)) 74%, var(--gold));
   --header: 81px;
@@ -44,7 +51,7 @@
   --font-sans: var(--font-source), sans-serif;
 }
 
-body { background: #fff; color: var(--color-ink); font-size: 18px; line-height: 1.6; }
+body { background: var(--bg); color: var(--color-ink); font-size: 18px; line-height: 1.6; }
 @media (max-width: 640px) { body { font-size: 16px; } }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.2; }
 h3 { font-weight: 700; }

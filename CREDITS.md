@@ -45,3 +45,32 @@ From Pexels, free to use under the Pexels license (https://www.pexels.com/licens
 |---|---|
 | pillar-sprout | https://www.pexels.com/photo/37271972/ |
 | pillar-scientist | https://www.pexels.com/photo/8325983/ |
+
+## Product and R&D photos (illustrative, not Synthia packshots)
+
+| File | Photographer | Source |
+|---|---|---|
+| products/degaclean | Kelly Sikkema | https://images.unsplash.com/photo-1581270275474-79e75f32c486 |
+| products/dishpure | The Crown Choice | https://images.unsplash.com/photo-1791563944343-02d96eec2a6d |
+| products/floorzyme | Vitaly Gariev | https://images.unsplash.com/photo-1758273238415-01ec03d9ef27 |
+| products/floorpod | Vitaly Gariev | https://images.unsplash.com/photo-1758272422155-d898efd14f81 |
+| products/thepods | Erik Binggeser | https://images.unsplash.com/photo-1517441275572-cba86fee9357 |
+| products/fabwash | Nellie Adamyan | https://images.unsplash.com/photo-1699797467199-6bdf301649e8 |
+| products/washguard | Christian Mackie | https://images.unsplash.com/photo-1564540583246-934409427776 |
+| products/bowlguard | Giorgio Trovato | https://images.unsplash.com/photo-1589824783837-6169889fa20f |
+| products/glasscleaner | Joshua Bowers | https://images.unsplash.com/photo-1721620958961-cccc239cbb49 |
+| products/mirrorshine | Clay Banks | https://images.unsplash.com/photo-1771681278446-6f8eb0c7323f |
+| products/biobliss | Victoria Aleksandrova | https://images.unsplash.com/photo-1614669961796-b5c7457f4575 |
+| products/purehands | Sean Horsburgh | https://images.unsplash.com/photo-1591610160225-861405867ba3 |
+| products/facepure | Behrooz | https://images.unsplash.com/photo-1707303674302-1a99bbd6b0c1 |
+| products/dermasoft | Kelsey Curtis | https://images.unsplash.com/photo-1585945037805-5fd82c2e60b1 |
+| products/elite-1 | Simply Mersah | https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7 |
+| products/elite-3 | Simply Mersah | https://images.unsplash.com/photo-1733660227168-444e3c751a1e |
+| products/vegiwash | DL314 Lin | https://images.unsplash.com/photo-1791425643434-febd7aff46b9 |
+| products/fruitwash | Giorgio Trovato | https://images.unsplash.com/photo-1700174542231-889e3e4461da |
+| products/exportguard | Gina Spinelli | https://images.unsplash.com/photo-1751210769268-85d43ecfcdd8 |
+| rd/hero | Julia Koblitz | https://images.unsplash.com/photo-1614935151651-0bea6508db6b |
+| rd/microbial | masakazu sasaki | https://images.unsplash.com/photo-1703500584838-ba17cd6c1b5f |
+| rd/enzyme | Louis Reed | https://images.unsplash.com/photo-1532187863486-abf9dbad1b69 |
+| rd/bioprocess | RephiLe water | https://images.unsplash.com/photo-1617155093730-a8bf47be792d |
+| rd/formulation | Alex | https://images.unsplash.com/photo-1554475901-4538ddfbccc2 |

@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Banner, Split } from '@/components/ui/blocks';
+import Catalog from '@/components/products/Catalog';
+import CleanerByNature from '@/components/products/Promise';
+import Switcher from '@/components/products/Switcher';
+import '@/components/products/products.css';
 import { ENZYME_INTRO, ENZYME_USES, WASTEWATER } from '@/content/applications';
 import { CATEGORIES } from '@/content/site';
 
 const title = 'Products | Synthia Biotech';
-const description = 'Bacillus-based probiotics, biofertilizers and biopesticides, aquaculture enhancers and industrial enzymes.';
+const description = 'Personal and home care products, and Bacillus-based probiotics, biofertilizers and biopesticides, aquaculture enhancers and industrial enzymes.';
 export const metadata: Metadata = { title, description, openGraph: { title, description, images: ['/images/og.jpg'] } };
 
 const ALT: Record<string, string> = {
@@ -15,11 +19,46 @@ const ALT: Record<string, string> = {
   enzymes: 'A gloved hand holding a laboratory beaker',
 };
 
+// slide 8
+const CARE = [
+  ['care-personal', 'Personal Care', 'Personal care solutions designed for effective cleansing, skin compatibility and everyday care.'],
+  ['care-home', 'Home Care', 'Innovative cleaning solutions designed to maintain cleanliness, hygiene and freshness across everyday household surfaces.'],
+  ['care-fabric', 'Fabric & Laundry Care', 'Advanced fabric care solutions developed to tackle everyday stains, dirt and laundry challenges while caring for textiles.'],
+  ['care-produce', 'Produce Care', 'Specially developed to help remove surface dirt and pesticide residues from fruits and vegetables, supporting cleaner produce.'],
+];
+
 export default function Products() {
   return (
     <main className="page">
-      <Banner image="products-banner" alt="Ripening rice plants in a paddy field" title="Bacillus-based products"
-        line="High-performance microbial solutions developed to address critical challenges in multiple industries." />
+      <Banner image="products-banner" alt="Ripening rice plants in a paddy field" title="Our innovative products"
+        line="Personal and home care products, and Bacillus-based solutions for industry." />
+
+      <Switcher />
+
+      <section id="home-care" className="band">
+        <div className="wrap">
+          <div className="band-head prose">
+            <h2>Our personal and home care products</h2>
+            <p>19 products in 7 categories. Photographs are illustrative and do not show Synthia packaging.</p>
+          </div>
+          <ul className="cards cards-4 care">
+            {CARE.map(([img, t, d]) => (
+              <li key={img} data-reveal="up"><img src={`/images/ppt/${img}.webp`} alt="" loading="lazy" /><div><h3>{t}</h3><p>{d}</p></div></li>
+            ))}
+          </ul>
+          <Catalog />
+        </div>
+      </section>
+
+      <CleanerByNature />
+
+      <div id="bacillus">
+      <div className="band" style={{ paddingBottom: 32 }}>
+        <div className="wrap band-head prose" style={{ marginBottom: 0 }}>
+          <h2>Bacillus-based products</h2>
+          <p>High-performance microbial solutions developed to address critical challenges in multiple industries.</p>
+        </div>
+      </div>
 
       <nav aria-label="On this page" className="jump">
         <ul className="wrap jump-cards">
@@ -70,6 +109,7 @@ export default function Products() {
           </div>
         </div>
       </section>
+      </div>
 
     </main>
   );
