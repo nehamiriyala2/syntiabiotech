@@ -1,0 +1,32 @@
+/* R&D and Products: layout the animations rely on, and the page entrance */
+main.rd, main.shop { overflow-x: clip; }
+
+/* text and picture start on the same line; the picture stays while longer text scrolls past */
+@media (min-width: 801px) {
+  .rd .split, .rd .tech-row, .rd .rd-approach { align-items: start; }
+  .rd .split > .photo, .side > .side-photo, .side-photo-wrap { position: sticky; top: calc(var(--header) + 24px); align-self: start; }
+}
+.rd .split > .photo { overflow: hidden; }
+.rd .split > .photo img { width: 100%; height: 100%; object-fit: cover; }
+.side-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.side-photo { overflow: hidden; border-radius: 18px; background: var(--cream); }
+.side-photo figcaption { padding: 8px 14px; color: var(--muted); font-size: 13px; }
+.side { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; margin-bottom: 36px; }
+.side .band-head { margin-bottom: 0; }
+.side-photo-wrap .side-photo { margin-top: 20px; }
+.pd-science .draws { margin-top: 0; }
+@media (max-width: 800px) { .side { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+/* points with an icon and a line that draws in */
+.draws { display: grid; gap: 4px; margin-top: 24px; list-style: none; }
+.draws li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; padding-block: 16px 18px; }
+.draws svg { width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--brand); fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.draws path { stroke-dasharray: 1; }
+.draws span { padding-top: 4px; font-weight: 600; }
+.draws i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--brand), color-mix(in srgb, var(--gold) 70%, transparent)); transform-origin: left; }
+
+/* arriving on Products; plain CSS, so the page shows even if script fails */
+@media (prefers-reduced-motion: no-preference) {
+  .shop > .phero, .shop > .pd-intro { animation: page-in .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+}
+@keyframes page-in { from { opacity: 0; translate: 0 28px; } }

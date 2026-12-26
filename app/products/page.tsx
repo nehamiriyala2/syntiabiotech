@@ -26,13 +26,13 @@ export default function Products() {
         <div className="wrap phero-grid">
           <div>
             <p className="eyebrow">Our product portfolio</p>
-            <h1 data-split="words">Science Behind Every Product. Care in Every Detail.</h1>
-            <p data-split="lines" data-delay="0.6">Nineteen products in seven categories, for kitchens, floors, fabrics, washrooms, glass, skin and fresh produce.</p>
+            <h1>Science Behind Every Product. Care in Every Detail.</h1>
+            <p>Nineteen products in seven categories, for kitchens, floors, fabrics, washrooms, glass, skin and fresh produce.</p>
             <a className="btn" href="#kitchen">Explore Products</a>
           </div>
           <div className="collection">
             {COLLECTION.map(([slug, alt], i) => (
-              <figure key={slug} data-clip={['up', 'left', 'right'][i % 3]}>
+              <figure key={slug}>
                 <img src={`/images/products/${slug}.webp`} alt={alt} width="1200" height="1260" data-drift={i % 2 ? 6 : -6} fetchPriority={i < 2 ? 'high' : undefined} />
               </figure>
             ))}

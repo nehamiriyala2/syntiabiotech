@@ -1,0 +1,53 @@
+/* the scroll films; layout comes from the .stage and .story rules in products.css */
+.film .stage-frame { background: var(--deep); }
+.film .stage-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.film .stage-frame video.on { opacity: 1; }
+.film-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(0, 0, 0, .35); }
+.film-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.row .film .stage-frame { height: auto; aspect-ratio: 16 / 10; }
+.film-shown { display: block; margin-top: 8px; font-size: 13px !important; font-weight: 400; opacity: .7; }
+
+.film.stage-story { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 32px; }
+.film.stage-story .stage-frame { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: calc(100svh - var(--header) - 32px); }
+.film-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 6px; }
+.film-steps button { width: 30px; height: 30px; border: 1.5px solid rgba(255, 255, 255, .3); border-radius: 50%; background: transparent; color: #fff; font: 700 13px var(--font-display); cursor: pointer; transition: background-color .25s, border-color .25s, color .25s; }
+.film-steps button.on { border-color: var(--accent); }
+.film-steps button[aria-current] { background: var(--accent); color: var(--deep); }
+
+/* reduced motion or data saving: no pinning, the stages are stepped through by hand */
+.story.film-still { height: auto !important; }
+.story.film-still .story-pin { position: static; height: auto; padding-block: 40px; }
+
+@media (max-width: 800px) {
+  .film.stage-story { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .film.stage-story .stage-frame { aspect-ratio: 4 / 3; max-height: 46svh; }
+  .row .film .stage-frame { height: auto; }
+  .film-steps { margin: 14px 0 4px; }
+  .film .stage-steps p.film-shown { margin-top: 6px; font-size: 12px !important; }
+}
+
+/* product page: the opening with its picture, the closing presentation and related products */
+.pd-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+.pd-photo { overflow: hidden; border-radius: 22px; background: var(--cream); }
+.pd-photo img { display: block; width: 100%; height: min(520px, calc(100svh - var(--header) - 90px)); object-fit: cover; }
+.pd-photo figcaption { padding: 8px 14px; color: var(--muted); font-size: 13px; }
+
+.pd-close { position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(560px, 82svh); color: #fff; }
+.pd-close > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.pd-close::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, color-mix(in srgb, var(--deep) 92%, transparent), color-mix(in srgb, var(--deep) 35%, transparent)); }
+.pd-close .wrap { padding-block: 48px; }
+.pd-close .pd-close-name { font: 800 clamp(2.5rem, 7vw, 5rem)/1.05 var(--font-display); letter-spacing: -.03em; }
+.pd-close .btn { margin-top: 20px; }
+.pd-close .btn { background: var(--cream); border-color: var(--cream); color: var(--brand); }
+
+.pd-related { padding-block: 56px; }
+.pd-related ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; list-style: none; }
+.pd-related img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 12px; border-radius: 16px; }
+.pd-related b { display: block; color: var(--brand); font: 800 1.25rem var(--font-display); }
+.pd-related span { display: block; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 800px) {
+  .pd-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .pd-photo img { height: auto; aspect-ratio: 4 / 3; }
+  .pd-related ul { grid-template-columns: minmax(0, 1fr); }
+}
