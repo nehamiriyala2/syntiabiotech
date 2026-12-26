@@ -1,0 +1,28 @@
+/* the listing: a short opening, then a grid of cards for each category */
+.phero { padding-block: 40px 40px; background: linear-gradient(180deg, var(--mist), #fff); text-align: center; }
+.phero h1 { --h1-size: clamp(2.1rem, min(4.2vw, 8.4svh), 3.4rem); max-width: 22ch; margin-inline: auto; text-wrap: balance; }
+.phero h1 + p { max-width: 34rem; margin: 16px auto 0; color: var(--muted); }
+.phero .btn { margin-top: 22px; }
+
+.pcat { padding-top: 48px; }
+.pcat:last-of-type { padding-bottom: 56px; }
+.pcat h2 { --h2-size: clamp(1.7rem, 3vw, 2.4rem); padding-bottom: 12px; border-bottom: 2px solid var(--brand); }
+.pcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+.pcard { display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; padding-bottom: 18px; scroll-margin-top: calc(var(--header) + 68px); transition: box-shadow .35s; }
+.pcard:hover { box-shadow: 0 34px 48px -38px color-mix(in srgb, var(--deep) 60%, transparent); }
+.pcard img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--cream); }
+.pcard > :is(.pcard-cat, h3, .pcard-text) { padding-inline: 18px; }
+.pcard-cat { margin-top: 14px; color: var(--accent-text); font: 700 11.5px var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
+.pcard h3 { margin-top: 4px; --h3-size: 1.3rem; overflow-wrap: anywhere; }
+.pcard-text { margin-top: 6px; margin-bottom: 16px; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.pcard .btn { margin: auto 18px 0; }
+
+@media (max-width: 1040px) { .pcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@media (max-width: 560px) { .pcards { grid-template-columns: minmax(0, 1fr); } }
+
+/* a category page: two or three cards sit in the middle, not stretched or pushed left */
+.pcat-crumbs { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; color: var(--muted); font-size: 15px; }
+.pcat-crumbs a { color: var(--brand); font-weight: 700; }
+.pcards.few { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 284px)); justify-content: center; }
+

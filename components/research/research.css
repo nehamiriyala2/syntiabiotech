@@ -108,7 +108,6 @@
 .rd-sub { margin: 56px 0 24px; text-align: center; }
 
 .rd-stats { list-style: none; }
-.chart ~ .rd-stats { margin-top: 40px; }
 .rd-stats strong { color: var(--brand); font: 800 clamp(2rem, 3vw, 2.6rem)/1.1 var(--font-display); }
 .rd-stats h3 { margin-top: 10px; }
 
@@ -176,4 +175,22 @@ div.sci3d span.on { opacity: 1; }
   div.sci3d { height: 42svh; border-radius: 16px; }
   div.sci3d span { padding: 1px 7px; font-size: 10px; }
   .sci-pin .sci-legend { gap: 4px 12px; font-size: 11.5px; }
+}
+
+/* the three figures and the chart, side by side in one view */
+.results { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); grid-template-areas: 'stats chart'; gap: 20px; }
+.results > [data-grow] { grid-area: chart; }
+.results > .rd-stats { grid-area: stats; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, auto); align-content: stretch; gap: 10px; margin: 0; }
+.results > .rd-stats li { display: flex; flex-direction: column; justify-content: center; padding: 12px 16px; }
+.results .rd-stats strong { font-size: 1.6rem; }
+.results .rd-stats h3 { margin-top: 2px; --h3-size: 1rem; }
+.results .rd-stats p { margin-top: 4px; font-size: 13.5px; line-height: 1.4; }
+.results .chart { max-width: none; height: 100%; padding: 14px 18px; }
+.results .chart figcaption { margin-bottom: 8px; }
+.results .chart li { padding-block: 3px; }
+.results .chart-bars i { height: 7px; }
+.results .chart-name { font-size: 13.5px; }
+.results .chart-src { margin-top: 4px; font-size: 13px; }
+@media (max-width: 900px) {
+  .results { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'chart' 'stats'; }
 }
