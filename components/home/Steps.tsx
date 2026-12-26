@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Defs, SCENES } from './Scenes';
 import './how.css';
 
@@ -25,47 +27,47 @@ export default function Steps() {
   const [paused, setPaused] = useState(false);
   const track = useRef<HTMLDivElement>(null);
 
-  // how far the pinned panel has travelled through its track
-  const measure = () => {
-    const el = track.current;
-    // the page can be left (or reloaded by the dev server) with a scroll update still queued
-    const pin = el?.firstElementChild as HTMLElement | null | undefined;
-    if (!el || !pin) return null;
-    const style = getComputedStyle(pin);
-    const range = style.position === 'sticky' ? el.offsetHeight - pin.offsetHeight : 0;
-    const start = el.getBoundingClientRect().top - (parseFloat(style.top) || 0);
-    return { el, range, start };
-  };
+  const scroll = useRef<ScrollTrigger | null>(null);
 
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const m = measure();
-      if (!m || m.range <= 0) return;
-      const { el, range, start } = m;
-      const p = Math.min(1, Math.max(0, -start / range));
-      el.style.setProperty('--p', p.toFixed(4));
-      setStep(Math.min(STAGES.length - 1, Math.floor(p * STAGES.length)));
-    };
-    const queue = () => { frame ||= requestAnimationFrame(update); };
-    update();
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener('scroll', queue);
-      removeEventListener('resize', queue);
-    };
+    const el = track.current;
+    const pin = el?.firstElementChild as HTMLElement | null | undefined;
+    if (!el || !pin) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    // nothing is pinned on very short screens (see how.css), so scrolling drives nothing there
+    media.add({ all: 'all', pinned: '(min-height: 521px)', calm: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
+      if (!conditions?.pinned) return;
+      const story = { p: 0 };
+      const tween = gsap.to(story, {
+        p: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el,
+          start: () => `top ${parseFloat(getComputedStyle(pin).top) || 0}px`,
+          end: () => `+=${el.offsetHeight - pin.offsetHeight}`,
+          scrub: conditions.calm ? true : 0.6,
+          invalidateOnRefresh: true,
+        },
+        onUpdate: () => {
+          el.style.setProperty('--p', story.p.toFixed(4));
+          setStep(Math.min(STAGES.length - 1, Math.floor(story.p * STAGES.length)));
+        },
+      });
+      scroll.current = tween.scrollTrigger ?? null;
+      return () => { scroll.current = null; };
+    });
+    return () => media.revert();
   }, []);
 
   const go = (i: number) => {
-    const m = measure();
-    if (!m || m.range <= 0) return setStep(i);
-    const { range, start } = m;
+    const s = scroll.current;
+    if (!s) return setStep(i);
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scrollTo({ top: scrollY + start + (range * (i + 0.5)) / STAGES.length, behavior: smooth ? 'smooth' : 'instant' });
+    scrollTo({ top: s.start + ((s.end - s.start) * (i + 0.5)) / STAGES.length, behavior: smooth ? 'smooth' : 'instant' });
   };
+
+  const skip = () => document.querySelector('.hm-strains')?.scrollIntoView({ behavior: 'instant' });
 
   return (
     <div className="hm-wrap bw" data-paused={paused || undefined}>
@@ -104,6 +106,7 @@ export default function Steps() {
                 </button>
               ))}
             </div>
+            <button type="button" className="bw-skip" onClick={skip}>Skip animation</button>
             <p className="bw-note">Simplified illustration, not to scale</p>
           </div>
         </div>

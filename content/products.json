@@ -1,0 +1,611 @@
+[
+ {
+  "slug": "degaclean",
+  "name": "DegaClean",
+  "tm": true,
+  "category": "kitchen",
+  "type": "Kitchen Degreaser",
+  "tagline": "Make Grease Disappear. Let Cleanliness Take Over.",
+  "description": "Bring a new level of freshness to your kitchen with DegaClean™. Developed for modern kitchen-cleaning needs, this powerful cleaning solution helps tackle stubborn grease, oily deposits and everyday cooking mess. From greasy countertops to frequently used kitchen surfaces, DegaClean makes maintaining a clean and inviting kitchen easier. Experience the satisfaction of a cleaner cooking space with every cleaning routine.",
+  "benefits": [
+   "Breaks down stubborn grease and oily deposits.",
+   "Targets protein and starch-based food residues.",
+   "Enhances wetting and removal of organic contaminants.",
+   "Helps eliminate residue-associated unpleasant odors."
+  ],
+  "more": [
+   "Multi-enzyme cleaning technology.",
+   "Effective action against diverse food residues.",
+   "Reduced reliance on aggressive cleaning agents and formulation potential for biodegradable cleaning systems."
+  ],
+  "info": [
+   "Non-ionic surfactant-based formulations.",
+   "Lipase for advanced grease degradation.",
+   "Biosurfactants for enhanced emulsification potential.",
+   "Citrate-based Builders."
+  ],
+  "science": "Persistent grease accumulation, stubborn oil films and complex food residues make kitchen cleaning a demanding challenge, requiring more than conventional detergency. By integrating microbial biotechnology and fermentation-based enzyme production with advanced formulation science, we explore innovative approaches to organic soil removal. Lipases catalyze the hydrolysis of fats and oils, proteases break down protein-based residues, while amylases degrade starch-rich food deposits into simpler components.",
+  "why": [
+   "Spend less effort dealing with everyday kitchen mess.",
+   "Maintain a more presentable cooking environment.",
+   "Enjoy convenient cleaning for compatible kitchen surfaces.",
+   "Make routine kitchen maintenance simpler."
+  ],
+  "howTo": "Spray onto your utensil dishes, allow the label-recommended contact time, rinse with potable water then wipe clean. Follow the product label.",
+  "format": "spray",
+  "image": "/images/products/degaclean.webp"
+ },
+ {
+  "slug": "dishpure",
+  "name": "DishPure",
+  "tm": true,
+  "category": "kitchen",
+  "type": "Premium Dishwashing Liquid",
+  "tagline": "From Greasy to Gleaming. Every Single Wash",
+  "description": "Let every wash bring back the beauty of your kitchenware. DishPure™ is designed to help remove food residues, grease and everyday stains from dishes and utensils. Its convenient liquid-cleaning format makes everyday dishwashing simple and satisfying. Whether you are cleaning breakfast plates or tackling cooking vessels after a family meal, DishPure brings freshness and convenience to your kitchen routine.",
+  "benefits": [
+   "Helps remove everyday oily deposits.",
+   "Designed to tackle common food residues.",
+   "Suitable for routine utensil-cleaning needs.",
+   "Convenient liquid format for dishwashing.",
+   "Helps leave utensils looking fresh and clean."
+  ],
+  "more": [],
+  "info": [
+   "Surfactant-based cleansing formulation.",
+   "Grease-removing functional ingredients.",
+   "Biosurfactant technology, where incorporated.",
+   "Formulation components for cleaning and rinsing."
+  ],
+  "science": "Grease-coated utensils, dried food deposits and stubborn cooking residues make dishwashing a challenging everyday task. Through advanced surfactant formulation and functional ingredient integration, DishPure™ is designed to improve the interaction between cleaning agents, water and food contaminants. Surfactants reduce interfacial tension, enhance surface wetting and help emulsify oily residues, allowing loosened food particles and grease to be removed during rinsing.",
+  "why": [
+   "Makes every dishwashing more convenient.",
+   "Helps tackle greasy utensils and food mess.",
+   "Brings a refreshing touch to your kitchen routine.",
+   "Helps remove food grease and residues.",
+   "Convenient liquid format for daily dishwashing.",
+   "Creates cleansing foam during use."
+  ],
+  "howTo": "Apply to a wet sponge, wash utensils and rinse thoroughly with water.",
+  "format": "flip",
+  "image": "/images/products/dishpure.webp"
+ },
+ {
+  "slug": "floorzyme",
+  "name": "FloorZyme",
+  "tm": true,
+  "category": "floor",
+  "type": "Bio-Inspired Floor Cleaner",
+  "tagline": "More than Clean Floors. A Fresher Way to Live.",
+  "description": "Discover a smarter approach to everyday floor care with FloorZyme™. Inspired by biological cleaning technology, FloorZyme is designed to help tackle common dirt and organic residues while making routine floor maintenance convenient. Whether it is your living room, kitchen or frequently used indoor spaces, FloorZyme brings a fresh perspective to maintaining a cleaner and more welcoming environment.",
+  "benefits": [
+   "Inspired by the possibilities of enzyme-based cleaning technology.",
+   "Designed to help tackle organic dirt and residues.",
+   "Designed for compatible household floor surfaces.",
+   "Brings science-inspired innovation into everyday homes."
+  ],
+  "more": [
+   "Helps clean everyday dirt and organic residues.",
+   "Enzyme-enabled cleaning concept.",
+   "Suitable for compatible washable floors."
+  ],
+  "info": [
+   "Bio-enzymatic cleaning formulation.",
+   "Selected enzymes for organic residue breakdown.",
+   "Surfactant system for soil dispersion.",
+   "Functional ingredients for odour-control applications."
+  ],
+  "science": "Organic spills, accumulated dirt and residue-associated odours can persist on frequently used floor surfaces. FloorZyme™ explores the integration of enzymatic cleaning technology with advanced surfactant systems to address these everyday challenges. Selected enzymes catalyze the breakdown of susceptible organic residues, while surfactants enhance surface wetting and help disperse loosened contaminants for effective mopping.",
+  "why": [
+   "Introduces a biological approach to routine cleaning.",
+   "Helps maintain cleaner-looking floors.",
+   "Convenient for everyday household maintenance.",
+   "Makes modern floor care more approachable."
+  ],
+  "howTo": "Dilute as directed, apply to the floor and mop evenly.",
+  "format": "jug",
+  "image": "/images/products/floorzyme.webp"
+ },
+ {
+  "slug": "floorpod",
+  "name": "FloorPod",
+  "tm": true,
+  "category": "floor",
+  "type": "Enzymatic Floor Cleaning Pods",
+  "tagline": "Drop. Dissolve. Clean",
+  "description": "Simplify your floor-cleaning routine with FloorPod™. Combining convenient pod-based delivery with enzymatic cleaning technology, FloorPod offers an easy way to prepare your everyday floor-cleaning solution. Simply dissolve, prepare and clean to bring convenience and a refreshing touch to your floor-care routine.",
+  "benefits": [
+   "Convenient pre-portioned format.",
+   "Enzyme-based cleaning approach.",
+   "Easy preparation for routine floor care."
+  ],
+  "more": [
+   "Pre-measured format for convenience.",
+   "Easy storage and handling.",
+   "Enzyme-enabled cleaning concept."
+  ],
+  "info": [
+   "Concentrated pod-based formulation.",
+   "Enzymatic cleaning technology.",
+   "Water-soluble delivery system.",
+   "Surfactants for wetting and soil removal."
+  ],
+  "science": "Conventional floor-cleaning routines often involve measuring, handling and preparing liquid cleaning formulations. FloorPod™ combines a convenient concentrated delivery format with an enzymatic cleaning approach. Upon dissolution, the formulation releases its functional cleaning ingredients into water, where selected enzymes act on susceptible organic residues and surfactants support wetting, soil loosening and dispersion.",
+  "why": [
+   "Offers a convenient pre-portioned cleaning format.",
+   "Simplifies floor-cleaning solution preparation.",
+   "Brings enzymatic cleaning technology into everyday floor care."
+  ],
+  "howTo": "Dissolve one pod in the specified quantity of water, mix and use for mopping.",
+  "format": "pouch",
+  "image": "/images/products/floorpod.webp"
+ },
+ {
+  "slug": "thepods",
+  "name": "ThePods",
+  "tm": true,
+  "category": "fabric",
+  "type": "Laundry Pods",
+  "tagline": "One Pod. One Wash. A Fresh Start",
+  "description": "Give your laundry routine a convenient upgrade with ThePods™. Designed in a pre-portioned format, these laundry pods simplify detergent measurement while helping tackle everyday dirt and fabric stains. From daily wear to frequently washed garments, ThePods make laundry care easier, convenient and hassle-free.",
+  "benefits": [
+   "Convenient single-wash format.",
+   "Helps tackle everyday laundry stains.",
+   "Simplifies detergent measurement."
+  ],
+  "more": [
+   "Pre-measured detergent format.",
+   "Convenient for routine laundry.",
+   "Reduces the need to measure liquid detergent."
+  ],
+  "info": [
+   "Concentrated laundry detergent formulation.",
+   "Water-soluble pod delivery system.",
+   "Surfactants for fabric wetting and soil removal.",
+   "Selected enzymes for targeted stain removal, where incorporated."
+  ],
+  "science": "Complex fabric stains containing proteins, fats, oils and starches can become embedded within textile fibres, making their removal challenging. Through concentrated detergent formulation and targeted functional ingredient selection, ThePods™ are designed to address diverse laundry contaminants. Surfactants promote fibre wetting and soil dispersion, while selected enzymes, where incorporated, catalyze the breakdown of protein-, fat- and starch-based stains.",
+  "why": [
+   "Convenient pre-measured detergent format.",
+   "Simplifies everyday laundry routines.",
+   "Designed to tackle common fabric stains and dirt."
+  ],
+  "howTo": "Place one pod in the washing machine drum before adding clothes. Follow the product label.",
+  "format": "tub",
+  "image": "/images/products/thepods.webp"
+ },
+ {
+  "slug": "fabwash",
+  "name": "FabWash",
+  "tm": true,
+  "category": "fabric",
+  "type": "Premium Fabric Wash",
+  "tagline": "Every Wash. A Fresh Beginning for Your Clothes",
+  "description": "Give your favourite fabrics the care they deserve with FabWash™. Designed for modern laundry needs, FabWash helps tackle everyday dirt and common stains while bringing convenience to your washing routine. From daily wear to your favourite outfits, make every wash an opportunity to refresh your fabrics and enjoy the confidence of clean, well-maintained clothing.",
+  "benefits": [
+   "Helps remove everyday fabric dirt.",
+   "Convenient liquid formulation.",
+   "Designed for routine laundry applications.",
+   "Suitable for use as directed on compatible fabrics."
+  ],
+  "more": [],
+  "info": [
+   "Bio-based liquid detergent formulation.",
+   "Surfactant system for effective cleansing.",
+   "Selected enzymes for organic stain removal, where incorporated.",
+   "Functional ingredients for fabric care."
+  ],
+  "science": "Everyday laundry introduces a combination of particulate dirt, oily deposits and complex organic stains that require effective cleaning action. FabWash™ brings together detergent chemistry and formulation science to improve cleaning performance across textile surfaces. Surfactants help loosen and disperse contaminants, while selected enzymes, where present, target susceptible organic stains and support their removal during washing.",
+  "why": [
+   "Helps tackle everyday dirt and fabric stains.",
+   "Convenient liquid detergent application.",
+   "Supports effective routine fabric care."
+  ],
+  "howTo": "Measure the recommended quantity, add to the washing machine or wash water and follow the care label.",
+  "format": "jug",
+  "image": "/images/products/fabwash.webp"
+ },
+ {
+  "slug": "washguard",
+  "name": "WashGuard",
+  "tm": true,
+  "category": "washroom",
+  "type": "Advanced Washroom Cleaner",
+  "tagline": "Every Corner Clean. Every Visit Refreshing.",
+  "description": "Bring greater attention to the spaces that matter with WashGuard™. Developed for everyday washroom maintenance, this cleaning solution helps tackle common grime, surface residues and unwanted dirt. From regular bathroom upkeep to routine toilet-area cleaning, WashGuard helps make washroom care more convenient, keeping your spaces looking clean and welcoming.",
+  "benefits": [
+   "Helps remove everyday washroom dirt.",
+   "Supports cleaning of soap residues.",
+   "Convenient trigger-spray application."
+  ],
+  "more": [],
+  "info": [
+   "Surface-cleaning surfactant formulation.",
+   "Functional ingredients for residue removal.",
+   "Wetting agents for improved surface contact.",
+   "Formulation components for routine washroom care."
+  ],
+  "science": "Washroom surfaces are frequently exposed to soap residues, mineral deposits, body oils and accumulated dirt, creating persistent cleaning challenges. WashGuard™ is developed through surface-cleaning formulation science to address these different types of contamination. Its functional cleaning ingredients support surface wetting, loosen deposited residues and help disperse contaminants for removal through wiping and rinsing.",
+  "why": [
+   "Makes routine bathroom cleaning easier.",
+   "Helps maintain cleaner-looking washroom surfaces.",
+   "Supports regular household hygiene routines.",
+   "Provides convenient care for compatible surfaces."
+  ],
+  "howTo": "Spray onto the surface, allow the recommended contact time and wipe clean.",
+  "format": "spray",
+  "image": "/images/products/washguard.webp"
+ },
+ {
+  "slug": "bowlguard",
+  "name": "BowlGuard",
+  "tm": true,
+  "category": "washroom",
+  "type": "Toilet Bowl Cleaner",
+  "tagline": "Tough on Stains. Freshness in Every Flush.",
+  "description": "Discover targeted toilet care with BowlGuard™. Developed to help tackle visible stains, accumulated deposits and everyday toilet bowl residues, BowlGuard makes routine toilet cleaning more convenient. Bring a fresh approach to bathroom maintenance with a formulation designed for targeted bowl cleaning.",
+  "benefits": [
+   "Helps clean visible toilet-bowl stains.",
+   "Targeted application under the rim.",
+   "Supports routine toilet hygiene.",
+   "Convenient bottle format."
+  ],
+  "more": [],
+  "info": [
+   "Targeted toilet-cleaning formulation.",
+   "Cleaning agents for stain and deposit removal.",
+   "Functional surfactants for surface wetting.",
+   "Formulation components for toilet bowl maintenance."
+  ],
+  "science": "Toilet bowls are exposed to persistent stains, mineral deposits and organic residues that accumulate on frequently used surfaces. BowlGuard™ is formulated to target these visible deposits through application-specific cleaning chemistry. Its functional ingredients facilitate contact with contaminated surfaces and help loosen and disperse deposits, supporting their removal through brushing and flushing.",
+  "why": [
+   "Targets visible toilet bowl stains and deposits.",
+   "Designed for focused toilet-cleaning applications.",
+   "Simplifies routine toilet maintenance."
+  ],
+  "howTo": "Apply beneath the toilet rim, allow the label-recommended contact time, brush and flush.",
+  "format": "neck",
+  "image": "/images/products/bowlguard.webp"
+ },
+ {
+  "slug": "glasscleaner",
+  "name": "GlassCleaner",
+  "tm": true,
+  "category": "glass",
+  "type": "Glass & Surface Cleaner",
+  "tagline": "A Clear Difference in Every Reflection",
+  "description": "Let your surroundings shine with GlassCleaner™. Specially designed for compatible glass surfaces, GlassCleaner helps tackle fingerprints, everyday smudges and unwanted surface marks. Whether you are refreshing mirrors, windows or glass panels, enjoy a convenient cleaning experience that brings back the attractive appearance of your glass surfaces.",
+  "benefits": [
+   "Helps remove fingerprints and dust.",
+   "Supports a clear, streak-conscious finish.",
+   "Convenient spray-and-wipe use.",
+   "Suitable for compatible glass surfaces."
+  ],
+  "more": [],
+  "info": [
+   "Specialized glass-cleaning formulation.",
+   "Surfactant system for smudge removal.",
+   "Fast-drying formulation components.",
+   "Ingredients selected for a clear, streak-conscious finish."
+  ],
+  "science": "Fingerprints, dust, oily smudges and water marks can interfere with the transparency and appearance of glass surfaces. GlassCleaner™ uses specialized surface-cleaning formulation principles to address these contaminants without leaving an undesirable visible residue. Carefully selected cleaning agents promote the removal of surface films, while the formulation is designed to support rapid drying and a clear finish.",
+  "why": [
+   "Helps remove everyday dust, fingerprints and smudges.",
+   "Supports a clear-looking glass finish.",
+   "Offers convenient spray-and-wipe application."
+  ],
+  "howTo": "Spray onto glass and wipe with a clean, dry microfiber cloth.",
+  "format": "spray",
+  "image": "/images/products/glasscleaner.webp"
+ },
+ {
+  "slug": "mirrorshine",
+  "name": "MirrorShine",
+  "tm": true,
+  "category": "glass",
+  "type": "Mirror & Glass Cleaner",
+  "tagline": "Reflect Clarity. Reveal the Shine.",
+  "description": "Let every reflection shine with MirrorShine™. Developed to address fingerprints, smears and everyday marks on mirrors and glass surfaces, MirrorShine supports a clear and polished-looking finish. Give your mirrors and glass surfaces a refreshing touch with every wipe.",
+  "benefits": [
+   "Helps remove smudges and fingerprints.",
+   "Designed for mirrors and compatible glass.",
+   "Easy spray application.",
+   "Supports routine surface maintenance."
+  ],
+  "more": [],
+  "info": [
+   "Mirror and glass surface-cleaning formulation.",
+   "Functional cleaning agents for fingerprint removal.",
+   "Optimized wetting and spreading properties.",
+   "Formulation components for reduced visible streaking."
+  ],
+  "science": "Smears, fingerprints and fine particulate deposits can reduce the clarity and visual appearance of mirrors and glass. MirrorShine™ focuses on controlled surface cleaning through optimized ingredient selection and formulation science. Its cleaning components help loosen and remove surface contaminants, while the formulation is designed to minimize visible streaking and support a crystal-clear finish.",
+  "why": [
+   "Designed for everyday mirror and glass care.",
+   "Helps tackle smears and visible surface marks.",
+   "Supports a clean and polished-looking finish."
+  ],
+  "howTo": "Spray lightly onto the surface or cloth and wipe evenly with a clean microfiber cloth.",
+  "format": "spray",
+  "image": "/images/products/mirrorshine.webp"
+ },
+ {
+  "slug": "biobliss",
+  "name": "BioBliss",
+  "tm": true,
+  "category": "personal",
+  "type": "Body Wash",
+  "tagline": "A Refreshing Cleanse. A Blissful Feel.",
+  "description": "Transform your everyday bathing routine with BioBliss™. Designed to cleanse the skin while providing a moisturizing feel, BioBliss brings together cleansing and skin-conditioning concepts for everyday body care. Enjoy a refreshing bathing experience that leaves your skin feeling clean, soft and comfortable.",
+  "benefits": [
+   "Designed for everyday body cleansing.",
+   "Helps remove everyday surface impurities.",
+   "Convenient pump-pack format.",
+   "Suitable for routine bathing as directed."
+  ],
+  "more": [],
+  "info": [
+   "Moisturizing body-wash formulation.",
+   "Skin-cleansing surfactant system.",
+   "Selected natural extracts.",
+   "Skin-conditioning ingredients."
+  ],
+  "science": "Daily exposure to sweat, excess sebum and environmental impurities creates the need for effective yet comfortable skin cleansing. BioBliss™ combines cleansing agents with moisturizing formulation components to support everyday body care. Its surfactant system helps lift and disperse skin-associated impurities during washing, while selected moisturizing ingredients contribute to a soft and refreshed skin feel.",
+  "why": [
+   "Combines cleansing with moisturizing care.",
+   "Supports a soft and refreshed skin feel.",
+   "Makes everyday bathing more enjoyable."
+  ],
+  "howTo": "Apply to wet skin, gently massage into a lather and rinse thoroughly.",
+  "format": "pump",
+  "image": "/images/products/biobliss.webp"
+ },
+ {
+  "slug": "purehands",
+  "name": "PureHands",
+  "tm": true,
+  "category": "personal",
+  "type": "Hand Cleanser",
+  "tagline": "Clean Hands. Confident Touch.",
+  "description": "Make hand hygiene a refreshing everyday habit with PureHands™. Designed to help remove everyday dirt and impurities, PureHands brings effective cleansing to your daily hand-care routine. Enjoy a clean and comfortable hand-washing experience with every use.",
+  "benefits": [
+   "Helps remove everyday dirt from hands.",
+   "Convenient pump dispensing.",
+   "Designed for regular handwashing.",
+   "Rinses with water."
+  ],
+  "more": [],
+  "info": [
+   "Hand-cleansing surfactant formulation.",
+   "Skin-conditioning ingredients.",
+   "Functional cleansing components.",
+   "Formulation designed for routine hand hygiene."
+  ],
+  "science": "Frequent hand contact with environmental surfaces leads to the accumulation of dirt, oils and everyday impurities. PureHands™ is developed using skin-cleansing formulation principles that balance effective cleansing with a comfortable washing experience. Its surfactant components interact with skin-associated contaminants, helping loosen and disperse them for removal during rinsing.",
+  "why": [
+   "Helps remove everyday dirt and impurities.",
+   "Convenient for routine hand cleansing.",
+   "Supports a comfortable hand-washing experience."
+  ],
+  "howTo": "Apply to wet hands, lather thoroughly and rinse with clean water.",
+  "format": "pump",
+  "image": "/images/products/purehands.webp"
+ },
+ {
+  "slug": "facepure",
+  "name": "FacePure",
+  "tm": true,
+  "category": "personal",
+  "type": "Face Cleanser",
+  "tagline": "Deep Cleanse. Fresh-Faced Confidence.",
+  "description": "Give your skincare routine a refreshing beginning with FacePure. Developed to help remove everyday facial impurities, excess oil and surface dirt, FacePure supports a clean and refreshed skin feel. Make everyday facial cleansing a simple step towards a fresh-faced routine.",
+  "benefits": [
+   "Designed for routine facial cleansing.",
+   "Helps remove everyday impurities.",
+   "Convenient pump packaging.",
+   "For external use as directed."
+  ],
+  "more": [],
+  "info": [
+   "Facial cleansing formulation.",
+   "Selected cleansing surfactants.",
+   "Moisture-supporting ingredients.",
+   "Skin-conditioning components."
+  ],
+  "science": "Facial skin accumulates sebum, environmental particles and everyday impurities that can affect skin cleanliness and freshness. FacePure™ is developed through targeted facial-cleansing formulation science, combining suitable cleansing agents with selected skin-conditioning ingredients. The surfactant system helps remove surface impurities and excess oil, while conditioning components support a refreshed skin feel.",
+  "why": [
+   "Designed for everyday facial cleansing.",
+   "Helps remove excess oil and surface impurities.",
+   "Leaves skin feeling clean and refreshed."
+  ],
+  "howTo": "Apply to damp skin, gently massage over the face and rinse thoroughly.",
+  "format": "pump",
+  "image": "/images/products/facepure.webp"
+ },
+ {
+  "slug": "dermasoft",
+  "name": "DermaSoft",
+  "tm": false,
+  "category": "personal",
+  "type": "Moisturizing Cream",
+  "tagline": "Deep Hydration. Lasting Comfort.",
+  "description": "Give your skin the care and comfort it deserves with DermaSoft. Developed with moisturizing and skin-conditioning ingredients, DermaSoft is designed to support skin hydration and softness. Make everyday skincare more comforting with a smooth, nourishing moisturizing experience.",
+  "benefits": [
+   "Helps maintain skin moisture.",
+   "Supports a soft, conditioned skin feel.",
+   "Convenient jar packaging.",
+   "Designed for routine moisturising."
+  ],
+  "more": [],
+  "info": [
+   "Moisturizing cream formulation.",
+   "Natural emollients.",
+   "Skin-conditioning ingredients.",
+   "Moisture-retaining components."
+  ],
+  "science": "Loss of skin moisture and disruption of the skin's natural moisture balance can contribute to dryness and roughness. DermaSoft uses emollient-based formulation science to support skin hydration and softness. Selected moisturizing and emollient ingredients help reduce moisture loss by forming a conditioning layer on the skin surface, improving its smoothness and comfort.",
+  "why": [
+   "Supports everyday skin hydration.",
+   "Helps maintain skin softness and smoothness.",
+   "Provides a comfortable moisturizing experience."
+  ],
+  "howTo": "Apply a suitable amount to clean, dry skin and gently massage until absorbed.",
+  "format": "jar",
+  "image": "/images/products/dermasoft.webp"
+ },
+ {
+  "slug": "elite-1",
+  "name": "Elite-1",
+  "tm": false,
+  "category": "personal",
+  "type": "Eau de Parfum – Long Lasting Premium Fragrances",
+  "tagline": "Wear Elegance. Leave an Impression.",
+  "description": "Express your individuality with Elite-1. Crafted to bring a distinctive fragrance experience to your everyday style, Elite-1 combines carefully selected aromatic notes to create an elegant olfactory impression. Make every occasion memorable with a fragrance that complements your presence.",
+  "benefits": [
+   "Premium fragrance presentation.",
+   "Convenient spray application.",
+   "Designed for personal use.",
+   "Compact, giftable bottle format."
+  ],
+  "more": [],
+  "info": [
+   "Premium fragrance formulation.",
+   "Selected aromatic compounds.",
+   "Fragrance carrier system.",
+   "Balanced fragrance composition."
+  ],
+  "science": "Fragrance performance depends on the careful selection and integration of aromatic components within a stable fragrance formulation. Elite-1 brings together fragrance composition and formulation science to create a distinctive olfactory experience. The selected aromatic ingredients interact through their individual volatility and evaporation characteristics, contributing to the fragrance's evolving scent profile.",
+  "why": [
+   "Offers a distinctive fragrance experience.",
+   "Complements everyday personal style.",
+   "Adds an elegant aromatic touch to special occasions."
+  ],
+  "howTo": "Spray lightly onto pulse points from a suitable distance.",
+  "format": "perfume",
+  "image": "/images/products/elite-1.webp"
+ },
+ {
+  "slug": "elite-3",
+  "name": "Elite-3",
+  "tm": false,
+  "category": "personal",
+  "type": "Eau de Parfum – Long Lasting Signature Fragrances",
+  "tagline": "Define Your Presence. Elevate Your Signature.",
+  "description": "Make your presence unforgettable with Elite-3. Designed for those who appreciate distinctive fragrances, Elite-3 brings together an expressive aromatic composition for an elevated fragrance experience. Add a signature touch of sophistication to your everyday moments and special occasions.",
+  "benefits": [
+   "Compact and portable format.",
+   "Convenient spray application.",
+   "Designed for personal use.",
+   "Premium fragrance presentation."
+  ],
+  "more": [],
+  "info": [
+   "Eau de parfum formulation.",
+   "Selected fragrance ingredients.",
+   "Fragrance carrier system.",
+   "Signature aromatic composition."
+  ],
+  "science": "Creating a distinctive signature fragrance requires a balanced combination of aromatic ingredients with different sensory and evaporation characteristics. Elite-3 explores fragrance formulation through the integration of selected aromatic notes and suitable fragrance carriers. Their controlled release and evaporation contribute to the development of a layered scent experience and lasting fragrance impression.",
+  "why": [
+   "Features a signature fragrance experience.",
+   "Complements individual style and personality.",
+   "Adds sophistication to everyday and special moments."
+  ],
+  "howTo": "Spray lightly onto pulse points or clothing as directed on the label.",
+  "format": "perfume",
+  "image": "/images/products/elite-3.webp"
+ },
+ {
+  "slug": "vegiwash",
+  "name": "VegiWash",
+  "tm": false,
+  "category": "produce",
+  "type": "Vegetable Wash",
+  "tagline": "Fresh Produce. Thoughtful Care.",
+  "description": "Good food begins with thoughtful preparation. VegiWash is designed to bring convenience to your everyday fruit and vegetable washing routine. From fresh seasonal fruits to vegetables prepared for your favourite meals, VegiWash offers a dedicated produce-cleaning step before food preparation. Make freshness and thoughtful care an essential part of your kitchen lifestyle.",
+  "benefits": [
+   "Designed for produce-washing applications.",
+   "Helps loosen surface dirt when used as directed.",
+   "Convenient liquid format.",
+   "Supports routine produce-cleaning practices."
+  ],
+  "more": [],
+  "info": [
+   "Produce-washing formulation.",
+   "Surfactant system for surface wetting.",
+   "Functional ingredients for soil and residue removal.",
+   "Rinse-off formulation."
+  ],
+  "science": "Vegetable surfaces can retain soil particles, environmental contaminants and unwanted surface residues even after routine washing. VegiWash applies surfactant-based cleaning principles to improve water contact and interact with surface-associated contaminants. Its functional ingredients support wetting, loosening and dispersion of residues, facilitating their removal during thorough rinsing with potable water.",
+  "why": [
+   "Helps remove surface dirt from vegetables.",
+   "Supports convenient everyday produce washing.",
+   "Makes fruit and vegetable cleaning an easy kitchen routine."
+  ],
+  "howTo": "Dilute as directed, soak or wash vegetables for the recommended time and rinse thoroughly with potable water.",
+  "format": "flip",
+  "image": "/images/products/vegiwash.webp"
+ },
+ {
+  "slug": "fruitwash",
+  "name": "FruitWash",
+  "tm": false,
+  "category": "produce",
+  "type": "Fruit Wash",
+  "tagline": "Fresh Fruits. A Better Way to Wash",
+  "description": "Bring freshness to your fruit-washing routine with FruitWash. Designed to help remove surface dirt and unwanted residues from fruits, FruitWash offers a convenient approach to everyday produce care. Give your fruits a thorough wash and rinse before enjoying them.",
+  "benefits": [
+   "Designed for fruit-washing applications.",
+   "Helps loosen surface dirt when used as directed.",
+   "Convenient liquid format.",
+   "Supports routine produce-cleaning practices."
+  ],
+  "more": [],
+  "info": [
+   "Fruit-cleaning formulation.",
+   "Selected surfactants for surface wetting.",
+   "Functional ingredients for residue removal.",
+   "Water-rinseable formulation."
+  ],
+  "science": "Fruit surfaces can accumulate dust, soil particles, wax-associated deposits and other unwanted residues during harvesting, handling and transportation. FruitWash is developed using produce-washing formulation principles to improve surface cleaning. Selected surfactants enhance wetting and help loosen and disperse surface contaminants, supporting their removal during washing and rinsing.",
+  "why": [
+   "Helps remove unwanted surface residues from fruits.",
+   "Designed for convenient produce cleaning.",
+   "Supports a simple wash-and-rinse routine."
+  ],
+  "howTo": "Dilute as directed, wash or soak fruits for the recommended time and rinse thoroughly with potable water.",
+  "format": "flip",
+  "image": "/images/products/fruitwash.webp"
+ },
+ {
+  "slug": "exportguard",
+  "name": "ExportGuard",
+  "tm": false,
+  "category": "produce",
+  "type": "Enzymatic Produce Decontamination",
+  "tagline": "Beyond Cleaning. Supporting Produce Quality",
+  "description": "Discover an advanced approach to agricultural produce care with ExportGuard™. Inspired by enzymatic cleaning technology, ExportGuard is developed for produce-treatment applications involving targeted organic residue removal. Designed with agricultural and post-harvest applications in mind, it brings biotechnology-driven innovation to produce-cleaning processes.",
+  "benefits": [
+   "Enzyme-enabled formulation concept.",
+   "Designed for post-harvest produce treatment.",
+   "Potential use in produce-handling workflows.",
+   "Professional-use product concept."
+  ],
+  "more": [],
+  "info": [
+   "Enzyme-based produce-treatment formulation.",
+   "Selected enzymes for targeted organic residue breakdown.",
+   "Functional ingredients for improved surface contact.",
+   "Formulation designed for agricultural produce applications."
+  ],
+  "science": "Agricultural produce may carry complex surface-associated residues originating from cultivation, harvesting and post-harvest handling. ExportGuard explores enzyme-based treatment technology combined with formulation science for targeted produce-surface cleaning. Selected enzymes catalyze the breakdown of susceptible organic materials, while supporting ingredients facilitate surface contact and residue removal under validated treatment conditions.",
+  "why": [
+   "Incorporates an enzyme-based produce-treatment approach.",
+   "Designed for agricultural and post-harvest applications.",
+   "Brings biotechnology-driven innovation to produce care."
+  ],
+  "howTo": "Prepare the recommended dilution, treat produce according to the validated contact time and rinse where specified by the product protocol.",
+  "format": "can",
+  "image": "/images/products/exportguard.webp"
+ }
+]

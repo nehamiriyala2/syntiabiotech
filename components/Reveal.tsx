@@ -113,7 +113,7 @@ export default function Reveal() {
     });
     // Pinned picture stacks run their own transitions, so they are left alone.
     const targets = [...document.querySelectorAll<HTMLElement>('[data-reveal], main h2, main img')]
-      .filter((el) => el.hasAttribute('data-reveal') || !el.closest('.ab-stage, .ab-frame, .ab-rail, .hm-deck, [data-reveal]'));
+      .filter((el) => el.hasAttribute('data-reveal') || !el.closest('[data-gsap], .ab-stage, .ab-frame, .ab-rail, .hm-deck, [data-reveal]'));
 
     // About replays its reveals in both scroll directions, including after a refresh part-way down.
     // Each element is held on its first frame, played when well inside the screen, and rewound

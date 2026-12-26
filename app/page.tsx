@@ -4,6 +4,7 @@ import Deck from '@/components/home/Deck';
 import { INDUSTRY_CARDS, PILLARS, PRODUCT_PHOTOS, WHY } from '@/components/home/content';
 import Heading from '@/components/home/Heading';
 import Hero from '@/components/home/Hero';
+import Motion from '@/components/home/Motion';
 import Steps from '@/components/home/Steps';
 import Words from '@/components/home/Words';
 import { CATEGORIES } from '@/content/site';
@@ -20,6 +21,7 @@ const Icon = ({ d }: { d: string }) => (
 export default function Home() {
   return (
     <main className="hm">
+      <Motion />
       <Hero />
 
       <section className="hm-pillars" aria-labelledby="hm-pillars-title">
@@ -57,9 +59,9 @@ export default function Home() {
       <section className="hm-industries" aria-labelledby="hm-industries-title">
         <div className="hm-wrap">
           <Heading id="hm-industries-title" text="Industries we *serve*" />
-          <ul className="hm-ind">
+          <ul className="hm-ind" data-gsap>
             {INDUSTRY_CARDS.map((c) => (
-              <li key={c.title} data-reveal="arch">
+              <li key={c.title}>
                 <article tabIndex={0}>
                   <img src={`/images/${c.image}.webp`} alt={c.alt} loading="lazy" />
                   <div><h3>{c.title}</h3><p>{c.text}</p></div>
@@ -71,20 +73,22 @@ export default function Home() {
       </section>
 
       <section className="hm-why" aria-labelledby="hm-why-title">
-        <div className="hm-wrap">
+        <div className="hm-wrap hm-why-grid">
           <Heading id="hm-why-title" text="Why *Synthia*" />
-          <ul>
-            {WHY.map((w, i) => (
-              <li key={w.title} className={`hm-why-${i + 1}`} data-reveal="card">
-                <b aria-hidden>{['i', 'ii', 'iii', 'iv'][i]}</b>
-                <Icon d={w.icon} />
-                <div>
-                  <h3>{w.title}</h3>
-                  <p>{w.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className="hm-why-track">
+            <span className="hm-why-line" aria-hidden><i /></span>
+            <ol>
+              {WHY.map((w) => (
+                <li key={w.title}>
+                  <Icon d={w.icon} />
+                  <div>
+                    <h3>{w.title}</h3>
+                    <p>{w.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 

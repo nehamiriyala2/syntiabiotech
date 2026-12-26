@@ -72,7 +72,8 @@
 .hm-ind { display: flex; gap: 10px; height: 500px; margin-top: 56px; }
 .hm-ind li { flex: 1; min-width: 0; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); }
 .hm-ind li:is(:hover, :focus-within) { flex-grow: 2.6; }
-.hm-ind article { position: relative; display: flex; align-items: flex-end; overflow: hidden; height: 100%; border-radius: 999px 999px 14px 14px; color: var(--paper); }
+.hm-ind article { transition: translate .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s; position: relative; display: flex; align-items: flex-end; overflow: hidden; height: 100%; border-radius: 999px 999px 14px 14px; color: var(--paper); }
+.hm-ind li:is(:hover, :focus-within) article { translate: 0 -8px; box-shadow: 0 24px 36px -22px rgb(23 35 31 / .55); }
 .hm-ind img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
 .hm-ind article:hover img { transform: scale(1.06); }
 .hm-ind article::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 36%, color-mix(in srgb, var(--night) 95%, transparent)); }
@@ -81,56 +82,35 @@
 .hm-ind h3::after { content: ''; display: block; width: 28px; height: 2px; margin: 10px auto 0; background: var(--glow); }
 .hm-ind p { margin-top: 10px; font-size: 16px; line-height: 1.45; color: #fff; }
 
-/* ---------- 5. why: an editorial spread, each point composed differently ---------- */
-.hm-why { position: relative; isolation: isolate; color: var(--ink); padding-block: 80px; background: #fff; }
-.hm .hm-why h2 { color: var(--ink); }
-.hm-why ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 24px; margin-top: 44px; }
-.hm-why li { position: relative; }
-.hm-why h3 { color: var(--ink); font-size: var(--h3-size); letter-spacing: -0.02em; }
-.hm-why p { margin-top: 8px; color: var(--muted); }
-.hm-why b { position: absolute; color: color-mix(in srgb, var(--gold) 35%, transparent); font: italic 700 4rem/1 var(--font-display); transition: color .4s, translate .5s; pointer-events: none; }
-.hm-why li:hover b { color: color-mix(in srgb, var(--gold) 65%, transparent); translate: 8px -6px; }
-.hm-why svg { width: 44px; height: 44px; color: var(--brand); transition: rotate .6s cubic-bezier(.2, .7, .2, 1), scale .4s; }
-.hm-why li:hover svg { rotate: -12deg; scale: 1.12; }
-/* i: open type over a large numeral */
-.hm-why-1 { grid-column: 1 / 8; padding: 18px 0 4px 60px; }
-.hm-why-1 b { left: 8px; top: -6px; }
-.hm-why-1 svg { margin-bottom: 14px; }
-.hm-why-1 h3 { font-size: var(--h3-size); }
-.hm-why-1 p { max-width: 26rem; font-style: italic; }
-/* ii: an ivory arch */
-.hm-why-2 { grid-column: 9 / 13; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 999px 999px 16px 16px; background: var(--mist); color: var(--ink); padding: 56px 32px 36px; box-shadow: 0 30px 50px -34px rgb(23 35 31 / .3); }
-.hm-why-2::before { content: ''; position: absolute; inset: 14px; border: 1px solid var(--accent); border-radius: inherit; pointer-events: none; }
-.hm-why-2 b { position: static; color: var(--accent); font-size: 1.75rem; }
-.hm-why-2:hover b { color: var(--accent); translate: none; }
-.hm-why-2 svg { margin-block: 12px 16px; color: var(--brand); }
-.hm .hm-why-2 h3 { color: var(--ink); }
-/* iii: ruled band */
-.hm-why-3 { grid-column: 1 / 8; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; align-items: center; border-block: 1px solid color-mix(in srgb, var(--glow) 45%, transparent); padding-block: 24px; }
-.hm-why-3 svg { width: 72px; height: 72px; padding: 18px; border: 1px solid var(--accent); border-radius: 50%; box-shadow: 0 0 0 8px color-mix(in srgb, var(--glow) 8%, transparent); }
-.hm-why-3 b { right: 0; top: 12px; font-size: 3rem; }
-/* iv: a seal that runs out to the right */
-.hm-why-4 { grid-column: 6 / 13; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; border: 1px solid color-mix(in srgb, var(--glow) 50%, transparent); border-radius: 999px; background: var(--mist); padding: 9px 32px 9px 9px; }
-.hm-why-4 svg { width: 60px; height: 60px; padding: 15px; border-radius: 50%; background: var(--metal); color: var(--ink); }
-.hm-why-4 b { right: 34px; top: 8px; font-size: 2.25rem; }
-.hm-why-4 h3 { font-size: var(--h3-size); }
-.hm .hm-why-4 p { margin-top: 2px; }
+/* ---------- 5. why: four steps on a line that draws with the scroll (Motion.tsx) ---------- */
+.hm-why { color: var(--ink); padding-block: 128px; background: var(--bg); }
+.hm-why-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.hm-why-grid > h2 { position: sticky; top: calc(var(--header) + 32px); }
+.hm-why-track { position: relative; }
+.hm-why-line { position: absolute; left: 27px; top: 28px; bottom: 28px; width: 2px; background: var(--line); }
+.hm-why-line i { position: absolute; inset: 0; background: var(--accent); transform-origin: top; }
+.hm-why ol { display: grid; gap: 56px; list-style: none; }
+.hm-why li { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 24px; }
+.hm-why svg { position: relative; width: 56px; height: 56px; padding: 14px; border: 1.5px solid var(--brand); border-radius: 50%; background: var(--brand); color: #fff; transition: background-color .35s, color .35s, border-color .35s, scale .35s; }
+.hm-why li > div { padding-top: 12px; transition: opacity .4s, translate .4s; }
+.hm-why p { max-width: 34rem; margin-top: 8px; color: var(--muted); }
+.hm-why .is-drawing li:not(.is-lit) svg { border-color: var(--line); background: var(--bg); color: var(--brand); scale: .88; }
+.hm-why .is-drawing li:not(.is-lit) > div { opacity: .45; translate: 8px 0; }
 
 /* ---------- 6. products: metallic gold showroom ---------- */
 .hm-products { position: relative; isolation: isolate; overflow: hidden; padding-block: 128px 168px; color: var(--ink); background: var(--mist); }
 .hm .hm-products .hm-words em { color: var(--brand); }
-.hm-prod { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 64px; align-items: start; }
-.hm-prod > li:nth-child(even) { margin-top: 56px; }
-.hm-prod article { display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: 999px 999px 18px 18px; background: var(--paper); padding: 10px 10px 18px; box-shadow: 0 40px 60px -44px color-mix(in srgb, var(--deep) 90%, transparent); transition: translate .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s; }
-.hm-prod article:hover { translate: 0 -12px; box-shadow: 0 0 0 1px var(--accent), 0 52px 70px -44px color-mix(in srgb, var(--deep) 100%, transparent); }
-.hm-prod figure { width: 100%; aspect-ratio: 3 / 4; border-radius: 999px 999px 8px 8px; }
-.hm-prod img { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
-.hm-prod article:hover img { transform: scale(1.08); }
-.hm-prod h3 { display: flex; align-items: center; min-height: 2.4em; margin-top: 16px; padding-inline: 10px; color: var(--ink); font-size: var(--h3-size); }
-.hm-prod p { padding-inline: 10px; color: var(--muted); }
-.hm-prod article ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-block: 16px 10px; padding-inline: 6px; }
-.hm-prod article ul li { border: 1px solid var(--line); border-radius: 99px; padding: 3px 11px; color: var(--accent-text); font-size: 12.5px; font-weight: 600; }
-.hm-prod .link-btn { margin-top: auto; }
+.hm-prod { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
+.hm-prod article { display: flex; flex-direction: column; align-items: flex-start; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; padding-bottom: 24px; transition: box-shadow .45s; }
+.hm-prod article:hover { box-shadow: 0 36px 50px -38px rgb(23 35 31 / .55); }
+.hm-prod figure { width: 100%; aspect-ratio: 16 / 10; }
+.hm-prod img { transition: transform 1.2s ease-out; }
+.hm-prod article:hover img { transform: scale(1.12); transition: transform 6s cubic-bezier(.2, .6, .3, 1); }
+.hm-prod h3 { margin-top: 24px; padding-inline: 28px; color: var(--ink); }
+.hm-prod p { margin-top: 8px; padding-inline: 28px; color: var(--muted); }
+.hm-prod article ul { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 18px 22px; padding-inline: 28px; }
+.hm-prod article ul li { border: 1px solid var(--line); border-radius: 99px; padding: 3px 11px; color: var(--accent-text); font-size: 13px; font-weight: 600; }
+.hm-prod .link-btn { margin: auto 28px 0; }
 
 /* ---------- 7. how Bacillus works: an ivory lab page with a dark viewing window ---------- */
 .hm-science { color: var(--ink); padding-top: 128px;
@@ -172,7 +152,6 @@
   .hm-ind li { height: 360px; }
   .hm-ind li:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
   .hm-ind article { border-radius: 120px 120px 14px 14px; }
-  .hm-prod { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .hm-pillars, .hm-who, .hm-why, .hm-industries, .hm-strains { padding-block: 72px; }
@@ -180,6 +159,8 @@
   .hm-science { padding-top: 72px; }
   .hm-hero { min-height: 0; padding-block: 28px 88px; }
   .hm-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hm-why-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hm-why-grid > h2 { position: static; }
   .hm-visual { order: -1; width: min(86%, 400px); min-width: 0; margin-bottom: 28px; }
   .hm-hero h1 { font-size: var(--h1-size); }
   .hm-pillar-grid { grid-template-columns: minmax(0, 440px); justify-content: center; margin-top: 40px; gap: 48px; }
@@ -187,18 +168,10 @@
   .hm-who-a { grid-column: 1 / 5; border-radius: 0 96px 0 0; }
   .hm-who-b { grid-column: 3 / 7; margin: 88px 0 -40px; }
   .hm-who-text { grid-column: 1 / -1; grid-row: 2; margin-top: 88px; padding-left: 0; }
-  .hm-why ul { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
-  .hm-why li:nth-child(n) { grid-column: 1; grid-row: auto; }
-  .hm-why-1 { padding-left: 24px; }
-  .hm-why-4 { border-radius: 24px; padding: 24px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .hm-why-4 svg { width: 52px; height: 52px; padding: 13px; }
-  .hm-why-4 b { right: 20px; }
 }
 @media (max-width: 640px) {
   .hm-ind, .hm-prod { grid-template-columns: minmax(0, 1fr); }
   .hm-ind li { height: 320px; }
   .hm-ind li:last-child { width: 100%; }
-  .hm-prod > li:nth-child(even) { margin-top: 0; }
-  .hm-prod article { max-width: 360px; margin-inline: auto; }
   .hm-pillar > div { margin: -48px 12px 0; }
 }
