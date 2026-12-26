@@ -1,3 +1,5 @@
+import Reveal from './Reveal';
+
 // slide 37, with plain line icons in the site colours
 const ITEMS: [string, string][] = [
   ['Non-Toxic', 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM8.5 12l2.5 2.5 4.5-5'],
@@ -12,11 +14,11 @@ export default function CleanerByNature() {
   return (
     <section className="nature">
       <div className="wrap">
-        <h2>Cleaner by nature. Safer by design</h2>
-        <p>Effective cleaning solutions designed with people and the planet in mind.</p>
+        <Reveal as="h2">Cleaner by nature. Safer by design</Reveal>
+        <Reveal delay={90}>Effective cleaning solutions designed with people and the planet in mind.</Reveal>
         <ul>
-          {ITEMS.map(([name, d]) => (
-            <li key={name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{name}</li>
+          {ITEMS.map(([name, d], i) => (
+            <Reveal as="li" key={name} delay={i * 90}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{name}</Reveal>
           ))}
         </ul>
       </div>

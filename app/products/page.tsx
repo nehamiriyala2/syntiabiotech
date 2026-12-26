@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Catalog from '@/components/products/Catalog';
+import Reveal from '@/components/products/Reveal';
 import CleanerByNature from '@/components/products/Promise';
 import Switcher from '@/components/products/Switcher';
 import '@/components/products/products.css';
@@ -15,9 +16,9 @@ export default function Products() {
     <main className="page shop">
       <section className="phero">
         <div className="wrap">
-          <p className="eyebrow">Our product portfolio</p>
-          <h1>Science Behind Every Product. Care in Every Detail.</h1>
-          <p>Nineteen products in seven categories, for kitchens, floors, fabrics, washrooms, glass, skin and fresh produce.</p>
+          <Reveal className="eyebrow">Our product portfolio</Reveal>
+          <Reveal as="h1" delay={90}>Science Behind Every Product. Care in Every Detail.</Reveal>
+          <Reveal delay={180}>Nineteen products in seven categories, for kitchens, floors, fabrics, washrooms, glass, skin and fresh produce.</Reveal>
           <a className="btn" href="#kitchen">Explore Products</a>
         </div>
       </section>

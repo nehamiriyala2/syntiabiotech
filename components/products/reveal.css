@@ -1,0 +1,4 @@
+.rv-off { opacity: 0; }
+.rv-in { animation: rv-up .65s cubic-bezier(.2, .7, .2, 1) backwards; }
+@keyframes rv-up { from { opacity: 0; transform: translateY(24px); } }
+@media print { .rv-off { opacity: 1; } }
