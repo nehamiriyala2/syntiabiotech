@@ -26,3 +26,9 @@
 .pcat-crumbs a { color: var(--brand); font-weight: 700; }
 .pcards.few { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 284px)); justify-content: center; }
 
+
+/* the full listing: the columns follow the number of products, so no row is left half empty */
+.pcards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pcards.two .pcard img { aspect-ratio: 16 / 9; }
+.pcards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) { .pcards:is(.two, .three) { grid-template-columns: minmax(0, 1fr); } .pcards.two .pcard img { aspect-ratio: 4 / 3; } }
