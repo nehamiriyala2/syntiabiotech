@@ -332,5 +332,3 @@
 
 /* where the subject sits, for any frame that still has to crop */
 .ab img[src*='about-story'] { object-position: 40% 40%; }
-.ab img[src*='pillar-research'] { object-position: 50% 15%; }
-.ab img[src*='cat-bio-inputs'] { object-position: 50% 35%; }
