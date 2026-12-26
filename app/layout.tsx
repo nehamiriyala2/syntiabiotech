@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import SmoothScroll from '@/components/motion/SmoothScroll';
 import Reveal from '@/components/Reveal';
-import { PRODUCT_CATEGORIES, PRODUCTS } from '@/content/products';
+import { categoryHref, PRODUCT_CATEGORIES, PRODUCTS } from '@/content/products';
 import './globals.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage' });
@@ -13,6 +13,7 @@ const body = Source_Sans_3({ subsets: ['latin'], variable: '--font-source' });
 const MENU = PRODUCT_CATEGORIES.map(([id, name]) => ({
   id,
   name,
+  href: categoryHref(id),
   items: PRODUCTS.filter((p) => p.category === id).map((p) => ({ slug: p.slug, name: `${p.name}${p.tm ? '™' : ''}`, type: p.type })),
 }));
 

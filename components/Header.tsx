@@ -6,14 +6,10 @@ import { FocusEvent, KeyboardEvent as ReactKeys, PointerEvent, useEffect, useRef
 import { NAV } from '@/content/site';
 import './megamenu.css';
 
-export type MenuCategory = { id: string; name: string; items: { slug: string; name: string; type: string }[] };
+export type MenuCategory = { id: string; name: string; href: string; items: { slug: string; name: string; type: string }[] };
 
-// the three product columns beside the introduction
-const COLUMNS = [
-  { label: 'Home care', ids: ['kitchen', 'floor', 'fabric'] },
-  { label: 'Hygiene and produce', ids: ['washroom', 'glass', 'produce'] },
-  { label: 'Body and fragrance', ids: ['personal'] },
-];
+// the menu's columns, balanced so that none is much longer than the rest
+const COLUMNS = [['kitchen', 'floor'], ['fabric', 'washroom'], ['glass', 'produce'], ['personal']];
 const PRODUCTS_HREF = '/products/';
 
 const Chevron = () => (
@@ -95,36 +91,31 @@ export default function Header({ menu }: { menu: MenuCategory[] }) {
       </div>
 
       <div id="products-menu" data-lenis-prevent ref={panel} className={`mega${mega ? ' on' : ''}`}>
-        <div className="wrap mega-grid">
-          <div className="mega-col mega-intro">
-            <p className="mega-label">Products</p>
-            <p className="mega-title">Explore Products</p>
-            <p>19 products in 7 categories, for kitchens, homes, laundry, personal care and fresh produce.</p>
-            <Link href={PRODUCTS_HREF} className="btn-alt btn" onClick={closeAll}>View All Products</Link>
-            <Link href="/r-and-d/#bacillus" className="mega-extra" onClick={closeAll}>Bacillus Biotechnology</Link>
+        <div className="wrap">
+          <div className="mega-grid">
+            {COLUMNS.map((ids) => (
+              <div key={ids[0]} className="mega-col">
+                {ids.map((id) => {
+                  const c = menu.find((m) => m.id === id)!;
+                  return (
+                    <div key={id} className="mega-group">
+                      <Link href={c.href} className="mega-cat" onClick={closeAll} aria-current={isActive(c.href) ? 'page' : undefined}>{c.name}</Link>
+                      <ul>
+                        {c.items.map((p) => (
+                          <li key={p.slug}>
+                            <Link href={`/products/${p.slug}/`} onClick={closeAll} aria-current={isActive(`/products/${p.slug}/`) ? 'page' : undefined}>
+                              <b>{p.name}</b><span>{p.type}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
           </div>
-          {COLUMNS.map((col) => (
-            <div key={col.label} className="mega-col">
-              <p className="mega-label">{col.label}</p>
-              {col.ids.map((id) => {
-                const c = menu.find((m) => m.id === id)!;
-                return (
-                  <div key={id} className="mega-group">
-                    <Link href={`/products/#${id}`} className="mega-cat" onClick={closeAll}>{c.name}</Link>
-                    <ul>
-                      {c.items.map((p) => (
-                        <li key={p.slug}>
-                          <Link href={`/products/${p.slug}/`} onClick={closeAll} aria-current={isActive(`/products/${p.slug}/`) ? 'page' : undefined}>
-                            <b>{p.name}</b><span>{p.type}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-            </div>
-          ))}
+          <p className="mega-foot">19 products in 7 categories<Link href={PRODUCTS_HREF} onClick={closeAll}>View All Products</Link></p>
         </div>
       </div>
 
@@ -140,7 +131,7 @@ export default function Header({ menu }: { menu: MenuCategory[] }) {
                 {menu.map((c) => (
                   <details key={c.id} name="mobile-category">
                     <summary>{c.name}<Chevron /></summary>
-                    <Link href={`/products/#${c.id}`} className="acc-all" onClick={closeAll}>All {c.name}</Link>
+                    <Link href={c.href} className="acc-all" onClick={closeAll}>All {c.name}</Link>
                     {c.items.map((p) => <Link key={p.slug} href={`/products/${p.slug}/`} onClick={closeAll}><b>{p.name}</b><span>{p.type}</span></Link>)}
                   </details>
                 ))}

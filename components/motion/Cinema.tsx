@@ -11,7 +11,7 @@ const OWN = '.sci-track, .story, .stage, .chart, .compare, .rail-view, .micelle-
 // boxes that arrive as one piece
 const UNITS = '.card, .levels li, .rd-stats li, .tech-card';
 const TEXT = `p, li, .uses > div, figcaption, .btn, ${UNITS}`;
-const PICTURES = '.photo, .tech-photo, .tech-round, .intro-x-photo, .rhero-photo, .collection figure, .side-photo, .rd-approach figure, .row > .stage';
+const PICTURES = '.photo, .tech-photo, .tech-round, .intro-x-photo, .rhero-photo, .collection figure, .side-photo, .rd-approach figure';
 
 /**
  * The scroll animations of the R&D and Products pages. They apply to the page's own markup, so a
@@ -59,7 +59,7 @@ export default function Cinema() {
         const far = innerWidth < 700 ? 40 : 90;
         const x = centre < 0.45 ? -far : centre > 0.55 ? far : 0;
         gsap.from(el, { x, y: x ? 0 : 40, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'opacity,transform', scrollTrigger: once(el) });
-        const img = el.matches('.stage, .collection figure') ? null : el.querySelector(':scope > img');
+        const img = el.querySelector(':scope > img');
         if (img && !img.hasAttribute('data-zoom')) gsap.fromTo(img, { scale: 1 }, { scale: 1.12, ease: 'none', scrollTrigger: through(el) });
       });
 

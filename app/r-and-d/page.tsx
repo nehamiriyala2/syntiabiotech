@@ -10,6 +10,7 @@ import Science from '@/components/research/Science';
 import Micelle from '@/components/research/Micelle';
 import { Split } from '@/components/ui/blocks';
 import { ENZYME_INTRO, ENZYME_USES, WASTEWATER } from '@/content/applications';
+import { categoryHref } from '@/content/products';
 import { CATEGORIES, STRAINS } from '@/content/site';
 import '@/components/research/research.css';
 import '@/components/research/cinema.css';
@@ -160,7 +161,6 @@ export default function Research() {
         <div className="wrap tech-row flip">
           <figure className="tech-figure">
             <div className="tech-photo"><img src="/images/rd/enzyme.webp" alt={TECH.enzyme.alt} width="640" height="440" loading="lazy" /></div>
-            <Notes items={TECH.enzyme.notes} />
           </figure>
           <div className="tech-copy">
             <h3>{TECH.enzyme.title}</h3>
@@ -199,7 +199,6 @@ export default function Research() {
           <div className="tech-orbit">
             <div className="tech-round"><img src="/images/rd/formulation.webp" alt={TECH.formulation.alt} width="640" height="440" loading="lazy" /></div>
             <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="178" /><circle cx="200" cy="200" r="196" /></svg>
-            <Notes items={TECH.formulation.notes} />
           </div>
           <div className="tech-copy">
             <h3>{TECH.formulation.title}</h3>
@@ -219,7 +218,7 @@ export default function Research() {
           <Numbers />
           <h3 className="rd-sub">7-in-1</h3>
           <ul className="rd-cats">
-            {[['kitchen', 'Kitchen Care'], ['floor', 'Floor Hygiene'], ['fabric', 'Fabric Care'], ['washroom', 'Washroom Care'], ['glass', 'Glass & Optics'], ['personal', 'Personal Care'], ['produce', 'Fruit & Vegetable Care']].map(([id, c]) => <li key={id}><Link href={`/products/#${id}`}>{c}</Link></li>)}
+            {[['kitchen', 'Kitchen Care'], ['floor', 'Floor Hygiene'], ['fabric', 'Fabric Care'], ['washroom', 'Washroom Care'], ['glass', 'Glass & Optics'], ['personal', 'Personal Care'], ['produce', 'Fruit & Vegetable Care']].map(([id, c]) => <li key={id}><Link href={categoryHref(id)}>{c}</Link></li>)}
           </ul>
         </div>
       </section>
@@ -240,10 +239,13 @@ export default function Research() {
             <Compare id="stain2" label="Stain test 2" />
           </div>
           <h3 className="rd-sub">Putting our science to test</h3>
-          <div data-grow><Chart /></div>
-          <ul className="cards cards-4 rd-stats">
-            {HIGHLIGHTS.map(([n, t, d]) => <li key={t} className="card pad"><strong>{n}</strong><h3>{t}</h3><p>{d}</p></li>)}
-          </ul>
+          {/* the figures on the left, the chart they come from on the right */}
+          <div className="results">
+            <div data-grow><Chart /></div>
+            <ul className="cards cards-4 rd-stats">
+              {HIGHLIGHTS.map(([n, t, d]) => <li key={t} className="card pad"><strong>{n}</strong><h3>{t}</h3><p>{d}</p></li>)}
+            </ul>
+          </div>
         </div>
       </section>
 
