@@ -11,7 +11,7 @@
 
 .sci-track { height: 480vh; }
 .sci-pin { position: sticky; top: var(--header); display: flex; align-items: center; height: calc(100svh - var(--header)); overflow: hidden; }
-.sci-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; }
+.sci-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 36px; align-items: center; max-width: 1440px; }
 .sci-lead { margin-top: 12px; color: var(--muted); }
 .sci-steps { display: grid; margin-top: 24px; }
 .sci-steps > div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
@@ -158,4 +158,22 @@
   .sci-pin .sci-lead { display: none; }
   .sci-pin .sci-steps { margin-top: 8px; font-size: 15px; }
   .sci-pin .sci-legend { font-size: 12.5px; }
+}
+
+/* the 3D scene */
+div.sci3d { position: relative; height: calc(100svh - var(--header) - 84px); max-height: 720px; overflow: hidden; border-radius: 24px; background: #241019; box-shadow: 0 40px 70px -46px color-mix(in srgb, var(--deep) 80%, transparent); }
+div.sci3d canvas { display: block; width: 100%; height: 100%; }
+div.sci3d span { position: absolute; left: 0; top: 0; padding: 4px 11px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(24,10,16,.76); color: #fff; font: 600 12.5px/1.35 var(--font-display); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .35s; }
+div.sci3d span.on { opacity: 1; }
+.sci-legend .note { color: var(--muted); }
+.sci-legend .k-surf { background: #e9c14a; }
+.sci-legend .k-rham { background: #37b39a; }
+.sci-legend .k-lipo { background: #8f7bd6; }
+.sci-legend .k-enz { background: linear-gradient(90deg, #4f86c6 0 25%, #e08a3c 0 50%, #9a6fc0 0 75%, #4aa27f 0); }
+.sci-legend .k-res { background: #b9791c; }
+.stills img { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; margin-bottom: 12px; }
+@media (max-width: 800px) {
+  div.sci3d { height: 42svh; border-radius: 16px; }
+  div.sci3d span { padding: 1px 7px; font-size: 10px; }
+  .sci-pin .sci-legend { gap: 4px 12px; font-size: 11.5px; }
 }

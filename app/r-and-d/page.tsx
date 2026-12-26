@@ -51,7 +51,7 @@ const TECH = {
   },
 };
 
-const Notes = ({ items }: { items: string[] }) => <ul className="tech-notes" data-rise>{items.map((n) => <li key={n}>{n}</li>)}</ul>;
+const Notes = ({ items }: { items: string[] }) => <ul className="tech-notes">{items.map((n) => <li key={n}>{n}</li>)}</ul>;
 
 // slide 14
 const HIGHLIGHTS = [
@@ -110,14 +110,14 @@ export default function Research() {
         <div className="wrap rhero-grid">
           <div>
             <p className="rd-eyebrow">Research &amp; Development</p>
-            <h1 data-split="words">Engineering Biology. Advancing Everyday Care.</h1>
-            <p className="rhero-sub" data-split="lines" data-delay="0.7">Microbial biotechnology, enzyme technology and advanced formulation science, for personal care, home care and hygiene.</p>
+            <h1>Engineering Biology. Advancing Everyday Care.</h1>
+            <p className="rhero-sub">Microbial biotechnology, enzyme technology and advanced formulation science, for personal care, home care and hygiene.</p>
             <a className="btn" href="#introduction">Explore Research</a>
           </div>
           <div className="rhero-visual">
-            <div className="rhero-photo" data-clip="up"><img src="/images/rd/hero-research.webp" alt="A researcher holding a petri dish and a plant sample up to the light" width="1100" height="1375" fetchPriority="high" data-zoom /></div>
+            <div className="rhero-photo"><img src="/images/rd/hero-research.webp" alt="A researcher holding a petri dish and a plant sample up to the light" width="1100" height="1375" fetchPriority="high" data-zoom /></div>
             <Particles />
-            <ul data-rise>
+            <ul>
               <li>Microbes</li>
               <li>Enzymes</li>
               <li>Formulations</li>
@@ -130,12 +130,12 @@ export default function Research() {
       <section className="intro-x" id="introduction">
         <div className="wrap intro-x-grid">
           <div className="intro-x-copy">
-            <h2 data-split="words">Biology, turned into everyday products</h2>
-            <p data-split="lines">At Synthia Biotech, our R&amp;D initiatives are driven by the integration of microbial biotechnology, enzyme technology and advanced formulation science to create innovative solutions for personal care, home care and hygiene applications.</p>
-            <p data-split="lines">By harnessing the functional potential of microbial-derived biosurfactants, plant-based surfactants and biologically active enzymes, we develop application-oriented formulations designed to enhance cleansing efficiency, improve product functionality and support sustainable hygiene practices.</p>
-            <p data-split="lines">Our approach combines biological ingredient development, scientific formulation engineering and experimental performance evaluation to translate biotechnology into practical products for everyday use. From molecular-level mechanisms to real-world application testing, every development initiative is guided by scientific understanding, formulation compatibility and performance validation.</p>
+            <h2>Biology, turned into everyday products</h2>
+            <p>At Synthia Biotech, our R&amp;D initiatives are driven by the integration of microbial biotechnology, enzyme technology and advanced formulation science to create innovative solutions for personal care, home care and hygiene applications.</p>
+            <p>By harnessing the functional potential of microbial-derived biosurfactants, plant-based surfactants and biologically active enzymes, we develop application-oriented formulations designed to enhance cleansing efficiency, improve product functionality and support sustainable hygiene practices.</p>
+            <p>Our approach combines biological ingredient development, scientific formulation engineering and experimental performance evaluation to translate biotechnology into practical products for everyday use. From molecular-level mechanisms to real-world application testing, every development initiative is guided by scientific understanding, formulation compatibility and performance validation.</p>
           </div>
-          <div className="intro-x-photo" data-clip="up"><img src="/images/rd/hero.webp" alt="A scientist pipetting samples into laboratory tubes" width="1100" height="880" loading="lazy" /></div>
+          <div className="intro-x-photo"><img src="/images/rd/hero.webp" alt="A scientist pipetting samples into laboratory tubes" width="1100" height="880" loading="lazy" /></div>
         </div>
       </section>
 
@@ -143,14 +143,14 @@ export default function Research() {
       <section className="tech tech-microbial">
         <div className="wrap tech-intro">
           <p className="rd-eyebrow">Our scientific expertise</p>
-          <h2 data-split="words">The science behind every formulation</h2>
+          <h2>The science behind every formulation</h2>
         </div>
         <div className="wrap tech-row">
-          <figure className="tech-photo" data-clip="left"><img src="/images/rd/microbial.webp" alt={TECH.microbial.alt} width="640" height="440" loading="lazy" /></figure>
+          <figure className="tech-photo"><img src="/images/rd/microbial.webp" alt={TECH.microbial.alt} width="640" height="440" loading="lazy" /></figure>
           <div className="tech-copy">
-            <h3 data-split="words">{TECH.microbial.title}</h3>
-            <p className="tech-lead" data-reveal="up">{TECH.microbial.lead}</p>
-            <p data-reveal="up">{TECH.microbial.text}</p>
+            <h3>{TECH.microbial.title}</h3>
+            <p className="tech-lead">{TECH.microbial.lead}</p>
+            <p>{TECH.microbial.text}</p>
             <Notes items={TECH.microbial.notes} />
           </div>
         </div>
@@ -159,13 +159,13 @@ export default function Research() {
       <section className="tech mist">
         <div className="wrap tech-row flip">
           <figure className="tech-figure">
-            <div className="tech-photo" data-clip="right"><img src="/images/rd/enzyme.webp" alt={TECH.enzyme.alt} width="640" height="440" loading="lazy" /></div>
+            <div className="tech-photo"><img src="/images/rd/enzyme.webp" alt={TECH.enzyme.alt} width="640" height="440" loading="lazy" /></div>
             <Notes items={TECH.enzyme.notes} />
           </figure>
           <div className="tech-copy">
-            <h3 data-split="words">{TECH.enzyme.title}</h3>
-            <p className="tech-lead" data-reveal="up">{TECH.enzyme.lead}</p>
-            <p data-reveal="up">{TECH.enzyme.text}</p>
+            <h3>{TECH.enzyme.title}</h3>
+            <p className="tech-lead">{TECH.enzyme.lead}</p>
+            <p>{TECH.enzyme.text}</p>
           </div>
         </div>
       </section>
@@ -174,9 +174,9 @@ export default function Research() {
         <div className="wrap tech-row">
           <Micelle />
           <div className="tech-copy">
-            <h3 data-split="words">Biosurfactant Research</h3>
-            <p className="tech-lead" data-reveal="up">Surface-active compounds that microorganisms produce.</p>
-            <p data-reveal="up">We harness microbial-derived biosurfactants alongside plant-based surfactants, and study how they can contribute to surface activity and emulsification in cleaning and care formulations.</p>
+            <h3>Biosurfactant Research</h3>
+            <p className="tech-lead">Surface-active compounds that microorganisms produce.</p>
+            <p>We harness microbial-derived biosurfactants alongside plant-based surfactants, and study how they can contribute to surface activity and emulsification in cleaning and care formulations.</p>
             <Notes items={['Microbial biosurfactants', 'Plant-based surfactants', 'Surface activity', 'Emulsification']} />
           </div>
         </div>
@@ -185,7 +185,7 @@ export default function Research() {
       <section className="tech-full">
         <div className="tech-bg"><img src="/images/rd/bioprocess.webp" alt={TECH.bioprocess.alt} width="1800" height="1100" loading="lazy" data-zoom /></div>
         <div className="wrap">
-          <div className="tech-card" data-reveal="up">
+          <div className="tech-card">
             <h3>{TECH.bioprocess.title}</h3>
             <p className="tech-lead">{TECH.bioprocess.lead}</p>
             <p>{TECH.bioprocess.text}</p>
@@ -197,14 +197,14 @@ export default function Research() {
       <section className="tech">
         <div className="wrap tech-row flip">
           <div className="tech-orbit">
-            <div className="tech-round" data-clip="up"><img src="/images/rd/formulation.webp" alt={TECH.formulation.alt} width="640" height="440" loading="lazy" /></div>
+            <div className="tech-round"><img src="/images/rd/formulation.webp" alt={TECH.formulation.alt} width="640" height="440" loading="lazy" /></div>
             <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="178" /><circle cx="200" cy="200" r="196" /></svg>
             <Notes items={TECH.formulation.notes} />
           </div>
           <div className="tech-copy">
-            <h3 data-split="words">{TECH.formulation.title}</h3>
-            <p className="tech-lead" data-reveal="up">{TECH.formulation.lead}</p>
-            <p data-reveal="up">{TECH.formulation.text}</p>
+            <h3>{TECH.formulation.title}</h3>
+            <p className="tech-lead">{TECH.formulation.lead}</p>
+            <p>{TECH.formulation.text}</p>
           </div>
         </div>
       </section>
@@ -232,8 +232,8 @@ export default function Research() {
         <div className="wrap">
           <div className="band-head prose">
             <p className="rd-eyebrow">Proven through performance</p>
-            <h2 data-split="words">The Stain Challenge Matrix</h2>
-            <p data-reveal="up">Our formulations are evaluated through controlled cleaning studies to understand their performance against different types of everyday dirt, stains and residues. Scroll to move each photo from before to after, or drag the divide.</p>
+            <h2>The Stain Challenge Matrix</h2>
+            <p>Our formulations are evaluated through controlled cleaning studies to understand their performance against different types of everyday dirt, stains and residues. Scroll to move each photo from before to after, or drag the divide.</p>
           </div>
           <div className="compares">
             <Compare id="stain1" label="Stain test 1" />
@@ -241,7 +241,7 @@ export default function Research() {
           </div>
           <h3 className="rd-sub">Putting our science to test</h3>
           <div data-grow><Chart /></div>
-          <ul className="cards cards-4 rd-stats" data-rise>
+          <ul className="cards cards-4 rd-stats">
             {HIGHLIGHTS.map(([n, t, d]) => <li key={t} className="card pad"><strong>{n}</strong><h3>{t}</h3><p>{d}</p></li>)}
           </ul>
         </div>
@@ -252,16 +252,16 @@ export default function Research() {
         <div className="wrap">
           <div className="band-head prose">
             <p className="rd-eyebrow">How we check our work</p>
-            <h2 data-split="words">Scientific Testing &amp; Validation</h2>
-            <p data-reveal="up">From ingredient selection to product evaluation, our R&amp;D process combines formulation development with systematic testing under defined application conditions.</p>
+            <h2>Scientific Testing &amp; Validation</h2>
+            <p>From ingredient selection to product evaluation, our R&amp;D process combines formulation development with systematic testing under defined application conditions.</p>
           </div>
-          <ol className="levels" data-rise>
+          <ol className="levels">
             <li><span>01</span><h3>Visual assessment</h3><p>Fabric and surfaces compared before and after washing.</p></li>
             <li><span>02</span><h3>Microscopic assessment</h3><p>Comparative observation of fabric samples at high magnification.</p></li>
             <li><span>03</span><h3>Quantitative assessment</h3><p>Stain-removal efficiency measured in multi-stain detergency studies.</p></li>
           </ol>
           <div className="rd-approach">
-            <div data-reveal="up">
+            <div>
               <h3>Our research approach</h3>
               <ul className="ticks">
                 <li>Surfactant interaction, wetting, emulsification and detergency studies</li>
@@ -271,7 +271,7 @@ export default function Research() {
                 <li>Microscopic comparison of fabric samples</li>
               </ul>
             </div>
-            <figure data-reveal="up">
+            <figure>
               <div>
                 <span><img src="/images/ppt/micro-before.webp" alt="Microscope view of a soiled fabric surface before washing" width="310" height="292" loading="lazy" />Before washing</span>
                 <span><img src="/images/ppt/micro-after.webp" alt="Microscope view of the fabric weave after washing" width="310" height="292" loading="lazy" />After washing</span>
@@ -307,9 +307,9 @@ export default function Research() {
         <div className="bac-head">
           <div className="wrap">
             <p className="rd-eyebrow">A separate field of work</p>
-            <h2 data-split="words">Bacillus Biotechnology</h2>
-            <p data-reveal="up">With a focus on microbial technologies, fermentation sciences and functional ingredient development, we work to create safe, effective and sustainable products for real-world impact.</p>
-            <p data-reveal="up">By integrating modern biotechnology with practical applications, we develop novel feed additives, eco-friendly agricultural inputs and industrial biotechnologies, with testing protocols for quality and performance.</p>
+            <h2>Bacillus Biotechnology</h2>
+            <p>With a focus on microbial technologies, fermentation sciences and functional ingredient development, we work to create safe, effective and sustainable products for real-world impact.</p>
+            <p>By integrating modern biotechnology with practical applications, we develop novel feed additives, eco-friendly agricultural inputs and industrial biotechnologies, with testing protocols for quality and performance.</p>
             <nav aria-label="Bacillus Biotechnology">
               <ul>
                 {[['strains', 'Strains'], ...CATEGORIES.map((c) => [c.id, c.name]), ['enzyme-applications', 'Enzyme applications'], ['wastewater', 'Wastewater treatment']].map(([id, name]) => <li key={id}><a href={`#${id}`}>{name}</a></li>)}
@@ -346,24 +346,36 @@ export default function Research() {
 
         <section id="enzyme-applications" className="band">
           <div className="wrap">
+            <div className="side">
             <div className="band-head prose">
               <h2>Where Bacillus enzymes are used</h2>
               {ENZYME_INTRO.map((p) => <p key={p}>{p}</p>)}
             </div>
+              <figure className="side-photo">
+                <img src="/images/detail/rd-enzymes.webp" alt="Risen bread dough on a floured board" width="960" height="720" loading="lazy" />
+                <figcaption>Illustrative photo</figcaption>
+              </figure>
+            </div>
             <div className="cards cards-4">
-              {ENZYME_USES.map(([t, d]) => <article key={t} className="card pad lift" data-reveal="up"><h3>{t}</h3><p>{d}</p></article>)}
+              {ENZYME_USES.map(([t, d]) => <article key={t} className="card pad lift"><h3>{t}</h3><p>{d}</p></article>)}
             </div>
           </div>
         </section>
 
         <section id="wastewater" className="band mist">
           <div className="wrap">
+            <div className="side">
             <div className="band-head prose">
               <h2>Bacillus in wastewater treatment</h2>
               <p>Bacillus strains degrade organic waste, fats and oils, aiding efficient wastewater purification. They also help neutralize toxins and odors.</p>
             </div>
+              <figure className="side-photo">
+                <img src="/images/detail/rd-wastewater.webp" alt="Round settling tanks of a wastewater treatment plant seen from above" width="960" height="720" loading="lazy" />
+                <figcaption>Illustrative photo</figcaption>
+              </figure>
+            </div>
             <div className="cards cards-3">
-              {WASTEWATER.map(([t, d]) => <article key={t} className="card pad lift" data-reveal="up"><h3>{t}</h3><p>{d}</p></article>)}
+              {WASTEWATER.map(([t, d]) => <article key={t} className="card pad lift"><h3>{t}</h3><p>{d}</p></article>)}
             </div>
           </div>
         </section>
@@ -374,7 +386,7 @@ export default function Research() {
         <div className="handover-frame" data-expand>
           <img src="/images/rd/everyday.webp" alt="A family cooking together in a bright kitchen" width="1800" height="1100" loading="lazy" data-zoom />
           <div className="handover-text">
-            <h2 data-split="words">From Scientific Discovery to Everyday Solutions</h2>
+            <h2>From Scientific Discovery to Everyday Solutions</h2>
             <p>Our R&amp;D brings biological science and formulation innovation together to redefine everyday cleaning, personal care and hygiene.</p>
             <Link href="/products/" className="btn">Explore Our Products</Link>
           </div>

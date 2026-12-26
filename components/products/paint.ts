@@ -4,6 +4,7 @@
  */
 import { seeded } from '@/components/motion/Particles';
 import type { Demo } from './demos';
+import { bubble, drawWater, drop, onSurface, view, type View } from './water';
 
 type Ctx = CanvasRenderingContext2D;
 export type Blob = { x: number; y: number; r: number; turn: number; shape: number[]; late: number };
@@ -95,17 +96,21 @@ function residue(ctx: Ctx, soil: Demo['soil'], b: Blob, r: number) {
     return;
   }
   if (soil === 'dirt') {
-    // grit: a faint smear under many small uneven grains
-    ctx.fillStyle = 'rgba(96,68,38,.28)';
+    // grit: a faint uneven smear with grains scattered unevenly through it
+    ctx.rotate(Math.sin(b.turn) * 0.5);
+    ctx.fillStyle = 'rgba(96,68,38,.3)';
     blobPath(ctx, b, r);
     ctx.fill();
-    for (let i = 0; i < 26; i++) {
-      const a = b.turn + i * 2.39996;
-      const far = r * 1.25 * Math.sqrt((i + 0.5) / 26);
-      const s = b.shape[i % b.shape.length];
+    ctx.translate(r * 0.6, r * 0.2);
+    blobPath(ctx, b, r * 0.6);
+    ctx.fill();
+    ctx.translate(-r * 0.6, -r * 0.2);
+    const rand = seeded(1 + Math.floor(b.turn * 997));
+    for (let i = 0; i < 22; i++) {
+      const x = (rand() - 0.5) * r * 2.6, y = (rand() - 0.5) * r * 1.4;
       ctx.fillStyle = i % 4 ? core : 'rgba(150,112,66,.85)';
       ctx.beginPath();
-      ctx.ellipse(Math.cos(a) * far * s, Math.sin(a) * far * 0.75 * s, r * 0.13 * s, r * 0.08 * s, a, 0, TAU);
+      ctx.ellipse(x, y, r * (0.03 + rand() ** 2 * 0.17), r * (0.02 + rand() * 0.08), rand() * TAU, 0, TAU);
       ctx.fill();
     }
     return;
@@ -132,15 +137,15 @@ function residue(ctx: Ctx, soil: Demo['soil'], b: Blob, r: number) {
   }
 }
 
-function bubble(ctx: Ctx, x: number, y: number, r: number, alpha: number) {
+/** a point of light, for scent: not water */
+function glint(ctx: Ctx, x: number, y: number, r: number, alpha: number) {
   if (r < 0.5 || alpha <= 0) return;
-  const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
-  g.addColorStop(0, `rgba(255,255,255,${0.85 * alpha})`);
-  g.addColorStop(0.55, `rgba(225,244,250,${0.22 * alpha})`);
-  g.addColorStop(1, `rgba(255,255,255,${0.6 * alpha})`);
-  ctx.fillStyle = g;
+  ctx.fillStyle = `rgba(255,236,186,${alpha})`;
   ctx.beginPath();
-  ctx.arc(x, y, r, 0, TAU);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * TAU, far = i % 2 ? r * 0.3 : r * 1.5;
+    ctx.lineTo(x + Math.cos(a) * far, y + Math.sin(a) * far);
+  }
   ctx.fill();
 }
 
@@ -190,22 +195,8 @@ function tool(ctx: Ctx, kind: Demo['tool'], x: number, top: number, bottom: numb
   const h = bottom - top;
   const unit = w / 100;
   const mid = top + h / 2;
-  if (kind === 'rinse') {
-    ctx.lineCap = 'round';
-    for (let i = 0; i < 9; i++) {
-      const sx = x + Math.sin(i * 2.1) * unit * 4;
-      const g = ctx.createLinearGradient(0, 0, 0, bottom);
-      g.addColorStop(0, 'rgba(190,228,245,0)');
-      g.addColorStop(1, 'rgba(190,228,245,.85)');
-      ctx.strokeStyle = g;
-      ctx.lineWidth = unit * (0.7 + (i % 3) * 0.45);
-      ctx.beginPath();
-      ctx.moveTo(sx + (i - 4) * unit * 1.4 - unit * 8, Math.max(top - h * 0.7, 0));
-      ctx.quadraticCurveTo(sx + (i - 4) * unit, top, sx + (i - 4) * unit * 0.8, mid + ((i * 7) % 5) * unit * 4);
-      ctx.stroke();
-    }
-  } else if (kind === 'swirl' || kind === 'spread') {
-    // drawn over the whole area by the scene itself
+  if (kind === 'rinse' || kind === 'swirl' || kind === 'spread') {
+    // water, the drum and the cream are drawn with the surface they belong to
   } else if (kind === 'squeegee') {
     ctx.fillStyle = '#1f2b2d';
     ctx.fillRect(x - unit * 1.2, top, unit * 2.4, h);
@@ -267,11 +258,13 @@ function swirl(ctx: Ctx, x0: number, y0: number, bw: number, bh: number, p: numb
   ctx.lineCap = 'round';
   for (let i = 0; i < 7; i++) {
     const r = (Math.min(bw, bh) / 2) * (0.25 + i * 0.12);
-    ctx.strokeStyle = `rgba(${i % 2 ? '150,220,235' : '255,255,255'},${0.65 * on})`;
-    ctx.lineWidth = 2 + (i % 3) * 2;
-    ctx.beginPath();
-    ctx.arc(0, 0, r, i * 1.3, i * 1.3 + 1.2 + on);
-    ctx.stroke();
+    for (const [colour, dy, wide] of [['rgba(10,30,40,', 2.5, 1], ['rgba(255,255,255,', 0, 0.6]] as const) {
+      ctx.strokeStyle = `${colour}${0.55 * on})`;
+      ctx.lineWidth = (2 + (i % 3) * 2) * wide;
+      ctx.beginPath();
+      ctx.arc(0, dy, r, i * 1.3, i * 1.3 + 1.2 + on);
+      ctx.stroke();
+    }
   }
   ctx.restore();
 }
@@ -304,9 +297,6 @@ function cream(ctx: Ctx, x0: number, y0: number, bw: number, bh: number, p: numb
   }
   // moisture held under the layer
   if (soak > 0) {
-    for (let i = 0; i < 26; i++) {
-      bubble(ctx, x0 + bw * ((i * 0.618) % 1), y0 + bh * ((i * 0.755) % 1) + (1 - soak) * 12, bw * 0.012 * (1 + (i % 3) * 0.5), soak * 0.8);
-    }
     ctx.strokeStyle = `rgba(255,255,255,${soak * 0.8})`;
     ctx.lineWidth = 2.5;
     ctx.setLineDash([10, 8]);
@@ -362,19 +352,42 @@ function pump(ctx: Ctx, w: number, h: number, tx: number, ty: number, p: number)
   ctx.restore();
 }
 
+/** foam gathers in clumps of packed bubbles, then is rinsed away */
+function foam(ctx: Ctx, v: View, demo: Demo, x0: number, y0: number, bw: number, bh: number, p: number, sweep: number) {
+  const grow = ease(span(p, 0.4, 0.6));
+  if (!grow) return;
+  const rand = seeded(211);
+  const size = v.unit * 1.15;
+  for (let c = 0; c < 9; c++) {
+    const [cx, cy] = demo.water ? onSurface(v, demo.water, c * 3 + 1, 27) : [x0 + bw * ((c * 0.618 + 0.1) % 1), y0 + bh * ((c * 0.755 + 0.2) % 1)];
+    const gone = clamp(sweep * 1.8 - rand() * 0.8);
+    for (let i = 0; i < 46; i++) {
+      const a = rand() * TAU, far = Math.sqrt(rand()) * size * 4.2;
+      const r = size * (0.18 + rand() ** 2 * 0.85);
+      bubble(ctx, cx + Math.cos(a) * far * grow, cy + Math.sin(a) * far * 0.6 * grow + gone * bh * 0.22, r * grow * (1 - gone * 0.5), grow * (1 - gone));
+    }
+  }
+}
+
 /** the cleaning itself, on top of the product photo */
-function scene(ctx: Ctx, w: number, h: number, demo: Demo, blobs: Blob[], p: number) {
+function scene(ctx: Ctx, v: View, demo: Demo, blobs: Blob[], p: number) {
+  const { w, h } = v;
   const [ax, ay, aw, ah] = demo.area;
   const x0 = ax * w, y0 = ay * h, bw = aw * w, bh = ah * h;
-  const spread = ease(span(p, 0.14, 0.36));
-  const act = ease(span(p, 0.36, 0.62));
-  const sweep = ease(span(p, 0.62, 0.9));
-  const front = x0 - bw * 0.1 + sweep * bw * 1.25;
-  const size = Math.min(w, h) * (demo.soil === 'smudge' ? 0.095 : 0.05) * Math.min(Math.max(Math.sqrt(aw * ah * 2.4), 0.55), 1.1);
+  // water scenes have six stages (the spray travels first); the others five
+  const [a0, a1, a2] = demo.water && demo.water.kind !== 'skin' ? [0.42, 0.62, 0.86] : [0.36, 0.62, 0.9];
+  const act = ease(span(p, a0, a1));
+  const sweep = ease(span(p, a1, a2));
+  // a cloth, mop or blade clears from left to right; water runs off downwards
+  const tooled = demo.tool !== 'rinse' && demo.tool !== 'swirl';
+  const front = tooled ? x0 - bw * 0.1 + sweep * bw * 1.25 : x0 - bw;
+  const size = Math.min(w, h) * (demo.soil === 'smudge' ? 0.095 : 0.05) * Math.min(Math.max(Math.sqrt(aw * ah * 2.4), 0.55), 1.1) * (demo.water?.kind === 'floor' ? 0.7 : demo.water?.kind === 'utensil' ? 0.6 : demo.water?.kind === 'glass' && demo.soil === 'deposit' ? 0.75 : 1);
+  const place = (b: Blob, i: number): [number, number] => (demo.water ? onSurface(v, demo.water, i, blobs.length) : [x0 + b.x * bw, y0 + b.y * bh]);
 
-  // a dull film over the whole area, cleared behind the tool
+  // a dull film over the whole area
   if (sweep < 1) {
     ctx.save();
+    ctx.globalAlpha = tooled ? 1 : 1 - sweep;
     ctx.beginPath();
     ctx.rect(Math.max(front, x0), y0, Math.max(x0 + bw - Math.max(front, x0), 0), bh);
     ctx.clip();
@@ -387,34 +400,17 @@ function scene(ctx: Ctx, w: number, h: number, demo: Demo, blobs: Blob[], p: num
     ctx.restore();
   }
 
-  // the solution spreading out from where it lands
-  const wet = spread * (1 - span(p, 0.82, 0.96));
-  if (wet > 0) {
-    ctx.save();
-    ctx.translate(x0 + bw * 0.5, y0 + bh * 0.5);
-    ctx.scale(1, bh / bw);
-    const r = bw * (0.12 + spread * 0.48);
-    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
-    g.addColorStop(0, `rgba(170,222,232,${0.34 * wet})`);
-    g.addColorStop(0.78, `rgba(170,222,232,${0.24 * wet})`);
-    g.addColorStop(1, 'rgba(170,222,232,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, TAU);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  // residue: whole, then loosened into pieces, then carried off by the tool
-  for (const b of blobs) {
-    const x = x0 + b.x * bw;
-    const y = y0 + b.y * bh;
-    const r = size * b.r;
-    const gone = ease(clamp((front - x) / (bw * 0.14)));
-    if (gone >= 1) continue;
+  // residue: whole, then loosened into crumbs, then carried off
+  const marks = blobs.map((b, i) => {
+    const [x, y] = place(b, i);
+    const gone = tooled ? ease(clamp((front - x) / (bw * 0.14))) : ease(clamp(sweep * 1.7 - b.late * 0.7));
+    return { b, x, y, gone, r: size * b.r };
+  });
+  marks.forEach(({ b, x, y, gone, r }) => {
+    if (gone >= 1) return;
     const loose = ease(clamp(act * 1.4 - b.late * 0.4));
     ctx.save();
-    ctx.translate(x + gone * bw * 0.1, y + (demo.tool === 'rinse' ? gone * bh * 0.18 : 0));
+    ctx.translate(x + (tooled ? gone * bw * 0.1 : 0), y + (tooled ? 0 : gone * bh * 0.16));
     ctx.globalAlpha = (1 - gone) * (1 - loose * 0.55);
     residue(ctx, demo.soil, b, r * (1 - loose * 0.3));
     if (loose > 0 && demo.soil !== 'smudge') {
@@ -423,37 +419,20 @@ function scene(ctx: Ctx, w: number, h: number, demo: Demo, blobs: Blob[], p: num
       for (let i = 0; i < 5; i++) {
         const a = b.turn + (i / 5) * TAU;
         ctx.beginPath();
-        ctx.arc(Math.cos(a) * r * (0.6 + loose * 1.1), Math.sin(a) * r * (0.5 + loose * 0.9) - loose * r * 0.5, r * 0.22 * b.shape[i], 0, TAU);
+        ctx.ellipse(Math.cos(a) * r * (0.6 + loose * 1.1), Math.sin(a) * r * (0.5 + loose * 0.9) - loose * r * 0.3, r * 0.24 * b.shape[i], r * 0.1 * b.shape[i + 1], a * 2, 0, TAU);
         ctx.fill();
       }
     }
     ctx.restore();
-  }
+  });
 
-  // drops of solution arriving
-  if (p > 0.1 && p < 0.42) {
-    const fall = span(p, 0.1, 0.42);
-    ctx.fillStyle = 'rgba(196,232,244,.9)';
-    for (let i = 0; i < 12; i++) {
-      const t = (fall * 2.4 + i * 0.173) % 1;
-      const x = x0 + bw * (0.18 + ((i * 0.37) % 0.64));
-      const y = y0 + bh * 0.45 - (1 - t) * Math.min(h * 0.42, y0 + bh * 0.45);
-      ctx.globalAlpha = Math.sin(t * Math.PI);
-      ctx.beginPath();
-      ctx.ellipse(x, y, size * 0.14, size * 0.3, 0, 0, TAU);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
+  if (demo.water) drawWater(ctx, v, demo.water, p, front);
 
   // surfactants gather on the residue, enzymes work through it
-  const live = span(p, 0.32, 0.46) * (1 - span(p, 0.7, 0.86));
+  const live = span(p, a0 - 0.02, a0 + 0.1) * (1 - span(p, a1 + 0.04, a1 + 0.2));
   if (live > 0) {
-    const arrive = ease(span(p, 0.32, 0.55));
-    blobs.filter((_, i) => i % 3 === 0).slice(0, 7).forEach((b, i) => {
-      const x = x0 + b.x * bw;
-      const y = y0 + b.y * bh;
-      const r = size * b.r;
+    const arrive = ease(span(p, a0 - 0.02, a1 - 0.06));
+    marks.filter((_, i) => i % 3 === 0).slice(0, 7).forEach(({ b, x, y, r }, i) => {
       if (demo.surfactants) {
         for (let k = 0; k < 5; k++) {
           const a = b.turn + (k / 5) * TAU;
@@ -469,22 +448,11 @@ function scene(ctx: Ctx, w: number, h: number, demo: Demo, blobs: Blob[], p: num
     });
   }
 
-  // foam builds up, then rinses away
-  if (demo.foam) {
-    const grow = ease(span(p, 0.3, 0.6));
-    for (let i = 0; i < 60; i++) {
-      const fx = ((i * 0.6180339) % 1);
-      const fy = ((i * 0.7548776) % 1);
-      const x = x0 + fx * bw;
-      const gone = clamp((front - x) / (bw * 0.18));
-      bubble(ctx, x + gone * bw * 0.08, y0 + fy * bh - grow * size * 0.3, size * (0.18 + (i % 5) * 0.11) * grow, grow * (1 - gone));
-    }
-  }
-
+  if (demo.foam) foam(ctx, v, demo, x0, y0, bw, bh, p, sweep);
   if (demo.tool === 'swirl') swirl(ctx, x0, y0, bw, bh, p);
   if (demo.tool === 'spread') cream(ctx, x0, y0, bw, bh, p);
   if (demo.pump) pump(ctx, w, h, x0 + bw * 0.55, y0 + bh * 0.4, p);
-  tool(ctx, demo.tool, front, y0, y0 + bh, w, span(p, 0.6, 0.66) * (1 - span(p, 0.88, 0.93)));
+  tool(ctx, demo.tool, front, y0, y0 + bh, w, span(p, a1 - 0.02, a1 + 0.04) * (1 - span(p, a2 - 0.02, a2 + 0.03)));
 
   // a few glints once the surface is clear
   const shine = span(p, 0.9, 0.97);
@@ -542,7 +510,8 @@ function podShape(ctx: Ctx, r: number, filmAlpha: number, fill: number, [light, 
 }
 
 /** the pod's own scene: it drops into water, the film dissolves, the contents disperse */
-function pod(ctx: Ctx, w: number, h: number, p: number, liquid?: [string, string]) {
+function pod(ctx: Ctx, v: View, p: number, liquid?: [string, string]) {
+  const { w, h } = v;
   const cover = 1 - ease(span(p, 0.66, 0.8));
   if (cover <= 0) return;
   ctx.save();
@@ -564,27 +533,53 @@ function pod(ctx: Ctx, w: number, h: number, p: number, liquid?: [string, string
   ctx.lineTo(w, h);
   ctx.lineTo(0, h);
   ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.7)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let x = 0; x <= w; x += w / 48) ctx.lineTo(x, level + Math.sin((x / w) * 14 + p * 22) * h * 0.006 * (1 + splash * 3));
+  ctx.stroke();
+  // light thrown about under the surface
+  ctx.lineWidth = 1.4;
+  for (let i = 0; i < 16; i++) {
+    const lx = ((i * 0.618) % 1) * w + Math.sin(p * 12 + i) * 8, ly = level + 14 + ((i * 0.755) % 1) * (h - level - 20);
+    ctx.strokeStyle = `rgba(255,255,255,${0.08 + 0.1 * Math.abs(Math.sin(i + p * 9))})`;
+    ctx.beginPath();
+    ctx.moveTo(lx - w * 0.04, ly);
+    ctx.bezierCurveTo(lx - w * 0.015, ly - 8, lx + w * 0.015, ly + 8, lx + w * 0.045, ly - 2);
+    ctx.stroke();
+  }
 
-  const drop = ease(span(p, 0.06, 0.24));
+  const fall = ease(span(p, 0.06, 0.24));
   const melt = ease(span(p, 0.26, 0.52));
   const x = w / 2;
-  const y = h * 0.2 + drop * h * 0.4;
+  const y = h * 0.2 + fall * h * 0.4;
   const r = Math.min(w, h) * 0.17;
 
   // contents drifting out into the water
   const out = ease(span(p, 0.3, 0.66));
   if (out > 0) {
+    // threads of the two liquids unwinding into the water, as dye does
     const rand = seeded(47);
-    for (let i = 0; i < 110; i++) {
-      const a = rand() * TAU;
-      const far = (0.3 + rand() * 2.4) * r * out;
-      const px = x + Math.cos(a) * far * 1.15 + Math.sin(p * 18 + i) * 3;
-      const py = Math.max(y + Math.sin(a) * far * 0.85, level + 6);
-      ctx.fillStyle = ['rgba(251,231,174,', 'rgba(216,120,136,', 'rgba(255,255,255,'][i % 3] + (0.75 - out * 0.25) + ')';
-      ctx.beginPath();
-      ctx.arc(px, py, 1.4 + rand() * 4, 0, TAU);
-      ctx.fill();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 34; i++) {
+      const a = rand() * TAU, curl = (rand() - 0.5) * 2.2;
+      const far = (0.6 + rand() * 2.2) * r * out;
+      const at = (t: number): [number, number] => {
+        const turn = a + curl * t + Math.sin(p * 9 + i) * 0.12;
+        return [x + Math.cos(turn) * far * t * 1.2, Math.max(y + Math.sin(turn) * far * t * 0.85 + t * t * r * 0.5, level + 8)];
+      };
+      const tone = i % 2 ? '251,231,174' : '226,128,146';
+      for (let k = 1; k <= 7; k++) {
+        const [px, py] = at(k / 7);
+        const puff = r * (0.12 + k * 0.05) * (0.4 + out);
+        const g = ctx.createRadialGradient(px, py, 0, px, py, puff);
+        g.addColorStop(0, `rgba(${tone},${0.17 * (1 - k / 9) * (1 - out * 0.3)})`);
+        g.addColorStop(1, `rgba(${tone},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(px - puff, py - puff, puff * 2, puff * 2);
+      }
     }
+
     const cloud = ctx.createRadialGradient(x, y, 0, x, y, r * 3.2 * out + 1);
     cloud.addColorStop(0, `rgba(232,196,150,${0.4 * out})`);
     cloud.addColorStop(1, 'rgba(232,196,150,0)');
@@ -613,15 +608,24 @@ function pod(ctx: Ctx, w: number, h: number, p: number, liquid?: [string, string
     ctx.restore();
   }
 
+  // water thrown up as the pod goes in
+  const hit = span(p, 0.13, 0.27);
+  if (hit > 0 && hit < 1) {
+    for (let i = 0; i < 14; i++) {
+      const side = (i / 13) * 2 - 1;
+      drop(ctx, v, { x: x + side * r * (0.6 + hit * 2.2), y: level - Math.sin(hit * Math.PI) * r * (1.5 - Math.abs(side) * 0.6) - (i % 3) * 4, r: r * (0.05 + (i % 4) * 0.025), seed: i, squash: 1.2, angle: side * 0.6, alpha: cover * (1 - hit) });
+    }
+  }
+
   ctx.translate(x, y);
-  ctx.rotate((1 - drop) * -0.5 + Math.sin(p * 9) * 0.05);
+  ctx.rotate((1 - fall) * -0.5 + Math.sin(p * 9) * 0.05);
   podShape(ctx, r * (1 - melt * 0.35), cover * (1 - melt), cover * (1 - ease(span(p, 0.34, 0.56))), liquid);
   ctx.restore();
 
   for (let i = 0; i < 18; i++) {
     const t = (span(p, 0.2, 0.66) * 1.6 + i * 0.137) % 1;
     if (p < 0.2) break;
-    bubble(ctx, x + Math.sin(i * 2.4) * r * 1.6, y - t * (y - level), 2 + (i % 4) * 1.6, cover * Math.sin(t * Math.PI));
+    bubble(ctx, x + Math.sin(i * 2.4) * r * 1.6, y - t * (y - level), 2.5 + (i % 4) * 2, cover * Math.sin(t * Math.PI));
   }
 }
 
@@ -727,7 +731,7 @@ function fragrance(ctx: Ctx, w: number, h: number, demo: Demo, img: HTMLImageEle
           const a = i * 1.05 + p * 14 * (ring % 2 ? -1 : 1);
           const cos = Math.cos(-0.16), sin = Math.sin(-0.16);
           const [ex, ey] = [Math.cos(a) * rx, Math.sin(a) * ry];
-          bubble(ctx, w / 2 + ex * cos - ey * sin, y + ex * sin + ey * cos, (1 + (i % 3) * 0.5) * s, scent);
+          glint(ctx, w / 2 + ex * cos - ey * sin, y + ex * sin + ey * cos, (1 + (i % 3) * 0.5) * s, scent);
         }
       }
     }
@@ -749,7 +753,7 @@ function fragrance(ctx: Ctx, w: number, h: number, demo: Demo, img: HTMLImageEle
         ctx.stroke();
         for (let i = 1; i <= 7; i++) {
           const [x, y] = at((grow * i) / 7.5);
-          bubble(ctx, x + Math.sin(i * 3 + r) * 3 * s, y + Math.cos(i * 2) * 3 * s, (0.8 + (i % 3) * 0.6) * s, grow);
+          glint(ctx, x + Math.sin(i * 3 + r) * 3 * s, y + Math.cos(i * 2) * 3 * s, (0.8 + (i % 3) * 0.6) * s, grow);
         }
       });
     }
@@ -768,19 +772,20 @@ function fragrance(ctx: Ctx, w: number, h: number, demo: Demo, img: HTMLImageEle
 
 export function paint(ctx: Ctx, w: number, h: number, demo: Demo, blobs: Blob[], p: number, img?: HTMLImageElement) {
   ctx.clearRect(0, 0, w, h);
+  const v = view(w, h, img);
   if (demo.fragrance && img) {
     fragrance(ctx, w, h, demo, img, p);
   } else if (demo.pod) {
-    // the photo appears after the pod has dissolved, and the last part shows it in use
-    if (p > 0.66) scene(ctx, w, h, demo, blobs, clamp((p - 0.66) / 0.34));
-    pod(ctx, w, h, p, demo.liquid);
+    // the photo appears once the pod has dissolved, and the last part shows the solution in use
+    if (p > 0.55) scene(ctx, v, demo, blobs, clamp(0.2 + ((p - 0.55) / 0.45) * 0.8));
+    pod(ctx, v, p * 1.2, demo.liquid);
   } else {
-    scene(ctx, w, h, demo, blobs, p);
+    scene(ctx, v, demo, blobs, p);
   }
 }
 
 /** which caption goes with p */
 export const stageAt = (demo: Demo, p: number) => {
-  const cuts = demo.pod ? [0.12, 0.28, 0.5, 0.68] : [0.14, 0.38, 0.62, 0.9];
+  const cuts = demo.pod ? [0.08, 0.2, 0.38, 0.57, 0.9] : demo.stages.length === 6 ? [0.1, 0.24, 0.42, 0.62, 0.88] : [0.14, 0.38, 0.62, 0.9];
   return cuts.filter((c) => p >= c).length;
 };

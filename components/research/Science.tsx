@@ -3,6 +3,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CSSProperties, useEffect, useRef, useState } from 'react';
+import Film, { Stills } from './Film';
 
 // the wording of the middle stages follows the presentation's infographic;
 // the first and last show the surface before the formulation arrives and at rinsing
@@ -71,10 +72,12 @@ function Scene({ step }: { step: number }) {
 
 const Legend = () => (
   <ul className="sci-legend">
-    <li><i className="k-surf" />Surfactants</li>
-    <li><i className="k-bio" />Biosurfactants</li>
-    <li><i className="k-enz" />Enzymes (act only on a matching residue)</li>
-    <li><i className="k-res" />Residue</li>
+    <li><i className="k-surf" />Surfactant</li>
+    <li><i className="k-rham" />Rhamnolipid type</li>
+    <li><i className="k-lipo" />Lipopeptide type</li>
+    <li><i className="k-enz" />Enzymes, each with its own residue</li>
+    <li><i className="k-res" />Oil and residues</li>
+    <li className="note">Illustration, not to scale</li>
   </ul>
 );
 
@@ -82,6 +85,9 @@ export default function Science() {
   const track = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(false);
   const [step, setStep] = useState(1);
+  const progress = useRef(0);
+  // the drawings take over only if the browser cannot run the 3D scene
+  const [flat, setFlat] = useState(false);
 
   useEffect(() => {
     const query = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 440px)');
@@ -94,7 +100,10 @@ export default function Science() {
   useEffect(() => {
     if (!pinned) return;
     gsap.registerPlugin(ScrollTrigger);
-    const show = (self: ScrollTrigger) => setStep(1 + Math.floor(Math.min(self.progress, 0.999) * LAST));
+    const show = (self: ScrollTrigger) => {
+      progress.current = self.progress * LAST;
+      setStep(1 + Math.floor(Math.min(self.progress, 0.999) * LAST));
+    };
     const trigger = ScrollTrigger.create({ trigger: track.current!, start: 'top 81px', end: 'bottom bottom', onUpdate: show, onRefresh: show });
     show(trigger);
     return () => trigger.kill();
@@ -127,16 +136,17 @@ export default function Science() {
                 </div>
                 <div className="sci-dots" aria-hidden="true">{STEPS.map((s, i) => <i key={s[0]} className={i < step ? 'on' : ''} />)}</div>
               </div>
-              <div><Scene step={step} /><Legend /></div>
+              <div>
+                {flat ? <Scene step={step} /> : <Film progress={progress} label={`Stage ${step}: ${STEPS[step - 1][2]}`} onFail={() => setFlat(true)} />}
+                <Legend />
+              </div>
             </div>
           </div>
         </div>
       ) : (
         <div className="wrap band">
           <div className="band-head prose">{head}</div>
-          <ol className="cards cards-3">
-            {STEPS.map((s, i) => <li key={s[0]} className="card pad"><Scene step={i + 1} />{text(i)}</li>)}
-          </ol>
+          <Stills labels={STEPS.map((s) => s[2])} drawing={(i) => <Scene step={i + 1} />} text={text} />
           <Legend />
         </div>
       )}

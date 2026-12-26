@@ -4,57 +4,72 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { useEffect } from 'react';
+import './motion.css';
+
+// pinned and scroll-scrubbed pieces choreograph themselves
+const OWN = '.sci-track, .story, .stage, .chart, .compare, .rail-view, .micelle-art, .switcher, .pd-crumbs';
+// boxes that arrive as one piece
+const UNITS = '.card, .levels li, .rd-stats li, .tech-card';
+const TEXT = `p, li, .uses > div, figcaption, .btn, ${UNITS}`;
+const PICTURES = '.photo, .tech-photo, .tech-round, .intro-x-photo, .rhero-photo, .collection figure, .side-photo, .rd-approach figure, .row > .stage';
 
 /**
- * The reusable scroll animations of the R&D and Products pages, switched on by data attributes.
- * The pages are served in their final state; this only animates towards it, so without script or
- * with reduced motion everything is simply there.
- *   data-split="chars|words|lines"  headline and paragraph reveals
- *   data-clip="up|left|right"       picture wipes open while it settles from a larger size
- *   data-zoom                       picture grows slowly with the scroll
- *   data-drift="12"                 element moves against the scroll (percent of itself)
- *   data-rise                       children arrive one after another
- *   data-grow                       chart bars grow from the left
- *   data-expand                     frame opens from an inset card to full width
+ * The scroll animations of the R&D and Products pages. They apply to the page's own markup, so a
+ * new section is animated without tagging it. The pages are served in their final state and this
+ * only animates towards it: without script, or with reduced motion, everything is simply there.
+ *   headings        line by line, sliding up
+ *   text and cards  fade up, 100ms apart
+ *   pictures        slide in from the side they sit on, then zoom slowly with the scroll
+ *   .draws          each point arrives in turn and its line draws in
+ * Extras by attribute: data-zoom, data-drift="6", data-grow, data-expand.
  */
 export default function Cinema() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, SplitText);
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const all = (selector: string) => gsap.utils.toArray<HTMLElement>(selector);
+      const main = document.querySelector('main')!;
+      const all = (selector: string) => gsap.utils.toArray<HTMLElement>(selector, main);
+      // 20% into the screen; what is on screen when the page opens does not wait for a scroll
+      const opening = (el: Element) => el.getBoundingClientRect().top + scrollY < innerHeight;
+      const startOf = (el: Element) => (opening(el) ? 'top bottom' : 'top 80%');
       // plays on first sight and stays. Not `once`: a trigger that kills itself while being created
       // (already scrolled past, as after a page change) breaks ScrollTrigger's refresh
-      const once = (trigger: Element, start = 'top 86%') => ({ trigger, start, toggleActions: 'play none none none' });
+      const once = (trigger: Element) => ({ trigger, start: startOf(trigger), toggleActions: 'play none none none' });
       const through = (trigger: Element) => ({ trigger, start: 'top bottom', end: 'bottom top', scrub: true });
 
-      all('[data-split]').forEach((el) => {
-        const kind = el.dataset.split!;
-        const delay = Number(el.dataset.delay) || 0;
+      all('h1, h2, h3').filter((el) => !el.closest(`${OWN}, ${UNITS}, .draws`)).forEach((el) => {
         SplitText.create(el, {
-          type: kind === 'chars' ? 'words,chars' : kind,
-          mask: kind === 'chars' ? 'words' : (kind as 'words' | 'lines'),
+          type: 'lines',
+          mask: 'lines',
           autoSplit: true,
-          onSplit: (split) => {
-            const parts = kind === 'chars' ? split.chars : kind === 'words' ? split.words : split.lines;
-            return gsap.from(parts, {
-              yPercent: 112,
-              duration: kind === 'chars' ? 0.7 : 0.85,
-              stagger: kind === 'chars' ? 0.016 : kind === 'words' ? 0.05 : 0.09,
-              delay,
-              ease: 'power3.out',
-              scrollTrigger: once(el),
-            });
-          },
+          onSplit: (split) => gsap.from(split.lines, { yPercent: 105, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', scrollTrigger: once(el) }),
         });
       });
 
-      all('[data-clip]').forEach((el) => {
-        const from = { up: 'inset(100% 0 0 0)', left: 'inset(0 100% 0 0)', right: 'inset(0 0 0 100%)' }[el.dataset.clip!] ?? 'inset(100% 0 0 0)';
-        const timeline = gsap.timeline({ scrollTrigger: once(el, 'top 82%') });
-        timeline.fromTo(el, { clipPath: from }, { clipPath: 'inset(0% 0 0 0%)', duration: 1.15, ease: 'power3.inOut', clearProps: 'clipPath' });
-        const img = el.querySelector('img');
-        if (img) timeline.from(img, { scale: 1.3, duration: 1.6, ease: 'power2.out' }, 0);
+      const text = all(TEXT).filter((el) => !el.closest(`${OWN}, .draws`) && !el.parentElement!.closest(TEXT));
+      gsap.set(text, { opacity: 0, y: 28 });
+      const rise = (els: Element[]) => gsap.to(els, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power2.out', overwrite: true, clearProps: 'opacity,transform' });
+      ScrollTrigger.batch(text.filter((el) => !opening(el)), { start: 'top 80%', onEnter: rise });
+      rise(text.filter(opening));
+
+      all(PICTURES).forEach((el) => {
+        const box = el.getBoundingClientRect();
+        const centre = (box.left + box.width / 2) / innerWidth;
+        const far = innerWidth < 700 ? 40 : 90;
+        const x = centre < 0.45 ? -far : centre > 0.55 ? far : 0;
+        gsap.from(el, { x, y: x ? 0 : 40, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'opacity,transform', scrollTrigger: once(el) });
+        const img = el.matches('.stage, .collection figure') ? null : el.querySelector(':scope > img');
+        if (img && !img.hasAttribute('data-zoom')) gsap.fromTo(img, { scale: 1 }, { scale: 1.12, ease: 'none', scrollTrigger: through(el) });
+      });
+
+      all('.draws').forEach((list) => {
+        all('.draws > li').filter((li) => li.parentElement === list).forEach((li, i) => {
+          const timeline = gsap.timeline({ scrollTrigger: once(li), delay: opening(li) ? i * 0.1 : 0 });
+          timeline.from(li, { opacity: 0, y: 28, duration: 0.6, ease: 'power2.out' })
+            .from(li.querySelector('svg path'), { strokeDashoffset: 1, duration: 0.6 }, 0.2)
+            .from(li.querySelector('i'), { scaleX: 0, duration: 0.8, ease: 'power2.inOut' }, 0.15);
+        });
       });
 
       all('[data-zoom]').forEach((el) => gsap.fromTo(el, { scale: 1 }, { scale: 1.16, ease: 'none', scrollTrigger: through(el.parentElement!) }));
@@ -62,8 +77,7 @@ export default function Cinema() {
         const d = Number(el.dataset.drift) || 8;
         gsap.fromTo(el, { yPercent: -d }, { yPercent: d, ease: 'none', scrollTrigger: through(el.parentElement!) });
       });
-      all('[data-rise]').forEach((el) => gsap.from(el.children, { y: 44, autoAlpha: 0, duration: 0.7, stagger: 0.09, ease: 'power2.out', clearProps: 'all', scrollTrigger: once(el) }));
-      all('[data-grow]').forEach((el) => gsap.from(el.querySelectorAll('i'), { scaleX: 0, transformOrigin: 'left', duration: 1, stagger: 0.05, ease: 'power2.out', scrollTrigger: once(el, 'top 75%') }));
+      all('[data-grow]').forEach((el) => gsap.from(el.querySelectorAll('i'), { scaleX: 0, transformOrigin: 'left', duration: 1, stagger: 0.05, ease: 'power2.out', scrollTrigger: once(el) }));
       all('[data-expand]').forEach((el) => gsap.fromTo(el, { clipPath: 'inset(14% 12% 14% 12% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 15%', scrub: true } }));
     });
 

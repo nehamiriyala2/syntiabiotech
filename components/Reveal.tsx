@@ -113,6 +113,7 @@ export default function Reveal() {
     });
     // Pinned picture stacks run their own transitions, so they are left alone.
     const targets = [...document.querySelectorAll<HTMLElement>('[data-reveal], main h2, main img')]
+      .filter((el) => !el.closest('main.rd, main.shop')) // those two pages are animated by motion/Cinema
       .filter((el) => el.hasAttribute('data-reveal') || !el.closest('[data-gsap], .ab-stage, .ab-frame, .ab-rail, .hm-deck, [data-reveal]'));
 
     // About replays its reveals in both scroll directions, including after a refresh part-way down.

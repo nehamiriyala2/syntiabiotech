@@ -97,3 +97,136 @@ From Pexels, free to use under the Pexels license (https://www.pexels.com/licens
 | about/wastewater | Ivan Bandura | https://images.unsplash.com/photo-1533077162801-86490c593afb |
 | about/bioconversion | Juan Aguirre | https://images.unsplash.com/photo-1708014750399-c0b86e16aea5 |
 | about/probiotics | Waldemar Brandt | https://images.unsplash.com/photo-1530037335614-e68828dcf258 |
+
+## Product films (public/video)
+
+Real stock footage, cut and resized by `scripts/films.py` from `content/films.json`. Illustrative: not Synthia Biotech products, staff or results.
+Mixkit clips: Mixkit Stock Video Free License (https://mixkit.co/license/). Pexels clips: Pexels license (https://www.pexels.com/license/).
+
+| Clip | Used in | Source |
+|---|---|---|
+| Mixkit 15492 | vegiwash | https://assets.mixkit.co/videos/15492/ |
+| Mixkit 15510 | vegiwash | https://assets.mixkit.co/videos/15510/ |
+| Mixkit 17564 | vegiwash | https://assets.mixkit.co/videos/17564/ |
+| Mixkit 17734 | fruitwash | https://assets.mixkit.co/videos/17734/ |
+| Mixkit 20236 | bowlguard | https://assets.mixkit.co/videos/20236/ |
+| Mixkit 20241 | thepods | https://assets.mixkit.co/videos/20241/ |
+| Mixkit 20685 | biobliss | https://assets.mixkit.co/videos/20685/ |
+| Mixkit 20766 | elite-1 | https://assets.mixkit.co/videos/20766/ |
+| Mixkit 21768 | purehands | https://assets.mixkit.co/videos/21768/ |
+| Mixkit 21981 | glasscleaner | https://assets.mixkit.co/videos/21981/ |
+| Mixkit 22043 | purehands | https://assets.mixkit.co/videos/22043/ |
+| Mixkit 23858 | facepure | https://assets.mixkit.co/videos/23858/ |
+| Mixkit 24111 | fruitwash | https://assets.mixkit.co/videos/24111/ |
+| Mixkit 25382 | fabwash | https://assets.mixkit.co/videos/25382/ |
+| Mixkit 29385 | dishpure | https://assets.mixkit.co/videos/29385/ |
+| Mixkit 33096 | purehands | https://assets.mixkit.co/videos/33096/ |
+| Mixkit 33201 | facepure | https://assets.mixkit.co/videos/33201/ |
+| Mixkit 42914 | biobliss | https://assets.mixkit.co/videos/42914/ |
+| Mixkit 46626 | dishpure | https://assets.mixkit.co/videos/46626/ |
+| Mixkit 47111 | thepods | https://assets.mixkit.co/videos/47111/ |
+| Mixkit 48846 | thepods | https://assets.mixkit.co/videos/48846/ |
+| Mixkit 50408 | facepure | https://assets.mixkit.co/videos/50408/ |
+| Mixkit 50755 | biobliss | https://assets.mixkit.co/videos/50755/ |
+| Mixkit 51179 | facepure | https://assets.mixkit.co/videos/51179/ |
+| Mixkit 5319 | washguard | https://assets.mixkit.co/videos/5319/ |
+| Mixkit 5321 | purehands | https://assets.mixkit.co/videos/5321/ |
+| Pexels 12691866 | vegiwash | https://www.pexels.com/video/12691866/ |
+| Pexels 13662091 | floorpod | https://www.pexels.com/video/13662091/ |
+| Pexels 15432350 | thepods | https://www.pexels.com/video/15432350/ |
+| Pexels 29573175 | dermasoft | https://www.pexels.com/video/29573175/ |
+| Pexels 31715277 | exportguard | https://www.pexels.com/video/31715277/ |
+| Pexels 32610950 | exportguard | https://www.pexels.com/video/32610950/ |
+| Pexels 32625693 | exportguard | https://www.pexels.com/video/32625693/ |
+| Pexels 32953308 | exportguard | https://www.pexels.com/video/32953308/ |
+| Pexels 33233537 | elite-1 | https://www.pexels.com/video/33233537/ |
+| Pexels 36017453 | fabwash | https://www.pexels.com/video/36017453/ |
+| Pexels 3762991 | facepure | https://www.pexels.com/video/3762991/ |
+| Pexels 3801162 | floorzyme | https://www.pexels.com/video/3801162/ |
+| Pexels 38465228 | elite-3 | https://www.pexels.com/video/38465228/ |
+| Pexels 38502397 | elite-3 | https://www.pexels.com/video/38502397/ |
+| Pexels 38605345 | vegiwash | https://www.pexels.com/video/38605345/ |
+| Pexels 39123110 | fruitwash | https://www.pexels.com/video/39123110/ |
+| Pexels 3922878 | floorpod | https://www.pexels.com/video/3922878/ |
+| Pexels 3958684 | fruitwash | https://www.pexels.com/video/3958684/ |
+| Pexels 4068561 | fruitwash | https://www.pexels.com/video/4068561/ |
+| Pexels 4119968 | fabwash | https://www.pexels.com/video/4119968/ |
+| Pexels 41342284 | floorzyme | https://www.pexels.com/video/41342284/ |
+| Pexels 4154241 | elite-1 | https://www.pexels.com/video/4154241/ |
+| Pexels 4192670 | fabwash | https://www.pexels.com/video/4192670/ |
+| Pexels 4238551 | bowlguard | https://www.pexels.com/video/4238551/ |
+| Pexels 4238695 | bowlguard | https://www.pexels.com/video/4238695/ |
+| Pexels 4238705 | washguard | https://www.pexels.com/video/4238705/ |
+| Pexels 4238760 | mirrorshine | https://www.pexels.com/video/4238760/ |
+| Pexels 4440686 | glasscleaner | https://www.pexels.com/video/4440686/ |
+| Pexels 4909979 | dermasoft | https://www.pexels.com/video/4909979/ |
+| Pexels 5084552 | elite-3 | https://www.pexels.com/video/5084552/ |
+| Pexels 5592719 | thepods | https://www.pexels.com/video/5592719/ |
+| Pexels 5892550 | thepods | https://www.pexels.com/video/5892550/ |
+| Pexels 6004936 | fruitwash | https://www.pexels.com/video/6004936/ |
+| Pexels 6195180 | floorzyme | https://www.pexels.com/video/6195180/ |
+| Pexels 6195519 | floorpod | https://www.pexels.com/video/6195519/ |
+| Pexels 6195524 | floorzyme | https://www.pexels.com/video/6195524/ |
+| Pexels 6196266 | glasscleaner | https://www.pexels.com/video/6196266/ |
+| Pexels 6196267 | glasscleaner | https://www.pexels.com/video/6196267/ |
+| Pexels 6197556 | glasscleaner | https://www.pexels.com/video/6197556/ |
+| Pexels 6247912 | dishpure | https://www.pexels.com/video/6247912/ |
+| Pexels 6802240 | elite-3 | https://www.pexels.com/video/6802240/ |
+| Pexels 6812952 | dermasoft | https://www.pexels.com/video/6812952/ |
+| Pexels 6843727 | fabwash | https://www.pexels.com/video/6843727/ |
+| Pexels 7034150 | elite-1 | https://www.pexels.com/video/7034150/ |
+| Pexels 7117543 | biobliss | https://www.pexels.com/video/7117543/ |
+| Pexels 7204589 | vegiwash | https://www.pexels.com/video/7204589/ |
+| Pexels 7477424 | dishpure | https://www.pexels.com/video/7477424/ |
+| Pexels 7551110 | floorzyme | https://www.pexels.com/video/7551110/ |
+| Pexels 7640949 | floorzyme | https://www.pexels.com/video/7640949/ |
+| Pexels 7684959 | thepods | https://www.pexels.com/video/7684959/ |
+| Pexels 8141586 | dermasoft | https://www.pexels.com/video/8141586/ |
+| Pexels 8354418 | floorpod | https://www.pexels.com/video/8354418/ |
+| Pexels 8447664 | elite-1 | https://www.pexels.com/video/8447664/ |
+| Pexels 8447665 | elite-3 | https://www.pexels.com/video/8447665/ |
+| Pexels 8627110 | dishpure | https://www.pexels.com/video/8627110/ |
+| Pexels 8633309 | exportguard | https://www.pexels.com/video/8633309/ |
+| Pexels 8756630 | fabwash | https://www.pexels.com/video/8756630/ |
+| Pexels 8756640 | fabwash | https://www.pexels.com/video/8756640/ |
+| Pexels 9462882 | mirrorshine | https://www.pexels.com/video/9462882/ |
+| Pexels 9462884 | mirrorshine | https://www.pexels.com/video/9462884/ |
+| Pexels 9462885 | mirrorshine | https://www.pexels.com/video/9462885/ |
+| Pexels 9462889 | floorpod | https://www.pexels.com/video/9462889/ |
+| Pexels 9462904 | dishpure | https://www.pexels.com/video/9462904/ |
+| Pexels 9462938 | degaclean | https://www.pexels.com/video/9462938/ |
+| Pexels 9462943 | degaclean | https://www.pexels.com/video/9462943/ |
+| Pexels 9462944 | degaclean | https://www.pexels.com/video/9462944/ |
+| Pexels 9462946 | degaclean | https://www.pexels.com/video/9462946/ |
+| Pexels 9472825 | bowlguard | https://www.pexels.com/video/9472825/ |
+| Pexels 9472849 | washguard | https://www.pexels.com/video/9472849/ |
+| Pexels 9472852 | washguard | https://www.pexels.com/video/9472852/ |
+| Pexels 9697681 | dermasoft | https://www.pexels.com/video/9697681/ |
+
+## Product page and application photos (illustrative)
+
+From Wikimedia Commons, cropped to 4:3 and resized. They are not Synthia Biotech's products, staff or sites.
+
+| File | Author | Licence | Source |
+|---|---|---|---|
+| detail/degaclean | Unknown | Public domain | https://commons.wikimedia.org/wiki/File:Pfanne_(Edelstahl).jpg |
+| detail/dishpure | User:Quadell | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Hand_wash_dishes.jpeg |
+| detail/floorzyme | Junyu-K | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:202510_%E5%B7%B2%E8%A2%AB%E6%9F%93%E8%89%B2%E7%9A%84%E6%97%8B%E8%BD%89%E6%8B%96%E6%8A%8A%E6%8B%96%E5%B8%83%E7%9B%A4_01.jpg |
+| detail/floorpod | Ser Amantio di Nicolao | CC0 | https://commons.wikimedia.org/wiki/File:Mop_bucket_in_gas_station_bathroom.jpg |
+| detail/thepods | MichalPL | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Whirlpool_AWM_875_WH_drum.jpg |
+| detail/fabwash | User:Mattes | Public domain | https://commons.wikimedia.org/wiki/File:Zusammengelegte_Handt%C3%BCcher.jpg |
+| detail/washguard | andrechinn | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Dual-head_shower_-_Flickr_-_andrechinn.jpg |
+| detail/bowlguard | Wolfmann | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Valdres_videreg%C3%A5ende_skole_(secondary_school_Norway)_2025-04-09_Toalett_bad_funksjonshemmede_(toilet_bathroom_for_people_with_disabilities)_fliser_dosk%C3%A5l_armst%C3%B8tter_dob%C3%B8rste_papir_(wall_tiles_toilet_bowl_armrests_paper_towels)_D.jpg |
+| detail/glasscleaner | Andrés Nieto Porras from Palma de Mallorca, España | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Cleaning_windows.jpg |
+| detail/mirrorshine | Onsen | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Onsen-3-Mirrors.jpg |
+| detail/biobliss | Brocken Inaglory. The image was edited by user:Alvesgaspar | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Reflection_in_a_soap_bubble_edit.jpg |
+| detail/purehands | Davyimage | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Water_and_soap_one_of_the_used_in_Rwanda_in_prevention_of_spreading_og_covid-19.jpg |
+| detail/facepure | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Woman_washes_her_face_at_a_bathroom_sink.jpg |
+| detail/dermasoft | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Woman_applies_skin_cream_at_home_closeup.jpg |
+| detail/elite-1 | DDupard | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:A_Suma-perfume_by_Coty.1.jpg |
+| detail/elite-3 | Nexine7657 | CC0 | https://commons.wikimedia.org/wiki/File:Elegant_Perfume_Bottle_with_Lily_of_the_Valley_Flowers.jpg |
+| detail/vegiwash | Tracey Nicholls, CSIRO | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2709_Cleaning_Vegies_in_Running_Water.jpg |
+| detail/fruitwash | Personal Creations | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Washing_apples_with_water_in_a_sink_(15042552883).jpg |
+| detail/exportguard | domdomegg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Fruit_stalls_at_Ljubljana_Central_Market_03.JPG |
+| detail/rd-enzymes | Gageills | CC0 | https://commons.wikimedia.org/wiki/File:Risen_bread_dough.jpg |
+| detail/rd-wastewater | Roen Wainscoat | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Wastewater_Clarifiers.jpg |

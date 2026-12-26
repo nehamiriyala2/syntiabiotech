@@ -7,7 +7,7 @@ export default function Catalog() {
   return PRODUCT_CATEGORIES.map(([id, category]) => (
     <section key={id} id={id} className="pcat" aria-labelledby={`${id}-title`}>
       <div className="wrap pcat-head">
-        <h2 id={`${id}-title`} data-split="words">{category}</h2>
+        <h2 id={`${id}-title`}>{category}</h2>
       </div>
       {PRODUCTS.filter((p) => p.category === id).map((p) => <Row key={p.slug} p={p} flip={n++ % 2 === 1} />)}
     </section>

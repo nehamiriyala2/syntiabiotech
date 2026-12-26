@@ -1,0 +1,770 @@
+{
+ "thepods": [
+  {
+   "t": "Laundry day begins",
+   "n": "ThePods is a pre-measured laundry pod: one for a wash, nothing to pour.",
+   "clip": "mx48846",
+   "ss": 1,
+   "y": 0.5,
+   "shown": "Laundry being brought to the machine.",
+   "need": "A hand lifting a pod out of its pack"
+  },
+  {
+   "t": "Open the door, pod first",
+   "n": "The pod goes into the empty drum, before any clothes.",
+   "clip": "px5592719",
+   "ss": 8,
+   "y": 0.5,
+   "shown": "An open front-load washer and its drum.",
+   "need": "A hand placing a pod in the empty drum"
+  },
+  {
+   "t": "Load the clothes on top",
+   "n": "The laundry goes in over the pod.",
+   "clip": "mx47111",
+   "ss": 5,
+   "y": 0.5
+  },
+  {
+   "t": "Water fills the drum",
+   "n": "The cycle starts and water reaches the fabric.",
+   "clip": "mx20241",
+   "ss": 2,
+   "y": 0.5
+  },
+  {
+   "t": "The film dissolves",
+   "n": "The water-soluble layer opens and the detergent disperses into the water.",
+   "clip": "px7684959",
+   "ss": 3,
+   "y": 0.5,
+   "shown": "A liquid dispersing in water, not a pod.",
+   "need": "Macro shot of a pod film dissolving"
+  },
+  {
+   "t": "Washing",
+   "n": "The drum turns; clothes tumble through the solution and everyday stains are loosened.",
+   "clip": "px15432350",
+   "ss": 3,
+   "y": 0.5
+  },
+  {
+   "t": "Fresh laundry",
+   "n": "Take the washing out and follow the care label.",
+   "clip": "px5892550",
+   "ss": 2,
+   "y": 0.5
+  }
+ ],
+ "fabwash": [
+  {
+   "t": "Soiled fabric",
+   "n": "Particulate dirt, oily deposits and organic marks sit in the fibres.",
+   "clip": "px6843727",
+   "ss": 1,
+   "y": 0.62,
+   "shown": "Laundry being handled in a basin.",
+   "need": "Close-up of a visible stain on fabric"
+  },
+  {
+   "t": "Measure the detergent",
+   "n": "Pour the dose into the cap.",
+   "clip": "px4192670",
+   "ss": 2,
+   "y": 0.5
+  },
+  {
+   "t": "Add it to the machine",
+   "n": "The detergent goes into the dispenser drawer.",
+   "clip": "px36017453",
+   "ss": 1.5,
+   "y": 0.5
+  },
+  {
+   "t": "The fabric starts to move",
+   "n": "Water and detergent reach the load as the drum turns.",
+   "clip": "px4119968",
+   "ss": 1,
+   "y": 0.5,
+   "need": "Water entering this machine, close up"
+  },
+  {
+   "t": "Working through the fibres",
+   "n": "Surfactants and, where present, enzymes act on the soil.",
+   "clip": "px8756640",
+   "ss": 3,
+   "y": 0.5
+  },
+  {
+   "t": "Rinse and spin",
+   "n": "Loosened soil leaves with the water.",
+   "clip": "mx25382",
+   "ss": 1,
+   "y": 0.5
+  },
+  {
+   "t": "Washed fabric",
+   "n": "Follow the care label.",
+   "clip": "px8756630",
+   "ss": 12,
+   "y": 0.5
+  }
+ ],
+ "vegiwash": [
+  {
+   "t": "Fresh vegetables",
+   "n": "Soil particles and surface residues can stay on after a quick rinse.",
+   "clip": "px38605345",
+   "ss": 1,
+   "y": 0.55
+  },
+  {
+   "t": "Water over the leaves",
+   "n": "Start with clean running water.",
+   "clip": "px7204589",
+   "ss": 2,
+   "y": 0.5
+  },
+  {
+   "t": "Into the wash",
+   "n": "Vegetables sit in the diluted solution, which helps water reach the surface.",
+   "clip": "mx15492",
+   "ss": 0,
+   "y": 0.5,
+   "shown": "Greens in a bowl of water.",
+   "need": "VegiWash being measured into the water"
+  },
+  {
+   "t": "Surface dirt loosens",
+   "n": "Loosened soil slides away with the water.",
+   "clip": "mx17564",
+   "ss": 2,
+   "y": 0.5
+  },
+  {
+   "t": "Rinse thoroughly",
+   "n": "Always rinse with potable water before use.",
+   "clip": "mx15510",
+   "ss": 30,
+   "y": 0.5
+  },
+  {
+   "t": "Ready for the kitchen",
+   "n": "Washed produce, ready to prepare.",
+   "clip": "px12691866",
+   "ss": 6,
+   "y": 0.86
+  }
+ ],
+ "fruitwash": [
+  {
+   "t": "Fruit as it arrives",
+   "n": "Dust and wax-associated deposits collect during handling and transport.",
+   "clip": "mx24111",
+   "ss": 0,
+   "y": 0.5
+  },
+  {
+   "t": "Wetting the skin",
+   "n": "Surfactants help the solution spread over curved, waxy surfaces.",
+   "clip": "px39123110",
+   "ss": 1,
+   "y": 0.6,
+   "shown": "Apples being washed by hand.",
+   "need": "FruitWash being added to the water"
+  },
+  {
+   "t": "Gentle handling",
+   "n": "Move the fruit through the water so every side is reached.",
+   "clip": "px6004936",
+   "ss": 1,
+   "y": 0.5
+  },
+  {
+   "t": "Deposits loosen",
+   "n": "Running water carries loosened residue off the surface.",
+   "clip": "mx17734",
+   "ss": 3,
+   "y": 0.5
+  },
+  {
+   "t": "Final rinse",
+   "n": "Rinse thoroughly with potable water.",
+   "clip": "px3958684",
+   "ss": 3,
+   "y": 0.5
+  },
+  {
+   "t": "Washed fruit",
+   "n": "Ready to serve.",
+   "clip": "px4068561",
+   "ss": 3,
+   "y": 0.5
+  }
+ ],
+ "degaclean": [
+  {
+   "t": "A used cooktop",
+   "n": "Grease, oil films and food residues build up around the burners.",
+   "clip": "px9462943",
+   "ss": 1,
+   "y": 0.62,
+   "need": "Close-up of visible grease on a counter"
+  },
+  {
+   "t": "Spray",
+   "n": "Apply the cleaner to the soiled surface.",
+   "clip": "px9462938",
+   "ss": 0,
+   "y": 0.45,
+   "need": "Macro of spray droplets landing on grease"
+  },
+  {
+   "t": "Wipe",
+   "n": "After the contact time on the label, wipe with a cloth.",
+   "clip": "px9462938",
+   "ss": 5,
+   "y": 0.45
+  },
+  {
+   "t": "Inside and out",
+   "n": "The same routine for other compatible kitchen surfaces.",
+   "clip": "px9462944",
+   "ss": 2,
+   "y": 0.55
+  },
+  {
+   "t": "Rinse the sink",
+   "n": "Loosened residue is rinsed away.",
+   "clip": "px9462946",
+   "ss": 3,
+   "y": 0.55
+  }
+ ],
+ "dishpure": [
+  {
+   "t": "After the meal",
+   "n": "Grease, dried food and cooking residue.",
+   "clip": "px6247912",
+   "ss": 2,
+   "y": 0.62
+  },
+  {
+   "t": "Liquid onto the sponge",
+   "n": "A small amount on a wet sponge.",
+   "clip": "px9462904",
+   "ss": 3,
+   "y": 0.1
+  },
+  {
+   "t": "Foam forms",
+   "n": "Working the sponge makes foam that helps lift oily residue.",
+   "clip": "mx46626",
+   "ss": 3,
+   "y": 0.5
+  },
+  {
+   "t": "Washing utensils",
+   "n": "Go over pans, plates and cutlery by hand.",
+   "clip": "mx29385",
+   "ss": 14,
+   "y": 0.5
+  },
+  {
+   "t": "Running water",
+   "n": "Rinse away the foam and what it has lifted.",
+   "clip": "px8627110",
+   "ss": 4,
+   "y": 0.5
+  },
+  {
+   "t": "Dried and put away",
+   "n": "Rinse thoroughly, then dry.",
+   "clip": "px7477424",
+   "ss": 7,
+   "y": 0.3
+  }
+ ],
+ "floorzyme": [
+  {
+   "t": "Before mopping",
+   "n": "Spills and organic residue collect on floors in daily use.",
+   "clip": "px6195180",
+   "ss": 0,
+   "y": 0.62,
+   "need": "Close-up of a visibly dirty floor"
+  },
+  {
+   "t": "Dilute and load the mop",
+   "n": "Prepare the solution as the label says and wet the mop.",
+   "clip": "px41342284",
+   "ss": 4,
+   "y": 0.5
+  },
+  {
+   "t": "Apply and mop",
+   "n": "The solution is spread in overlapping passes.",
+   "clip": "px7551110",
+   "ss": 1,
+   "y": 0.5
+  },
+  {
+   "t": "Work across the floor",
+   "n": "Selected enzymes act on susceptible residues as you go.",
+   "clip": "px6195524",
+   "ss": 4,
+   "y": 0.5
+  },
+  {
+   "t": "Lift it away",
+   "n": "Loosened dirt leaves with the mop.",
+   "clip": "px3801162",
+   "ss": 1,
+   "y": 0.5
+  },
+  {
+   "t": "Floor after mopping",
+   "n": "For compatible washable floors.",
+   "clip": "px7640949",
+   "ss": 8,
+   "y": 0.5
+  }
+ ],
+ "floorpod": [
+  {
+   "t": "One pod into water",
+   "n": "Drop one pod into the specified quantity of water.",
+   "clip": "px3922878",
+   "ss": 0,
+   "y": 0.5,
+   "shown": "A tablet going into a glass of water.",
+   "need": "A FloorPod dropped into a bucket"
+  },
+  {
+   "t": "It opens and disperses",
+   "n": "The water-soluble layer dissolves and the ingredients spread.",
+   "clip": "px13662091",
+   "ss": 1,
+   "y": 0.5,
+   "shown": "A substance dispersing in water.",
+   "need": "FloorPod dissolving, close up"
+  },
+  {
+   "t": "Solution ready",
+   "n": "No measuring: the bucket is ready for the floor.",
+   "clip": "px6195519",
+   "ss": 5,
+   "y": 0.84
+  },
+  {
+   "t": "Mop the floor",
+   "n": "Spread the solution and work it with the mop.",
+   "clip": "px9462889",
+   "ss": 2,
+   "y": 0.68
+  },
+  {
+   "t": "After mopping",
+   "n": "For routine floor cleaning.",
+   "clip": "px8354418",
+   "ss": 1,
+   "y": 0.5
+  }
+ ],
+ "washguard": [
+  {
+   "t": "Spray the surface",
+   "n": "Soap residue, mineral marks and body oils build up around the basin.",
+   "clip": "mx5319",
+   "ss": 0,
+   "y": 0.5
+  },
+  {
+   "t": "Spread and leave",
+   "n": "Work it over the marks and allow the contact time on the label.",
+   "clip": "px9472852",
+   "ss": 2,
+   "y": 0.6
+  },
+  {
+   "t": "Wipe",
+   "n": "Loosened deposits come away on the cloth.",
+   "clip": "mx5319",
+   "ss": 9,
+   "y": 0.5
+  },
+  {
+   "t": "Rinse and squeegee",
+   "n": "Clear the surface of liquid.",
+   "clip": "px4238705",
+   "ss": 1,
+   "y": 0.5
+  },
+  {
+   "t": "Surface after cleaning",
+   "n": "For compatible washroom surfaces.",
+   "clip": "px9472849",
+   "ss": 6,
+   "y": 0.6
+  }
+ ],
+ "bowlguard": [
+  {
+   "t": "Start at the rim",
+   "n": "Stains and mineral deposits gather around and under the rim.",
+   "clip": "px4238551",
+   "ss": 2,
+   "y": 0.5,
+   "need": "Bottle neck applying liquid under the rim"
+  },
+  {
+   "t": "Contact time",
+   "n": "Leave the formulation on the soiled surface as the label says.",
+   "clip": "px9472825",
+   "ss": 2,
+   "y": 0.6
+  },
+  {
+   "t": "Brush",
+   "n": "Brushing disperses what has loosened.",
+   "clip": "px4238695",
+   "ss": 1,
+   "y": 0.5
+  },
+  {
+   "t": "Flush",
+   "n": "The flush carries it away.",
+   "clip": "mx20236",
+   "ss": 3,
+   "y": 0.5
+  },
+  {
+   "t": "The bowl after flushing",
+   "n": "Follow the label directions.",
+   "clip": "mx20236",
+   "ss": 24,
+   "y": 0.5
+  }
+ ],
+ "glasscleaner": [
+  {
+   "t": "Glass in daylight",
+   "n": "Fingerprints, dust and water marks show most against the light.",
+   "clip": "px6197556",
+   "ss": 1,
+   "y": 0.5,
+   "need": "Close-up of fingerprints on a pane"
+  },
+  {
+   "t": "Spray",
+   "n": "A light spray onto the glass or cloth.",
+   "clip": "px4440686",
+   "ss": 0,
+   "y": 0.45
+  },
+  {
+   "t": "Microfibre wipe",
+   "n": "Wipe while the film is still wet.",
+   "clip": "mx21981",
+   "ss": 6,
+   "y": 0.5
+  },
+  {
+   "t": "Even passes",
+   "n": "Overlap each stroke to the edge of the pane.",
+   "clip": "px6196266",
+   "ss": 3,
+   "y": 0.5
+  },
+  {
+   "t": "Check the view",
+   "n": "Designed for a streak-conscious finish.",
+   "clip": "px6196267",
+   "ss": 8,
+   "y": 0.5
+  }
+ ],
+ "mirrorshine": [
+  {
+   "t": "Spray the mirror",
+   "n": "A light application over smears and fingerprints.",
+   "clip": "px9462882",
+   "ss": 0,
+   "y": 0.42
+  },
+  {
+   "t": "The mist settles",
+   "n": "Fine droplets sit on the smooth surface.",
+   "clip": "px9462884",
+   "ss": 2,
+   "y": 0.42
+  },
+  {
+   "t": "Wipe through the film",
+   "n": "Marks loosen and come away.",
+   "clip": "px4238760",
+   "ss": 3,
+   "y": 0.5
+  },
+  {
+   "t": "Buff evenly",
+   "n": "Finish with a clean, dry microfibre cloth.",
+   "clip": "px9462885",
+   "ss": 0.5,
+   "y": 0.4
+  },
+  {
+   "t": "Clear reflection",
+   "n": "Formulated to minimise visible streaking.",
+   "clip": "px9462885",
+   "ss": 6.5,
+   "y": 0.5
+  }
+ ],
+ "exportguard": [
+  {
+   "t": "Produce arrives",
+   "n": "Surface residues come with cultivation, harvest and handling.",
+   "clip": "px8633309",
+   "ss": 2,
+   "y": 0.5
+  },
+  {
+   "t": "Diluted treatment sprayed",
+   "n": "Applied at the recommended dilution.",
+   "clip": "px32625693",
+   "ss": 1,
+   "y": 0.5
+  },
+  {
+   "t": "Turned on the line",
+   "n": "Movement exposes every side to the liquid.",
+   "clip": "px32953308",
+   "ss": 9,
+   "y": 0.65
+  },
+  {
+   "t": "Sorting",
+   "n": "Rinsing and grading follow the validated protocol.",
+   "clip": "px31715277",
+   "ss": 3,
+   "y": 0.6
+  },
+  {
+   "t": "Packed",
+   "n": "A treatment concept, used under validated conditions.",
+   "clip": "px32610950",
+   "ss": 2,
+   "y": 0.5
+  }
+ ],
+ "facepure": [
+  {
+   "t": "Dispense the cleanser",
+   "n": "Apply a small amount to damp skin.",
+   "clip": "mx51179",
+   "ss": 0,
+   "y": 0.5
+  },
+  {
+   "t": "Lather gently",
+   "n": "Surfactants lift impurities and excess oil.",
+   "clip": "px3762991",
+   "ss": 3,
+   "y": 0.5
+  },
+  {
+   "t": "Massage",
+   "n": "Small circles, avoiding the eyes.",
+   "clip": "mx50408",
+   "ss": 5,
+   "y": 0.5
+  },
+  {
+   "t": "Rinse with water",
+   "n": "Carry the lather away.",
+   "clip": "mx23858",
+   "ss": 4,
+   "y": 0.5
+  },
+  {
+   "t": "Refreshed feel",
+   "n": "Pat dry.",
+   "clip": "mx33201",
+   "ss": 8,
+   "y": 0.5
+  }
+ ],
+ "biobliss": [
+  {
+   "t": "A pump of body wash",
+   "n": "Into the palm or onto a sponge.",
+   "clip": "px7117543",
+   "ss": 3,
+   "y": 0.5
+  },
+  {
+   "t": "Water on",
+   "n": "Wet the skin first.",
+   "clip": "mx20685",
+   "ss": 2,
+   "y": 0.5
+  },
+  {
+   "t": "Lather",
+   "n": "The surfactant system disperses sweat and oil.",
+   "clip": "mx42914",
+   "ss": 3,
+   "y": 0.5,
+   "need": "Body wash lathering on skin"
+  },
+  {
+   "t": "Rinse",
+   "n": "Rinse thoroughly; moisturising ingredients support a soft feel.",
+   "clip": "mx50755",
+   "ss": 5,
+   "y": 0.5
+  }
+ ],
+ "purehands": [
+  {
+   "t": "Dispense",
+   "n": "One pump onto wet hands.",
+   "clip": "mx21768",
+   "ss": 4.5,
+   "y": 0.5
+  },
+  {
+   "t": "Lather",
+   "n": "Cover palms and backs.",
+   "clip": "mx33096",
+   "ss": 1,
+   "y": 0.5
+  },
+  {
+   "t": "Between the fingers",
+   "n": "Keep rubbing long enough to reach every surface.",
+   "clip": "mx5321",
+   "ss": 4,
+   "y": 0.5
+  },
+  {
+   "t": "Rinse",
+   "n": "Rinse with clean water and dry.",
+   "clip": "mx22043",
+   "ss": 7,
+   "y": 0.5
+  }
+ ],
+ "dermasoft": [
+  {
+   "t": "The cream",
+   "n": "An emollient-based moisturising cream.",
+   "clip": "px8141586",
+   "ss": 0,
+   "y": 0.5
+  },
+  {
+   "t": "Texture",
+   "n": "Take a little from the jar.",
+   "clip": "px6812952",
+   "ss": 2,
+   "y": 0.5
+  },
+  {
+   "t": "Apply",
+   "n": "Onto clean, dry skin.",
+   "clip": "px9697681",
+   "ss": 2,
+   "y": 0.5
+  },
+  {
+   "t": "Spread",
+   "n": "Smooth it on until it forms an even layer.",
+   "clip": "px4909979",
+   "ss": 2,
+   "y": 0.5
+  },
+  {
+   "t": "Massage in",
+   "n": "Emollients help reduce moisture loss.",
+   "clip": "px29573175",
+   "ss": 2,
+   "y": 0.5
+  }
+ ],
+ "elite-1": [
+  {
+   "t": "The bottle",
+   "n": "Eau de parfum, composed in layers.",
+   "clip": "px8447664",
+   "ss": 0,
+   "y": 0.5
+  },
+  {
+   "t": "The atomiser",
+   "n": "A fine-spray head.",
+   "clip": "px7034150",
+   "ss": 0,
+   "y": 0.5
+  },
+  {
+   "t": "The mist",
+   "n": "Spray from a short distance.",
+   "clip": "px33233537",
+   "ss": 2,
+   "y": 0.5
+  },
+  {
+   "t": "Pulse points",
+   "n": "Apply to wrists and neck.",
+   "clip": "px4154241",
+   "ss": 1,
+   "y": 0.5
+  },
+  {
+   "t": "The signature",
+   "n": "Notes unfold as they evaporate at different rates.",
+   "clip": "mx20766",
+   "ss": 1,
+   "y": 0.5
+  }
+ ],
+ "elite-3": [
+  {
+   "t": "The flacon",
+   "n": "A second signature, with its own character.",
+   "clip": "px38465228",
+   "ss": 1,
+   "y": 0.75
+  },
+  {
+   "t": "Detail",
+   "n": "Light on glass and cap.",
+   "clip": "px38502397",
+   "ss": 4,
+   "y": 0.72
+  },
+  {
+   "t": "In the hand",
+   "n": "Compact and easy to carry.",
+   "clip": "px6802240",
+   "ss": 3,
+   "y": 0.5
+  },
+  {
+   "t": "To the wrist",
+   "n": "A short spray onto the pulse point.",
+   "clip": "px8447665",
+   "ss": 3,
+   "y": 0.42
+  },
+  {
+   "t": "Into the air",
+   "n": "Lighter notes lift first.",
+   "clip": "px5084552",
+   "ss": 2,
+   "y": 0.5
+  }
+ ]
+}

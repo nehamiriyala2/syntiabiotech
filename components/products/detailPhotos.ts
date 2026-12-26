@@ -1,0 +1,22 @@
+// alt text for the illustrative photo on each product page (public/images/detail); credits in CREDITS.md
+export const DETAIL_ALT: Record<string, string> = {
+  'degaclean': "A clean steel frying pan on a kitchen counter",
+  'dishpure': "Hands washing up at a kitchen sink",
+  'floorzyme': "A round mop head resting on floor tiles",
+  'floorpod': "A blue mop bucket with a wringer on a tiled floor",
+  'thepods': "The steel drum of a washing machine",
+  'fabwash': "A stack of folded towels in bright colours",
+  'washguard': "A shower against blue wall tiles",
+  'bowlguard': "A clean toilet in a tiled washroom",
+  'glasscleaner': "A squeegee drawn down a wet window",
+  'mirrorshine': "A row of oval mirrors above washbasins",
+  'biobliss': "A soap bubble against dark leaves",
+  'purehands': "Soapy hands being rinsed under a tap",
+  'facepure': "A person splashing water on their face at a basin",
+  'dermasoft': "A person holding an open jar of cream",
+  'elite-1': "A round amber perfume bottle beside a lacquered box",
+  'elite-3': "A small perfume bottle among white blossoms",
+  'vegiwash': "Carrots being washed in a kitchen sink",
+  'fruitwash': "Green apples under a running tap",
+  'exportguard': "Crates of berries packed for market",
+};

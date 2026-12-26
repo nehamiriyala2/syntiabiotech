@@ -56,7 +56,8 @@ export default function Stage({ slug, image, alt, story }: { slug: string; image
       draw();
     };
     const size = () => {
-      const dpr = Math.min(devicePixelRatio, 2);
+      // water is soft-edged: beyond 1.5 the extra pixels cost speed and show nothing
+      const dpr = Math.min(devicePixelRatio, 1.5);
       c.width = c.clientWidth * dpr;
       c.height = c.clientHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -72,8 +73,10 @@ export default function Stage({ slug, image, alt, story }: { slug: string; image
       else { c.width = 0; c.height = 0; }
     }, { rootMargin: '300px 0px' });
     near.observe(el);
-    // fragrance draws the photo itself, so it has to be there
-    if (demo.fragrance) { img.loading = 'eager'; img.decode().then(draw).catch(() => {}); }
+    // the water bends the photo behind it and fragrance draws it outright: draw again once it is here
+    img.addEventListener('load', draw);
+    if (demo.fragrance) img.loading = 'eager';
+    if (img.complete) draw();
 
     const trigger = still ? null : ScrollTrigger.create({
       trigger: track,
@@ -83,7 +86,7 @@ export default function Stage({ slug, image, alt, story }: { slug: string; image
       onRefresh: (self) => { if (!held.current) render.current(self.progress); },
     });
     render.current(trigger ? trigger.progress : p);
-    return () => { trigger?.kill(); resize.disconnect(); near.disconnect(); };
+    return () => { img.removeEventListener('load', draw); trigger?.kill(); resize.disconnect(); near.disconnect(); };
   }, [demo, slug, story]);
 
   return (

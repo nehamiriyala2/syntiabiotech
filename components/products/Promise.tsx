@@ -16,7 +16,7 @@ export default function CleanerByNature() {
         <p>Effective cleaning solutions designed with people and the planet in mind.</p>
         <ul>
           {ITEMS.map(([name, d]) => (
-            <li key={name} data-reveal="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{name}</li>
+            <li key={name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{name}</li>
           ))}
         </ul>
       </div>
