@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PRODUCT_CATEGORIES } from '@/content/products';
 
-const LINKS: readonly (readonly [string, string])[] = [...PRODUCT_CATEGORIES, ['bacillus', 'Bacillus Solutions']];
+const LINKS: readonly (readonly [string, string])[] = PRODUCT_CATEGORIES;
 
 /** Stays under the header and marks the category on screen. */
 export default function Switcher() {

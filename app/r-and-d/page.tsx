@@ -7,10 +7,13 @@ import Cinema from '@/components/motion/Cinema';
 import Particles from '@/components/motion/Particles';
 import Numbers from '@/components/research/Numbers';
 import Science from '@/components/research/Science';
+import Micelle from '@/components/research/Micelle';
 import { Split } from '@/components/ui/blocks';
-import { STRAINS } from '@/content/site';
+import { ENZYME_INTRO, ENZYME_USES, WASTEWATER } from '@/content/applications';
+import { CATEGORIES, STRAINS } from '@/content/site';
 import '@/components/research/research.css';
 import '@/components/research/cinema.css';
+import '@/components/products/products.css';
 
 const title = 'R&D | Synthia Biotech';
 const description = 'Microbial biotechnology, enzyme technology and advanced formulation science at Synthia Biotech: stain studies, mechanisms and Bacillus research.';
@@ -20,9 +23,9 @@ export const metadata: Metadata = { title, description, openGraph: { title, desc
 const TECH = {
   microbial: {
     title: 'Microbial Technology',
-    lead: 'Biosurfactants and microbial-derived functional ingredients.',
-    text: 'We harness microbial-derived biosurfactants alongside plant-based surfactants, and study how they can contribute to surface activity and emulsification in cleaning and care formulations.',
-    notes: ['Microbial biosurfactants', 'Functional ingredients', 'Bacillus research'],
+    lead: 'Microorganisms as a source of functional ingredients.',
+    text: 'We study microorganisms and what they produce, from functional ingredients for formulations to the Bacillus strains set out in our Bacillus Biotechnology section.',
+    notes: ['Microbial strains', 'Functional ingredients', 'Bacillus research'],
     alt: 'Bacterial colonies on a culture plate',
   },
   enzyme: {
@@ -54,7 +57,6 @@ const Notes = ({ items }: { items: string[] }) => <ul className="tech-notes" dat
 const HIGHLIGHTS = [
   ['10+', 'Stain Types Tested', 'Evaluated against diverse everyday stains.'],
   ['Up to 95%', 'Cleaning Efficiency', 'Maximum measured stain-removal efficiency. It is not a guaranteed result for every stain or product.'],
-  ['4+', 'Enzyme Technologies', 'Protease, Lipase, Amylase and Cellulase explored.'],
   ['Multi Level', 'Performance Validation', 'Visual, microscopic and quantitative assessment.'],
 ];
 
@@ -83,9 +85,16 @@ const PHOTOS = [
   ['rd/strain-amylo', 'Seedlings coming up through dark soil'],
 ];
 
+const CATEGORY_ALT: Record<string, string> = {
+  probiotics: 'Chicks feeding on grass',
+  'bio-inputs': 'A hand lifting dark, rich soil',
+  aquaculture: 'Two shrimp under water',
+  enzymes: 'A gloved hand holding a laboratory beaker',
+};
+
 // one photo per mechanism, in the order of ADVANTAGES
 const MECH_PHOTOS = [
-  ['wetting', 'Water droplets resting on a colourful surface'],
+  ['wetting', 'Rings spreading over still water'],
   ['emulsify', 'Droplets of oil suspended in liquid'],
   ['enzymatic', 'A ball-and-stick model of a molecule'],
   ['dispersion', 'Foam and bubbles against a dark ground'],
@@ -96,15 +105,24 @@ const MECH_PHOTOS = [
 export default function Research() {
   return (
     <main className="page rd" data-gsap>
-      {/* 01 · cinematic opening */}
-      <section className="hero-x">
-        <div className="hero-x-bg"><img src="/images/rd/hero-dark.webp" alt="" width="1800" height="1200" fetchPriority="high" data-zoom /></div>
-        <Particles />
-        <div className="wrap hero-x-text">
-          <p className="rd-eyebrow">Research &amp; Development</p>
-          <h1 data-split="chars">Advancing Everyday Care Through Biotechnology</h1>
-          <p className="hero-x-sub" data-split="lines" data-delay="0.9">Microbial biotechnology, enzyme technology and advanced formulation science, for personal care, home care and hygiene.</p>
-          <a className="btn" href="#introduction">Discover the science</a>
+      {/* 01 · opening: words on one side, the laboratory on the other */}
+      <section className="rhero">
+        <div className="wrap rhero-grid">
+          <div>
+            <p className="rd-eyebrow">Research &amp; Development</p>
+            <h1 data-split="words">Engineering Biology. Advancing Everyday Care.</h1>
+            <p className="rhero-sub" data-split="lines" data-delay="0.7">Microbial biotechnology, enzyme technology and advanced formulation science, for personal care, home care and hygiene.</p>
+            <a className="btn" href="#introduction">Explore Research</a>
+          </div>
+          <div className="rhero-visual">
+            <div className="rhero-photo" data-clip="up"><img src="/images/rd/hero-research.webp" alt="A researcher holding a petri dish and a plant sample up to the light" width="1100" height="1375" fetchPriority="high" data-zoom /></div>
+            <Particles />
+            <ul data-rise>
+              <li>Microbes</li>
+              <li>Enzymes</li>
+              <li>Formulations</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -125,7 +143,7 @@ export default function Research() {
       <section className="tech tech-microbial">
         <div className="wrap tech-intro">
           <p className="rd-eyebrow">Our scientific expertise</p>
-          <h2 data-split="words">Four technologies behind every formulation</h2>
+          <h2 data-split="words">The science behind every formulation</h2>
         </div>
         <div className="wrap tech-row">
           <figure className="tech-photo" data-clip="left"><img src="/images/rd/microbial.webp" alt={TECH.microbial.alt} width="640" height="440" loading="lazy" /></figure>
@@ -148,6 +166,18 @@ export default function Research() {
             <h3 data-split="words">{TECH.enzyme.title}</h3>
             <p className="tech-lead" data-reveal="up">{TECH.enzyme.lead}</p>
             <p data-reveal="up">{TECH.enzyme.text}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="tech bio" id="biosurfactants">
+        <div className="wrap tech-row">
+          <Micelle />
+          <div className="tech-copy">
+            <h3 data-split="words">Biosurfactant Research</h3>
+            <p className="tech-lead" data-reveal="up">Surface-active compounds that microorganisms produce.</p>
+            <p data-reveal="up">We harness microbial-derived biosurfactants alongside plant-based surfactants, and study how they can contribute to surface activity and emulsification in cleaning and care formulations.</p>
+            <Notes items={['Microbial biosurfactants', 'Plant-based surfactants', 'Surface activity', 'Emulsification']} />
           </div>
         </div>
       </section>
@@ -214,12 +244,28 @@ export default function Research() {
           <ul className="cards cards-4 rd-stats" data-rise>
             {HIGHLIGHTS.map(([n, t, d]) => <li key={t} className="card pad"><strong>{n}</strong><h3>{t}</h3><p>{d}</p></li>)}
           </ul>
+        </div>
+      </section>
+
+      {/* testing and validation */}
+      <section className="band" id="validation">
+        <div className="wrap">
+          <div className="band-head prose">
+            <p className="rd-eyebrow">How we check our work</p>
+            <h2 data-split="words">Scientific Testing &amp; Validation</h2>
+            <p data-reveal="up">From ingredient selection to product evaluation, our R&amp;D process combines formulation development with systematic testing under defined application conditions.</p>
+          </div>
+          <ol className="levels" data-rise>
+            <li><span>01</span><h3>Visual assessment</h3><p>Fabric and surfaces compared before and after washing.</p></li>
+            <li><span>02</span><h3>Microscopic assessment</h3><p>Comparative observation of fabric samples at high magnification.</p></li>
+            <li><span>03</span><h3>Quantitative assessment</h3><p>Stain-removal efficiency measured in multi-stain detergency studies.</p></li>
+          </ol>
           <div className="rd-approach">
             <div data-reveal="up">
               <h3>Our research approach</h3>
-              <p>From ingredient selection to product evaluation, our R&amp;D process combines formulation development with systematic testing. We examine surfactant interactions, wetting, emulsification, detergency and formulation stability to understand product behaviour under defined application conditions.</p>
               <ul className="ticks">
-                <li>Microbial biosurfactant and surfactant research</li>
+                <li>Surfactant interaction, wetting, emulsification and detergency studies</li>
+                <li>Formulation stability studies</li>
                 <li>Enzyme-assisted cleaning studies (Lipase, Protease, Amylase, Cellulase)</li>
                 <li>Multi-stain detergency assessment</li>
                 <li>Microscopic comparison of fabric samples</li>
@@ -256,21 +302,72 @@ export default function Research() {
         </Rail>
       </section>
 
-      <section className="band mist rd-strains-head">
-        <div className="wrap band-head prose">
-          <h2>Our Bacillus research</h2>
-          <p>With a focus on microbial technologies, fermentation sciences and functional ingredient development, we work to create safe, effective and sustainable products for real-world impact.</p>
-          <p>By integrating modern biotechnology with practical applications, we develop novel feed additives, eco-friendly agricultural inputs and industrial biotechnologies, with testing protocols for quality and performance.</p>
+      {/* Bacillus Biotechnology: its own section, apart from the product catalogue */}
+      <div id="bacillus" className="bac">
+        <div className="bac-head">
+          <div className="wrap">
+            <p className="rd-eyebrow">A separate field of work</p>
+            <h2 data-split="words">Bacillus Biotechnology</h2>
+            <p data-reveal="up">With a focus on microbial technologies, fermentation sciences and functional ingredient development, we work to create safe, effective and sustainable products for real-world impact.</p>
+            <p data-reveal="up">By integrating modern biotechnology with practical applications, we develop novel feed additives, eco-friendly agricultural inputs and industrial biotechnologies, with testing protocols for quality and performance.</p>
+            <nav aria-label="Bacillus Biotechnology">
+              <ul>
+                {[['strains', 'Strains'], ...CATEGORIES.map((c) => [c.id, c.name]), ['enzyme-applications', 'Enzyme applications'], ['wastewater', 'Wastewater treatment']].map(([id, name]) => <li key={id}><a href={`#${id}`}>{name}</a></li>)}
+              </ul>
+            </nav>
+          </div>
         </div>
-      </section>
-      {STRAINS.map((s, i) => (
-        <Split key={s.name} image={PHOTOS[i][0]} alt={PHOTOS[i][1]} flip={i % 2 === 1} mist={i % 2 === 1}>
-          <h2><i>{s.name}</i></h2>
-          <p>{s.text}</p>
-          <h3 className="mt-8">Current research focus</h3>
-          <ul className="ticks">{s.focus.map((f) => <li key={f}>{f}</li>)}</ul>
-        </Split>
-      ))}
+
+        <div id="strains">
+          {STRAINS.map((s, i) => (
+            <Split key={s.name} image={PHOTOS[i][0]} alt={PHOTOS[i][1]} flip={i % 2 === 1} mist={i % 2 === 1}>
+              <h3><i>{s.name}</i></h3>
+              <p>{s.text}</p>
+              <h4>Current research focus</h4>
+              <ul className="ticks">{s.focus.map((f) => <li key={f}>{f}</li>)}</ul>
+            </Split>
+          ))}
+        </div>
+
+        <div className="wrap bac-sub">
+          <h2>Bacillus-based solutions</h2>
+          <p>High-performance microbial solutions developed to address critical challenges in multiple industries.</p>
+        </div>
+        {CATEGORIES.map((c, i) => (
+          <Split key={c.id} id={c.id} image={`cat-${c.id}`} alt={CATEGORY_ALT[c.id]} flip={i % 2 === 1} mist={i % 2 === 1}>
+            <h3>{c.name}</h3>
+            <p>{c.text}</p>
+            <dl className="uses">
+              {c.uses.map((u) => <div key={u.title}><dt>{u.title}</dt><dd>{u.text}</dd></div>)}
+            </dl>
+            <Link href={`/contact/?category=${c.id}`} className="btn">Enquire<span className="sr-only"> about {c.name}</span></Link>
+          </Split>
+        ))}
+
+        <section id="enzyme-applications" className="band">
+          <div className="wrap">
+            <div className="band-head prose">
+              <h2>Where Bacillus enzymes are used</h2>
+              {ENZYME_INTRO.map((p) => <p key={p}>{p}</p>)}
+            </div>
+            <div className="cards cards-4">
+              {ENZYME_USES.map(([t, d]) => <article key={t} className="card pad lift" data-reveal="up"><h3>{t}</h3><p>{d}</p></article>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="wastewater" className="band mist">
+          <div className="wrap">
+            <div className="band-head prose">
+              <h2>Bacillus in wastewater treatment</h2>
+              <p>Bacillus strains degrade organic waste, fats and oils, aiding efficient wastewater purification. They also help neutralize toxins and odors.</p>
+            </div>
+            <div className="cards cards-3">
+              {WASTEWATER.map(([t, d]) => <article key={t} className="card pad lift" data-reveal="up"><h3>{t}</h3><p>{d}</p></article>)}
+            </div>
+          </div>
+        </section>
+      </div>
 
       {/* 07 · on to the products */}
       <section className="handover">

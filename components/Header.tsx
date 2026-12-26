@@ -101,7 +101,7 @@ export default function Header({ menu }: { menu: MenuCategory[] }) {
             <p className="mega-title">Explore Products</p>
             <p>19 products in 7 categories, for kitchens, homes, laundry, personal care and fresh produce.</p>
             <Link href={PRODUCTS_HREF} className="btn-alt btn" onClick={closeAll}>View All Products</Link>
-            <Link href="/products/#bacillus" className="mega-extra" onClick={closeAll}>Bacillus solutions</Link>
+            <Link href="/r-and-d/#bacillus" className="mega-extra" onClick={closeAll}>Bacillus Biotechnology</Link>
           </div>
           {COLUMNS.map((col) => (
             <div key={col.label} className="mega-col">

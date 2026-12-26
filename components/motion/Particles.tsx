@@ -3,7 +3,7 @@
 import gsap from 'gsap';
 import { useEffect, useRef } from 'react';
 
-const TINTS = ['116,214,190', '122,170,235', '222,196,128'];
+const TINTS = ['240,190,196', '250,235,205', '222,196,128'];
 /** the same "random" layout on every visit */
 export const seeded = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 

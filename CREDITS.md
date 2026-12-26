@@ -53,7 +53,7 @@ From Pexels, free to use under the Pexels license (https://www.pexels.com/licens
 | products/degaclean | Kelly Sikkema | https://images.unsplash.com/photo-1581270275474-79e75f32c486 |
 | products/dishpure | The Crown Choice | https://images.unsplash.com/photo-1791563944343-02d96eec2a6d |
 | products/floorzyme | Vitaly Gariev | https://images.unsplash.com/photo-1758273238415-01ec03d9ef27 |
-| products/floorpod | Vitaly Gariev | https://images.unsplash.com/photo-1758272422155-d898efd14f81 |
+| products/floorpod | Gustavo Hvenegaard | https://images.unsplash.com/photo-1762279938691-7effe62a77b7 |
 | products/thepods | engin akyurt | https://images.unsplash.com/photo-1610557892470-55d9e80c0bce |
 | products/fabwash | Nellie Adamyan | https://images.unsplash.com/photo-1699797467199-6bdf301649e8 |
 | products/washguard | Christian Mackie | https://images.unsplash.com/photo-1564540583246-934409427776 |
@@ -74,8 +74,8 @@ From Pexels, free to use under the Pexels license (https://www.pexels.com/licens
 | rd/enzyme | Louis Reed | https://images.unsplash.com/photo-1532187863486-abf9dbad1b69 |
 | rd/bioprocess | Ricardo Gomez Angel | https://images.unsplash.com/photo-1620203853151-496c7228306c |
 | rd/formulation | Alex | https://images.unsplash.com/photo-1554475901-4538ddfbccc2 |
-| rd/hero-dark | CDC | https://images.unsplash.com/photo-1574342117829-f44f2cd15fc4 |
-| rd/wetting | Sabrina Wendl | https://images.unsplash.com/photo-1786896790213-56b721b291e0 |
+| rd/hero-research | 知知 不 | https://images.unsplash.com/photo-1658454153721-d47b47afc96f |
+| rd/wetting | Bernd Dittrich | https://images.unsplash.com/photo-1795940513116-9301748be2ed |
 | rd/emulsify | Susan Wilkinson | https://images.unsplash.com/photo-1626886548072-55473923af51 |
 | rd/enzymatic | Terry Vlisidis | https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6 |
 | rd/dispersion | Vinicius Amano | https://images.unsplash.com/photo-1616888539876-ae3b6237b64f |

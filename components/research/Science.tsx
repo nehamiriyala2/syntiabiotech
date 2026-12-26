@@ -1,5 +1,7 @@
 'use client';
 
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CSSProperties, useEffect, useRef, useState } from 'react';
 
 // the wording of the middle stages follows the presentation's infographic;
@@ -91,14 +93,11 @@ export default function Science() {
 
   useEffect(() => {
     if (!pinned) return;
-    const move = () => {
-      const box = track.current!.getBoundingClientRect();
-      const done = Math.min(Math.max(-box.top / (box.height - innerHeight), 0), 0.999);
-      setStep(1 + Math.floor(done * LAST));
-    };
-    move();
-    addEventListener('scroll', move, { passive: true });
-    return () => removeEventListener('scroll', move);
+    gsap.registerPlugin(ScrollTrigger);
+    const show = (self: ScrollTrigger) => setStep(1 + Math.floor(Math.min(self.progress, 0.999) * LAST));
+    const trigger = ScrollTrigger.create({ trigger: track.current!, start: 'top 81px', end: 'bottom bottom', onUpdate: show, onRefresh: show });
+    show(trigger);
+    return () => trigger.kill();
   }, [pinned]);
 
   const head = (
