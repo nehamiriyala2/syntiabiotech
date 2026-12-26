@@ -2,14 +2,15 @@
 
 import { CSSProperties, useEffect, useRef, useState } from 'react';
 
-// stages 2 to 4 and their wording are those of the presentation's infographic;
+// the wording of the middle stages follows the presentation's infographic;
 // the first and last show the surface before the formulation arrives and at rinsing
 const STEPS = [
-  ['Dirt & Oily Residues', 'Organic residues, oil and soil sit on the surface.', 'Residues on the surface'],
-  ['Surface & Residue Interaction', 'The formulation is designed to spread across the target surface and interact with unwanted residues.', 'Good spreading and wetting'],
-  ['Functional Ingredient Action', 'Selected surfactants, biosurfactants and, where appropriate, enzymes perform their specific functions.', 'Active interaction with residues'],
-  ['Residue Loosening & Dispersion', 'Targeted ingredients help loosen, emulsify, break down or disperse unwanted materials, depending on the formulation.', 'Residues emulsified and dispersed'],
-  ['Removal on Rinsing', 'Loosened contaminants are carried away as the surface is rinsed.', 'Loosened residues rinsed away'],
+  ['Oil, Grease & Organic Dirt', 'Oil, grease and organic dirt sit on the surface.', 'Residues on the surface'],
+  ['The Solution Spreads', 'The formulation is designed to spread across the target surface and reach unwanted residues.', 'Good spreading and wetting'],
+  ['Surfactants & Biosurfactants', 'Surfactants and biosurfactants interact with oily residues, contributing surface-active and emulsification functions.', 'Surfactants gathering on oily residues'],
+  ['Selected Enzymes', 'Where appropriate, selected enzymes act on the organic residues they are able to break down.', 'Enzymes acting on matching residues'],
+  ['Loosened & Dispersed', 'Targeted ingredients help loosen, emulsify, break down or disperse unwanted materials, depending on the formulation.', 'Residues emulsified and dispersed'],
+  ['Rinsing Helps Removal', 'Rinsing helps carry the loosened contaminants away from the surface.', 'Loosened residues rinsed away'],
 ];
 const LAST = STEPS.length;
 
@@ -108,14 +109,14 @@ export default function Science() {
   );
   const text = (i: number) => (
     <>
-      <small>Step 0{i + 1} of 0{LAST}</small>
+      <small>Stage 0{i + 1} of 0{LAST}</small>
       <h3>{STEPS[i][0]}</h3>
       <p>{STEPS[i][1]}</p>
     </>
   );
 
   return (
-    <section className="sci" data-gsap>
+    <section className="sci">
       {pinned ? (
         <div className="sci-track" ref={track}>
           <div className="sci-pin">

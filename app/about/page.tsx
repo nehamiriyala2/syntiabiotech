@@ -19,14 +19,14 @@ const VALUES = [
 
 // Only steps the company's own text supports. TODO: client to confirm the order.
 const STAGES: Stage[] = [
-  { title: 'Renewable materials', text: 'Bioconversion starts from readily renewable materials.', photos: [['rd-amylo', 'Sprouting grain with visible roots']] },
-  { title: 'Bacillus strains', text: 'We work with high-performing Bacillus species.', photos: [['who-colonies', 'Bacterial colonies on a culture plate']] },
-  { title: 'Fermentation', text: 'Fermentation produces high-quality microbial products at scale.', photos: [['rd-licheniformis', 'Stainless steel fermentation tanks']] },
-  { title: 'Formulation', text: 'Tailored formulations address specific requirements.', photos: [['cat-enzymes', 'A gloved hand holding a laboratory beaker']] },
-  { title: 'Testing', text: 'Testing protocols check consistent performance and safety.', photos: [['pillar-research', 'A researcher filling sample tubes with a pipette']] },
+  { title: 'Renewable materials', text: 'Bioconversion starts from readily renewable materials.', photos: [['about/renewable', 'A hand brushing ripe grain in a field']] },
+  { title: 'Bacillus strains', text: 'We work with high-performing Bacillus species.', photos: [['about/strains', 'Microbial colonies growing on a culture dish']] },
+  { title: 'Fermentation', text: 'Fermentation produces high-quality microbial products at scale.', photos: [['about/fermentation', 'Stainless steel process vessels and pipework']] },
+  { title: 'Formulation', text: 'Tailored formulations address specific requirements.', photos: [['about/formulation', 'A set of unlabelled amber formulation bottles']] },
+  { title: 'Testing', text: 'Testing protocols check consistent performance and safety.', photos: [['about/testing', 'A glass sample vial standing in a laboratory rack']] },
   {
     title: 'Application', text: 'Agriculture, aquaculture, animal nutrition and industry.',
-    photos: [['ind-agriculture', 'Crop rows at sunset'], ['ind-aquaculture', 'Fish farm pens on a lake'], ['ind-animal', 'Cattle feeding in a barn'], ['ind-wastewater', 'Settling tanks of a water treatment works']],
+    photos: [['about/agriculture', 'A farmer working in a flooded rice field'], ['about/aquaculture', 'Aquaculture ponds beside a farm house'], ['about/animal', 'Dairy cows in a green pasture'], ['about/wastewater', 'Water treatment settling tanks seen from above']],
   },
 ];
 
@@ -34,9 +34,9 @@ const STORY_LEAD = 'Synthia Biotech Private Limited specializes in manufacturing
 const STORY = [
   { title: 'Fermentation and materials science', image: 'about-story', alt: 'A scientist looking through a microscope',
     text: 'Our experience in fermentation engineering and materials science research, operation and manufacturing has catalyzed scientific and industrial research.' },
-  { title: 'Bioconversion of renewable materials', image: 'cat-bio-inputs', alt: 'A hand lifting dark, rich soil',
+  { title: 'Bioconversion of renewable materials', image: 'about/bioconversion', alt: 'Dark, crumbly soil',
     text: 'Our key focus is the bioconversion of readily renewable materials into bio-based chemicals to enhance agricultural productivity, improve aquaculture yields, and control diseases in companion animals, poultry, swine and ruminants.' },
-  { title: 'Probiotic formulations', image: 'rd-coagulans', alt: 'White capsules on a table',
+  { title: 'Probiotic formulations', image: 'about/probiotics', alt: 'Bottles moving along a production line',
     text: 'Growing demand for healthy diets and wellness has prompted us to develop novel probiotic formulations combined with prebiotics, digestive enzymes, biosurfactants, L-lysine and L-methionine rich peptides, and organic acids for the improvement of soil, water, plant and animal health.' },
 ];
 

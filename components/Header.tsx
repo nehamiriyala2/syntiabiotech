@@ -94,7 +94,7 @@ export default function Header({ menu }: { menu: MenuCategory[] }) {
         </button>
       </div>
 
-      <div id="products-menu" ref={panel} className={`mega${mega ? ' on' : ''}`}>
+      <div id="products-menu" data-lenis-prevent ref={panel} className={`mega${mega ? ' on' : ''}`}>
         <div className="wrap mega-grid">
           <div className="mega-col mega-intro">
             <p className="mega-label">Products</p>
@@ -128,7 +128,7 @@ export default function Header({ menu }: { menu: MenuCategory[] }) {
         </div>
       </div>
 
-      <nav id="mobile-menu" aria-label="Main" className="mobile-menu" hidden={!open}>
+      <nav id="mobile-menu" data-lenis-prevent aria-label="Main" className="mobile-menu" hidden={!open}>
         <ul>
           {NAV.map(({ href, label }) => href !== PRODUCTS_HREF ? link(href, label) : (
             <li key={href}>

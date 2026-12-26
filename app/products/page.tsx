@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Banner, Split } from '@/components/ui/blocks';
+import { Split } from '@/components/ui/blocks';
+import Cinema from '@/components/motion/Cinema';
 import Catalog from '@/components/products/Catalog';
 import CleanerByNature from '@/components/products/Promise';
 import Switcher from '@/components/products/Switcher';
 import '@/components/products/products.css';
+import '@/components/products/chapter.css';
 import { ENZYME_INTRO, ENZYME_USES, WASTEWATER } from '@/content/applications';
 import { CATEGORIES } from '@/content/site';
 
@@ -29,26 +31,33 @@ const CARE = [
 
 export default function Products() {
   return (
-    <main className="page">
-      <Banner image="products-banner" alt="Ripening rice plants in a paddy field" title="Our innovative products"
-        line="Personal and home care products, and Bacillus-based solutions for industry." />
+    <main className="page shop" data-gsap>
+      <section className="phero">
+        <img src="/images/products-banner-1600.webp" srcSet="/images/products-banner-800.webp 800w, /images/products-banner-1600.webp 1600w, /images/products-banner-2400.webp 2400w" sizes="100vw" alt="Ripening rice plants in a paddy field" fetchPriority="high" data-zoom />
+        <div className="wrap">
+          <h1 data-split="chars">Our innovative products</h1>
+          <p data-split="lines" data-delay="0.7">Personal and home care products, and Bacillus-based solutions for industry.</p>
+          <a className="btn" href="#home-care">See them work</a>
+        </div>
+      </section>
 
       <Switcher />
 
       <section id="home-care" className="band">
         <div className="wrap">
           <div className="band-head prose">
-            <h2>Our personal and home care products</h2>
-            <p>19 products in 7 categories. Photographs are illustrative and do not show Synthia packaging.</p>
+            <h2 data-split="words">Our personal and home care products</h2>
+            <p data-reveal="up">19 products in 7 categories. Scroll through each one, or move the slider under its picture to run the demonstration yourself.</p>
           </div>
-          <ul className="cards cards-4 care">
+          <ul className="cards cards-4 care" data-rise>
             {CARE.map(([img, t, d]) => (
-              <li key={img} data-reveal="up"><img src={`/images/ppt/${img}.webp`} alt="" loading="lazy" /><div><h3>{t}</h3><p>{d}</p></div></li>
+              <li key={img}><img src={`/images/ppt/${img}.webp`} alt="" loading="lazy" /><div><h3>{t}</h3><p>{d}</p></div></li>
             ))}
           </ul>
-          <Catalog />
         </div>
       </section>
+
+      <Catalog />
 
       <CleanerByNature />
 
@@ -111,6 +120,7 @@ export default function Products() {
       </section>
       </div>
 
+      <Cinema />
     </main>
   );
 }

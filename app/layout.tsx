@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Source_Sans_3 } from 'next/font/google';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import SmoothScroll from '@/components/motion/SmoothScroll';
 import Reveal from '@/components/Reveal';
 import { PRODUCT_CATEGORIES, PRODUCTS } from '@/content/products';
 import './globals.css';
@@ -27,12 +28,13 @@ export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable}`}>
       <body className="font-sans antialiased">
         <Header menu={MENU} />
         {children}
         <Footer />
         <Reveal />
+        <SmoothScroll />
       </body>
     </html>
   );
