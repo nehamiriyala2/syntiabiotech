@@ -37,6 +37,7 @@ export default function Film({ slug, name, stages, story }: { slug: string; name
     gsap.registerPlugin(ScrollTrigger);
     const length = count * SECONDS - FRAME;
     let target = 0;
+    let goal = 0; // where the scroll is; the film glides there
     let url = '';
     let abort: AbortController | null = null;
 
@@ -44,11 +45,17 @@ export default function Film({ slug, name, stages, story }: { slug: string; name
     const seek = () => {
       if (v.readyState && !v.seeking && Math.abs(v.currentTime - target) > FRAME / 2) v.currentTime = target;
     };
-    const show = (p: number) => {
-      target = p * length;
-      if (fill.current) fill.current.style.transform = `scaleX(${p})`;
-      setStage(Math.min(count - 1, Math.floor(target / SECONDS)));
+    const draw = (t: number) => {
+      target = t;
+      if (fill.current) fill.current.style.transform = `scaleX(${t / length})`;
+      setStage(Math.min(count - 1, Math.floor(t / SECONDS)));
       seek();
+    };
+    const show = (p: number) => { goal = p * length; };
+    // the film eases after the scroll, so it keeps moving between one wheel notch and the next
+    const glide = (_: number, ms: number) => {
+      const gap = goal - target;
+      if (gap) draw(Math.abs(gap) < FRAME / 2 ? goal : target + gap * (1 - Math.exp(-ms / 220)));
     };
 
     const meta = () => {
@@ -98,11 +105,14 @@ export default function Film({ slug, name, stages, story }: { slug: string; name
     });
     if (trigger) {
       show(trigger.progress);
+      draw(goal); // arriving part-way down starts there, without running through the film
+      gsap.ticker.add(glide);
       jump.current = (k) => scrollTo({ top: trigger.start + ((k * SECONDS + SECONDS / 2) / length) * (trigger.end - trigger.start), behavior: 'smooth' });
     }
 
     return () => {
       trigger?.kill();
+      gsap.ticker.remove(glide);
       near.disconnect();
       release();
       v.removeEventListener('loadedmetadata', meta);
