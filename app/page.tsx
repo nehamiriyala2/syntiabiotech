@@ -10,8 +10,8 @@ import Words from '@/components/home/Words';
 import { CATEGORIES } from '@/content/site';
 import './home.css';
 
-const title = 'Synthia Biotech | Bacillus solutions for farms, water and food';
-const description = 'Bacillus-based solutions for agriculture, aquaculture, animal nutrition, wastewater treatment and the food industry.';
+const title = 'Synthia Biotech | Bacillus solutions for farms, homes and personal care';
+const description = 'Bacillus-based solutions for agriculture, aquaculture, animal nutrition, and home and personal care.';
 export const metadata: Metadata = { title, description, openGraph: { title, description, images: ['/images/og.jpg'] } };
 
 const Icon = ({ d }: { d: string }) => (
@@ -49,7 +49,7 @@ export default function Home() {
           <div className="hm-who-text">
             <p className="hm-eyebrow" data-reveal="num">Who we are</p>
             <h2 id="hm-who-title">Innovating nature, empowering industries</h2>
-            <p data-reveal="text" data-from="right"><Words text="Synthia Biotech Private Limited specializes in manufacturing novel bio-based products and technologies in agriculture, aquaculture, and animal health and nutrition." /></p>
+            <p data-reveal="text" data-from="right"><Words text="Synthia Biotech Private Limited specializes in manufacturing novel bio-based products and technologies in agriculture, aquaculture, animal health and nutrition, and home and personal care." /></p>
             <p data-reveal="text" data-from="right"><Words text="Our key focus is the bioconversion of readily renewable materials into bio-based chemicals." /></p>
             <div data-reveal="right"><Link href="/about/" className="btn">About the company</Link></div>
           </div>

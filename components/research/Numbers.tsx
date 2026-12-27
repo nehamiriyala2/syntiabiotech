@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-const NUMBERS: [number, string][] = [[7, 'Product Categories'], [19, 'Products in Portfolio'], [4, 'Enzyme Technologies'], [3, 'Microbial Biosurfactant Types']];
+const NUMBERS: [number, string][] = [[7, 'Product Categories'], [19, 'Products in Portfolio'], [3, 'Enzyme Technologies'], [3, 'Microbial Biosurfactants']];
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Counts up the first time the row is seen; the page is served with the final figures. */

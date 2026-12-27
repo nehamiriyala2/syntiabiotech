@@ -32,8 +32,6 @@ export default function Species({ strains }: { strains: typeof STRAINS }) {
           <article key={s.name} id={`species-${i}`} className="ab-detail" hidden={i !== on}>
             <h3><em>{s.name}</em></h3>
             <p>{s.text}</p>
-            <h4>Current research focus</h4>
-            <ul>{s.focus.map((f, k) => <li key={f} style={{ animationDelay: `${k * 90}ms` }}>{f}</li>)}</ul>
           </article>
         ))}
       </div>

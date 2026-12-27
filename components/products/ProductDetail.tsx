@@ -17,7 +17,7 @@ const repeats = (t: string, said: string[]) => {
 
 /** One product, told once: introduction, demonstration, benefits, working, information, usage. */
 export default function ProductDetail({ p }: { p: Product }) {
-  const name = `${p.name}${p.tm ? '™' : ''}`;
+  const name = p.name;
   const others = PRODUCTS.filter((o) => o.category === p.category && o.slug !== p.slug);
   // the rest of the category first, then the products that follow in the catalogue
   const at = PRODUCTS.indexOf(p);
@@ -112,7 +112,7 @@ export default function ProductDetail({ p }: { p: Product }) {
               <li key={o.slug}>
                 <Link href={`/products/${o.slug}/`}>
                   <img src={o.image} alt="" width="1200" height="1260" loading="lazy" />
-                  <b>{o.name}{o.tm && '™'}</b>
+                  <b>{o.name}</b>
                   <span>{o.type}</span>
                 </Link>
               </li>

@@ -1,17 +1,16 @@
 // Home page copy. Facts come from content/source.md; photos are illustrative (see CREDITS.md).
 
 export const PILLARS = [
-  { image: 'pillar-sprout', alt: 'A single green sprout rising from dark soil', title: 'Sustainable solutions', text: 'Probiotics, biopesticides, biofertilizers and feed supplements made to support health, productivity and the environment.' },
+  { image: 'pillar-sprout', alt: 'A single green sprout rising from dark soil', title: 'Sustainable solutions', text: 'Probiotics, biofertilizers, biostimulants and feed supplements made to support health, productivity and the environment.' },
   { image: 'pillar-scientist', alt: 'A researcher in goggles examining a test tube of liquid', title: 'Research', text: 'Research programs that develop improved Bacillus strains and formulations for diverse applications.' },
   { image: 'pillar-quality', alt: 'Rows of sample tubes in a rack', title: 'Quality', text: 'Rigorous testing protocols for consistent product performance and safety.' },
 ];
 
 export const INDUSTRY_CARDS = [
-  { image: 'ind-agriculture', alt: 'Crop rows at sunset', title: 'Agriculture', text: 'Biopesticides and biofertilizers' },
+  { image: 'ind-agriculture', alt: 'Crop rows at sunset', title: 'Agriculture', text: 'Biofertilizers and biostimulants' },
   { image: 'ind-animal', alt: 'Cattle feeding in a barn', title: 'Animal nutrition', text: 'Feed supplements and gut health boosters' },
   { image: 'ind-aquaculture', alt: 'Fish farm pens on a lake', title: 'Aquaculture', text: 'Probiotics, feed supplements and immunity boosters' },
-  { image: 'ind-wastewater', alt: 'Settling tanks of a water treatment works from above', title: 'Wastewater treatment', text: 'Bioremediation and eco-friendly solutions' },
-  { image: 'ind-food', alt: 'A bowl of yogurt with strawberries', title: 'Food', text: 'Probiotics and immunity boosters' },
+  { image: 'ppt/care-personal', alt: 'Care bottles, soap and a rolled towel', title: 'Home and personal care', text: 'Cleaning, hygiene and personal care products' },
 ];
 
 export const WHY = [

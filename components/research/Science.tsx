@@ -73,8 +73,8 @@ function Scene({ step }: { step: number }) {
 const Legend = () => (
   <ul className="sci-legend">
     <li><i className="k-surf" />Surfactant</li>
-    <li><i className="k-rham" />Rhamnolipid type</li>
-    <li><i className="k-lipo" />Lipopeptide type</li>
+    <li><i className="k-rham" />Glycolipid</li>
+    <li><i className="k-lipo" />Lipopeptide</li>
     <li><i className="k-enz" />Enzymes, each with its own residue</li>
     <li><i className="k-res" />Oil and residues</li>
     <li className="note">Illustration, not to scale</li>

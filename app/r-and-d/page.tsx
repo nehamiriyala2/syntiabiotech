@@ -8,10 +8,7 @@ import Particles from '@/components/motion/Particles';
 import Numbers from '@/components/research/Numbers';
 import Science from '@/components/research/Science';
 import Micelle from '@/components/research/Micelle';
-import { Split } from '@/components/ui/blocks';
-import { ENZYME_INTRO, ENZYME_USES, WASTEWATER } from '@/content/applications';
 import { categoryHref } from '@/content/products';
-import { CATEGORIES, STRAINS } from '@/content/site';
 import '@/components/research/research.css';
 import '@/components/research/cinema.css';
 import '@/components/products/products.css';
@@ -25,7 +22,7 @@ const TECH = {
   microbial: {
     title: 'Microbial Technology',
     lead: 'Microorganisms as a source of functional ingredients.',
-    text: 'We study microorganisms and what they produce, from functional ingredients for formulations to the Bacillus strains set out in our Bacillus Biotechnology section.',
+    text: 'We study microorganisms and what they produce, from functional ingredients for formulations to Bacillus strains.',
     notes: ['Microbial strains', 'Functional ingredients', 'Bacillus research'],
     alt: 'Bacterial colonies on a culture plate',
   },
@@ -57,7 +54,7 @@ const Notes = ({ items }: { items: string[] }) => <ul className="tech-notes">{it
 // slide 14
 const HIGHLIGHTS = [
   ['10+', 'Stain Types Tested', 'Evaluated against diverse everyday stains.'],
-  ['Up to 95%', 'Cleaning Efficiency', 'Maximum measured stain-removal efficiency. It is not a guaranteed result for every stain or product.'],
+  ['Up to 85%', 'Cleaning Efficiency', 'Maximum measured stain-removal efficiency. It is not a guaranteed result for every stain or product.'],
   ['Multi Level', 'Performance Validation', 'Visual, microscopic and quantitative assessment.'],
 ];
 
@@ -77,21 +74,6 @@ const ADVANTAGES: [string, string, React.ReactNode][] = [
   ['Formulation Compatibility & Stability', 'Research-driven ingredient selection and optimization help develop stable, functional formulations.',
     <><path className="ic-base" d="M32 7l21 8v16c0 14-9 22-21 27-12-5-21-13-21-27V15z" /><path className="ic-tick" d="M22 32l7 7 14-15" pathLength="1" /></>],
 ];
-
-// One illustrative photo per strain, in the order of STRAINS.
-const PHOTOS = [
-  ['rd/strain-subtilis', 'Colonies growing on a dark culture plate'],
-  ['rd/strain-licheniformis', 'Stainless steel tanks in a dim hall'],
-  ['rd/strain-coagulans', 'Capsules and tablets on white spoons'],
-  ['rd/strain-amylo', 'Seedlings coming up through dark soil'],
-];
-
-const CATEGORY_ALT: Record<string, string> = {
-  probiotics: 'Chicks feeding on grass',
-  'bio-inputs': 'A hand lifting dark, rich soil',
-  aquaculture: 'Two shrimp under water',
-  enzymes: 'A gloved hand holding a laboratory beaker',
-};
 
 // one photo per mechanism, in the order of ADVANTAGES
 const MECH_PHOTOS = [
@@ -304,96 +286,6 @@ export default function Research() {
         </Rail>
       </section>
 
-      {/* Bacillus Biotechnology: its own section, apart from the product catalogue */}
-      <div id="bacillus" className="bac">
-        <div className="bac-head">
-          <div className="wrap">
-            <p className="rd-eyebrow">A separate field of work</p>
-            <h2>Bacillus Biotechnology</h2>
-            <p>With a focus on microbial technologies, fermentation sciences and functional ingredient development, we work to create safe, effective and sustainable products for real-world impact.</p>
-            <p>By integrating modern biotechnology with practical applications, we develop novel feed additives, eco-friendly agricultural inputs and industrial biotechnologies, with testing protocols for quality and performance.</p>
-            <nav aria-label="Bacillus Biotechnology">
-              <ul>
-                {[['strains', 'Strains'], ...CATEGORIES.map((c) => [c.id, c.name]), ['enzyme-applications', 'Enzyme applications'], ['wastewater', 'Wastewater treatment']].map(([id, name]) => <li key={id}><a href={`#${id}`}>{name}</a></li>)}
-              </ul>
-            </nav>
-          </div>
-        </div>
-
-        <div id="strains">
-          {STRAINS.map((s, i) => (
-            <Split key={s.name} image={PHOTOS[i][0]} alt={PHOTOS[i][1]} flip={i % 2 === 1} mist={i % 2 === 1}>
-              <h3><i>{s.name}</i></h3>
-              <p>{s.text}</p>
-              <h4>Current research focus</h4>
-              <ul className="ticks">{s.focus.map((f) => <li key={f}>{f}</li>)}</ul>
-            </Split>
-          ))}
-        </div>
-
-        <div className="wrap bac-sub">
-          <h2>Bacillus-based solutions</h2>
-          <p>High-performance microbial solutions developed to address critical challenges in multiple industries.</p>
-        </div>
-        {CATEGORIES.map((c, i) => (
-          <Split key={c.id} id={c.id} image={`cat-${c.id}`} alt={CATEGORY_ALT[c.id]} flip={i % 2 === 1} mist={i % 2 === 1}>
-            <h3>{c.name}</h3>
-            <p>{c.text}</p>
-            <dl className="uses">
-              {c.uses.map((u) => <div key={u.title}><dt>{u.title}</dt><dd>{u.text}</dd></div>)}
-            </dl>
-            <Link href={`/contact/?category=${c.id}`} className="btn">Enquire<span className="sr-only"> about {c.name}</span></Link>
-          </Split>
-        ))}
-
-        <section id="enzyme-applications" className="band">
-          <div className="wrap">
-            <div className="side">
-            <div className="band-head prose">
-              <h2>Where Bacillus enzymes are used</h2>
-              {ENZYME_INTRO.map((p) => <p key={p}>{p}</p>)}
-            </div>
-              <figure className="side-photo">
-                <img src="/images/detail/rd-enzymes.webp" alt="Risen bread dough on a floured board" width="960" height="720" loading="lazy" />
-                <figcaption>Illustrative photo</figcaption>
-              </figure>
-            </div>
-            <div className="cards cards-4">
-              {ENZYME_USES.map(([t, d]) => <article key={t} className="card pad lift"><h3>{t}</h3><p>{d}</p></article>)}
-            </div>
-          </div>
-        </section>
-
-        <section id="wastewater" className="band mist">
-          <div className="wrap">
-            <div className="side">
-            <div className="band-head prose">
-              <h2>Bacillus in wastewater treatment</h2>
-              <p>Bacillus strains degrade organic waste, fats and oils, aiding efficient wastewater purification. They also help neutralize toxins and odors.</p>
-            </div>
-              <figure className="side-photo">
-                <img src="/images/detail/rd-wastewater.webp" alt="Round settling tanks of a wastewater treatment plant seen from above" width="960" height="720" loading="lazy" />
-                <figcaption>Illustrative photo</figcaption>
-              </figure>
-            </div>
-            <div className="cards cards-3">
-              {WASTEWATER.map(([t, d]) => <article key={t} className="card pad lift"><h3>{t}</h3><p>{d}</p></article>)}
-            </div>
-          </div>
-        </section>
-      </div>
-
-      {/* 07 · on to the products */}
-      <section className="handover">
-        <div className="handover-frame" data-expand>
-          <img src="/images/rd/everyday.webp" alt="A family cooking together in a bright kitchen" width="1800" height="1100" loading="lazy" data-zoom />
-          <div className="handover-text">
-            <h2>From Scientific Discovery to Everyday Solutions</h2>
-            <p>Our R&amp;D brings biological science and formulation innovation together to redefine everyday cleaning, personal care and hygiene.</p>
-            <Link href="/products/" className="btn">Explore Our Products</Link>
-          </div>
-        </div>
-      </section>
       <Cinema />
     </main>
   );
