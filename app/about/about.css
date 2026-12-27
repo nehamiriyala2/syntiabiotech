@@ -252,8 +252,6 @@
 .ab-vision { background: #fff; padding-block: 144px; }
 .ab-vision h2 { color: var(--accent-text); }
 .ab-vision .ab-statement { max-width: 22ch; color: var(--ink); font-size: var(--h2-size); line-height: 1.18; }
-.ab-who { margin-bottom: 40px; padding-bottom: 28px; border-bottom: 1px solid var(--accent); font-size: 1.2rem; }
-.ab-who strong { color: var(--brand); }
 .ab-commit-title { margin-top: 64px; color: var(--accent-text); font-size: var(--h3-size); }
 .ab-commit { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 20px; list-style: none; border-top: 1px solid var(--accent); }
 .ab-commit li { padding: 18px 16px 0; font: 700 1rem/1.35 var(--font-display); text-align: center; }
