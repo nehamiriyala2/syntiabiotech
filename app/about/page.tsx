@@ -94,7 +94,6 @@ export default function About() {
           <img src="/images/about-mission.webp" alt="Two hands holding soil with a young plant" loading="lazy" className="ab-drift" />
         </figure>
         <div className="ab-mission-text">
-          <p className="ab-who" data-reveal="up"><strong>Synthia Biotech</strong> is a biotechnology company that develops bio-based ingredients and functional formulations to solve everyday and industrial challenges.</p>
           <h2 id="ab-mission-title">Our purpose</h2>
           <p className="ab-statement" data-reveal="up">To create sustainable, effective and useful solutions from biotechnology for everyday life and industry.</p>
         </div>
