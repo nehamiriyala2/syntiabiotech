@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-export type StoryStep = { title: string; text: string; image: string; alt: string };
+export type StoryStep = { title: string; text?: string; image: string; alt: string };
 
 /**
  * The picture stays pinned while the three steps scroll past; each step brings its own picture.
@@ -56,7 +56,7 @@ export default function Story({ lead, steps }: { lead: string; steps: StoryStep[
                 <span className="ab-story-no" aria-hidden>0{i + 1}</span>
                 <img className="ab-story-inline" src={`/images/${s.image}.webp`} alt={s.alt} loading="lazy" />
                 <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                {s.text && <p>{s.text}</p>}
               </div>
             </li>
           ))}

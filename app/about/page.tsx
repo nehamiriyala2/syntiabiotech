@@ -17,6 +17,8 @@ const VALUES = [
   ['Environmental stewardship', 'Products meant to raise productivity while minimizing environmental impact.'],
 ];
 
+const COMMITMENT = ['Biotechnology-Driven Innovation', 'Sustainable Solutions', 'Science-Based Development', 'Customer & Industry Focus', 'People, Product & Planet'];
+
 // Only steps the company's own text supports. TODO: client to confirm the order.
 const STAGES: Stage[] = [
   { title: 'Renewable materials', text: 'Bioconversion starts from readily renewable materials.', photos: [['about/renewable', 'A hand brushing ripe grain in a field']] },
@@ -30,14 +32,13 @@ const STAGES: Stage[] = [
   },
 ];
 
-const STORY_LEAD = 'Synthia Biotech Private Limited specializes in manufacturing novel bio-based products and technologies with a unique and competitive cost and performance in agriculture, aquaculture, and animal health and nutrition.';
+const STORY_LEAD = 'Synthia Biotech Private Limited specializes in manufacturing novel bio-based products and technologies with a unique and competitive cost and performance in agriculture, aquaculture, animal health and nutrition, and home and personal care.';
 const STORY = [
   { title: 'Fermentation and materials science', image: 'about-story', alt: 'A scientist looking through a microscope',
     text: 'Our experience in fermentation engineering and materials science research, operation and manufacturing has catalyzed scientific and industrial research.' },
   { title: 'Bioconversion of renewable materials', image: 'about/bioconversion', alt: 'Dark, crumbly soil',
     text: 'Our key focus is the bioconversion of readily renewable materials into bio-based chemicals to enhance agricultural productivity, improve aquaculture yields, and control diseases in companion animals, poultry, swine and ruminants.' },
-  { title: 'Probiotic formulations', image: 'about/probiotics', alt: 'Bottles moving along a production line',
-    text: 'Growing demand for healthy diets and wellness has prompted us to develop novel probiotic formulations combined with prebiotics, digestive enzymes, biosurfactants, L-lysine and L-methionine rich peptides, and organic acids for the improvement of soil, water, plant and animal health.' },
+  { title: 'Home and personal care formulations', image: 'about/probiotics', alt: 'Bottles moving along a production line' },
 ];
 
 export default function About() {
@@ -93,16 +94,20 @@ export default function About() {
           <img src="/images/about-mission.webp" alt="Two hands holding soil with a young plant" loading="lazy" className="ab-drift" />
         </figure>
         <div className="ab-mission-text">
-          <h2 id="ab-mission-title">Our mission</h2>
-          <p className="ab-statement" data-reveal="up">To develop and deliver innovative Bacillus-based solutions that enhance agricultural productivity, improve aquaculture yields, and provide sustainable alternatives for industrial processes.</p>
+          <p className="ab-who" data-reveal="up"><strong>Synthia Biotech</strong> is a biotechnology company that develops bio-based ingredients and functional formulations to solve everyday and industrial challenges.</p>
+          <h2 id="ab-mission-title">Our purpose</h2>
+          <p className="ab-statement" data-reveal="up">To create sustainable, effective and useful solutions from biotechnology for everyday life and industry.</p>
         </div>
       </section>
 
       <section className="ab-vision" aria-labelledby="ab-vision-title">
         <div className="ab-wrap">
           <h2 id="ab-vision-title">Our vision</h2>
-          <p className="ab-statement" data-reveal="up">To be the global leader in microbial technology, recognized for our scientific innovation, product excellence, and measurable impact on sustainable development.</p>
-          <p className="ab-aside" data-reveal="up">We envision a world where beneficial microorganisms play a central role in addressing global challenges in food security, environmental conservation, and industrial efficiency.</p>
+          <p className="ab-statement" data-reveal="up">To be a leading bio-based solutions company, enabling cleaner, healthier and more sustainable living.</p>
+          <h3 className="ab-commit-title">Our commitment</h3>
+          <ul className="ab-commit">
+            {COMMITMENT.map((c) => <li key={c} data-reveal="up">{c}</li>)}
+          </ul>
         </div>
       </section>
 

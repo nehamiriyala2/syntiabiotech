@@ -3,7 +3,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import Bacilli from './Bacilli';
 
-const PHRASES = ['a Sustainable Future', 'Agriculture', 'Aquaculture', 'Animal Nutrition', 'Wastewater Treatment', 'the Food Industry'];
+const PHRASES = ['a Sustainable Future', 'Agriculture', 'Aquaculture', 'Animal Nutrition', 'Home and Personal Care'];
 
 const Word = ({ i, children }: { i: number; children: string }) => (
   <span className="hm-word"><span style={{ '--i': i } as CSSProperties}>{children}</span></span>
@@ -31,7 +31,7 @@ export default function Hero() {
               <span className="hm-rotor"><span key={phrase}>{PHRASES[phrase]}</span></span>
             </span>
           </h1>
-          <p>Harnessing the power of microbial innovation to develop cutting-edge solutions for agriculture, aquaculture, animal nutrition, wastewater treatment and food industry.</p>
+          <p>Harnessing the power of microbial innovation to develop cutting-edge solutions for agriculture, aquaculture, animal nutrition, and home and personal care.</p>
         </div>
         <div className="hm-visual" data-parallax="0.07">
           <div className="hm-field">

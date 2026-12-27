@@ -55,6 +55,7 @@ export default function Bacilli({ paused }: { paused: boolean }) {
     const gold = hex(css.getPropertyValue('--gold'), '#c7a34a');
     const ivory = hex(css.getPropertyValue('--cream'), '#faf5e9');
     const black: RGB = [0, 0, 0];
+    const leaf: RGB = [74, 118, 80]; // the cells themselves: a soft forest green
 
     /** One cell body (or two joined ones), painted with shading, grain and highlights. */
     const body = (g: CanvasRenderingContext2D, x: number, len: number, r: number, kind: Kind, seed: number) => {
@@ -64,7 +65,7 @@ export default function Bacilli({ paused }: { paused: boolean }) {
       };
       // light from above: bright shoulder, deep belly, a reflected gold edge underneath
       const skin = g.createLinearGradient(0, -r, 0, r);
-      [[0, mix(wine, ivory, 0.45)], [0.18, mix(wine, ivory, 0.22)], [0.45, mix(wine, gold, 0.12)], [0.8, mix(wine, black, 0.42)], [0.93, mix(wine, black, 0.2)], [1, mix(gold, wine, 0.2)]]
+      [[0, mix(leaf, ivory, 0.45)], [0.18, mix(leaf, ivory, 0.22)], [0.45, mix(leaf, gold, 0.12)], [0.8, mix(leaf, black, 0.42)], [0.93, mix(leaf, black, 0.2)], [1, mix(gold, leaf, 0.2)]]
         .forEach(([at, c]) => skin.addColorStop(at as number, c as string));
       shape();
       g.fillStyle = skin;
@@ -74,22 +75,22 @@ export default function Bacilli({ paused }: { paused: boolean }) {
       g.clip();
       // rounded ends fall into shade
       const ends = g.createLinearGradient(x - len / 2, 0, x + len / 2, 0);
-      [[0, 0.55], [0.14, 0], [0.86, 0], [1, 0.55]].forEach(([at, a]) => ends.addColorStop(at, mix(black, wine, 0.3, a)));
+      [[0, 0.55], [0.14, 0], [0.86, 0], [1, 0.55]].forEach(([at, a]) => ends.addColorStop(at, mix(black, leaf, 0.3, a)));
       g.fillStyle = ends;
       g.fillRect(x - len / 2, -r, len, r * 2);
       // cytoplasm seen through the wall
       for (let i = 0; i < 9; i++) {
         const cx = x + (rand(i, seed) - 0.5) * (len - r), cy = (rand(i, seed + 1) - 0.5) * r, size = r * (0.2 + rand(i, seed + 2) * 0.3);
         const blob = g.createRadialGradient(cx, cy, 0, cx, cy, size);
-        blob.addColorStop(0, i % 2 ? mix(gold, ivory, 0.3, 0.34) : mix(wine, black, 0.5, 0.4));
-        blob.addColorStop(1, mix(wine, black, 0.5, 0));
+        blob.addColorStop(0, i % 2 ? mix(gold, ivory, 0.3, 0.34) : mix(leaf, black, 0.5, 0.4));
+        blob.addColorStop(1, mix(leaf, black, 0.5, 0));
         g.fillStyle = blob;
         g.fillRect(cx - size, cy - size, size * 2, size * 2);
       }
       // the bumpy surface
       for (let i = 0; i < (len * r) / 26; i++) {
         const px = x + (rand(i, seed + 3) - 0.5) * len, py = (rand(i, seed + 4) - 0.5) * r * 2, s = 0.7 + rand(i, seed + 5) * 1.9;
-        g.fillStyle = mix(black, wine, 0.2, 0.3);
+        g.fillStyle = mix(black, leaf, 0.2, 0.3);
         g.beginPath();
         g.arc(px + s * 0.5, py + s * 0.6, s, 0, Math.PI * 2);
         g.fill();
@@ -103,8 +104,8 @@ export default function Bacilli({ paused }: { paused: boolean }) {
         const spore = g.createRadialGradient(sx - r * 0.2, -r * 0.2, r * 0.05, sx, 0, r * 0.85);
         spore.addColorStop(0, mix(ivory, ivory, 0));
         spore.addColorStop(0.45, mix(gold, ivory, 0.55, 0.95));
-        spore.addColorStop(0.75, mix(gold, wine, 0.2, 0.85));
-        spore.addColorStop(1, mix(gold, wine, 0.4, 0));
+        spore.addColorStop(0.75, mix(gold, leaf, 0.2, 0.85));
+        spore.addColorStop(1, mix(gold, leaf, 0.4, 0));
         g.fillStyle = spore;
         g.beginPath();
         g.ellipse(sx, 0, r * 0.95, r * 0.7, 0, 0, Math.PI * 2);
@@ -143,7 +144,7 @@ export default function Bacilli({ paused }: { paused: boolean }) {
         body(o, -half / 2 - length * 0.005, half, r, 'rod', seed);
         body(o, half / 2 + length * 0.005, half, r, 'rod', seed + 9);
       } else body(o, 0, length, r, kind, seed);
-      g.shadowColor = mix(black, wine, 0.35, 0.6);
+      g.shadowColor = mix(black, leaf, 0.35, 0.35);
       g.shadowBlur = r * 0.9;
       g.shadowOffsetY = r * 0.45;
       if (soft) g.filter = `blur(${soft}px)`;
@@ -170,7 +171,7 @@ export default function Bacilli({ paused }: { paused: boolean }) {
     };
 
     const flagella = (i: number, length: number, r: number, t: number, near: number) => {
-      ctx.strokeStyle = mix(gold, ivory, 0.45, 0.22 + near * 0.3);
+      ctx.strokeStyle = mix(gold, leaf, 0.45, 0.35 + near * 0.35);
       ctx.lineWidth = w * 0.0022;
       ctx.lineCap = 'round';
       // all over the surface, as in Bacillus: from both sides and both ends
@@ -208,8 +209,8 @@ export default function Bacilli({ paused }: { paused: boolean }) {
         const pts = [[start.x, start.y], [x1 * w, y1 * w], [x2 * w, y2 * w], [(x3 + lean.x * 0.03) * w, (y3 + lean.y * 0.03) * w]];
         const at = (f: number, k: 0 | 1) => (1 - f) ** 3 * pts[0][k] + 3 * (1 - f) ** 2 * f * pts[1][k] + 3 * (1 - f) * f * f * pts[2][k] + f ** 3 * pts[3][k];
         const line = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[3][0], pts[3][1]);
-        line.addColorStop(0, mix(gold, ivory, 0.2, 0.55));
-        line.addColorStop(1, mix(gold, ivory, 0.2, 0));
+        line.addColorStop(0, mix(gold, black, 0.15, 0.7));
+        line.addColorStop(1, mix(gold, black, 0.15, 0));
         ctx.strokeStyle = line;
         ctx.lineWidth = w * 0.0024;
         ctx.beginPath();
@@ -221,15 +222,15 @@ export default function Bacilli({ paused }: { paused: boolean }) {
           const x = at(f, 0) + Math.sin(k * 7 + t) * w * 0.012, y = at(f, 1) + Math.cos(k * 5 + t * 0.8) * w * 0.012;
           const r = w * (0.006 + rand(k, n) * 0.005), turn = rand(k, n + 4) * 6.28 + Math.sin(t * 0.7 + k) * 0.6;
           ctx.globalAlpha = fade;
-          ctx.strokeStyle = mix(gold, ivory, 0.3);
+          ctx.strokeStyle = mix(gold, black, 0.15);
           ctx.lineWidth = w * 0.0022;
           ctx.beginPath();
           ctx.moveTo(x, y);
           ctx.quadraticCurveTo(x + Math.cos(turn + 0.5) * r * 2, y + Math.sin(turn + 0.5) * r * 2, x + Math.cos(turn) * r * 3.4, y + Math.sin(turn) * r * 3.4);
           ctx.stroke();
-          ctx.shadowColor = mix(gold, ivory, 0.3);
+          ctx.shadowColor = mix(gold, ivory, 0.2, 0.6);
           ctx.shadowBlur = r * 3;
-          ctx.fillStyle = mix(gold, ivory, 0.55);
+          ctx.fillStyle = mix(gold, ivory, 0.1);
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
           ctx.fill();
@@ -260,7 +261,7 @@ export default function Bacilli({ paused }: { paused: boolean }) {
         const z = rand(i, 11) * 2 - 1;
         const x = ((rand(i, 12) + t * 0.004 * (1 + z * 0.5)) % 1 - 0.5 + lean.x * z * 0.04) * w;
         const y = (rand(i, 13) - 0.5 + Math.sin(t * 0.2 + i) * 0.015 + lean.y * z * 0.04) * w;
-        ctx.fillStyle = mix(gold, ivory, rand(i, 14), 0.16 + rand(i, 15) * 0.4);
+        ctx.fillStyle = mix(gold, leaf, rand(i, 14), 0.16 + rand(i, 15) * 0.3);
         ctx.beginPath();
         ctx.arc(x, y, w * (0.0015 + rand(i, 16) * 0.0035), 0, Math.PI * 2);
         ctx.fill();

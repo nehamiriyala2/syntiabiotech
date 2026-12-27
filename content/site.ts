@@ -23,11 +23,10 @@ export const NAV = [
 ];
 
 export const INDUSTRIES = [
-  { name: 'Agriculture', offer: 'Biopesticides, Biofertilizers' },
+  { name: 'Agriculture', offer: 'Biofertilizers, Biostimulants' },
   { name: 'Animal Nutrition', offer: 'Feed supplements, Gut health boosters' },
   { name: 'Aquaculture', offer: 'Probiotics, Feed supplements, Immunity boosters' },
-  { name: 'Wastewater Treatment', offer: 'Bioremediation & eco-friendly solutions' },
-  { name: 'Food', offer: 'Probiotics & Immunity boosters' },
+  { name: 'Home and Personal Care', offer: 'Cleaning, hygiene and personal care products' },
 ];
 
 export const STRENGTHS = [
@@ -57,15 +56,15 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: 'bio-inputs',
-    name: 'Biofertilizers & Biopesticides',
-    text: 'Eco-friendly solutions for sustainable agriculture, enhancing soil health and crop yield.',
+    name: 'Biofertilizers & Biostimulants',
+    text: 'Bacillus-based solutions that stimulate plant growth, support strong roots and shoots, and help crops make better use of soil nutrients.',
     uses: [
+      { title: 'Plant growth promotion', text: 'Produces phytohormones (IAA, gibberellins) that stimulate plant growth.' },
+      { title: 'Root and shoot development', text: 'Supports stronger roots and vigorous shoot growth.' },
+      { title: 'Nutrient uptake', text: 'Helps crops take up and use soil nutrients.' },
       { title: 'Nitrogen fixation', text: 'Certain Bacillus species enhance soil fertility by fixing nitrogen.' },
       { title: 'Phosphate solubilization', text: 'Converts unavailable phosphorus into usable forms, boosting crop growth.' },
-      { title: 'Plant growth promotion', text: 'Produces phytohormones (IAA, gibberellins) that stimulate root and shoot development.' },
-      { title: 'Biocontrol', text: 'Fights fungal and bacterial pathogens using antimicrobial peptides and biofilms.' },
       { title: 'Drought and stress tolerance', text: 'Enhances plant resilience under harsh environmental conditions.' },
-      { title: 'Eco-friendly alternative', text: 'Reduces the need for chemical fertilizers and pesticides.' },
     ],
   },
   {
