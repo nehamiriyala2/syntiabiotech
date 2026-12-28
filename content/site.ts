@@ -4,7 +4,7 @@
 export const CONTACT = {
   company: 'Synthia Biotech Private Limited',
   address: 'Villa no: 105, MAK Projects, Srisailam highway, Hyderabad. 501359',
-  phones: ['8501994640', '9000002003'],
+  phones: ['8519994640'],
   email: 'Synthia.biotech@gmail.com',
   hours: [
     ['Monday - Friday', '9:00 AM - 6:00 PM'],

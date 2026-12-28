@@ -7,7 +7,7 @@ Text is copied as extracted from the HTML. Menus, footers and the scrolling badg
 ## Key contact details (copied exactly)
 
 - Address: Villa no: 105, MAK Projects, Srisailam highway, Hyderabad. 501359
-- Phone: 8501994640 | 9000002003
+- Phone: 8519994640
 - Email: Synthia.biotech@gmail.com
 - Hours: Monday - Friday 9:00 AM - 6:00 PM; Saturday 10:00 AM - 2:00 PM; Sunday Closed
 - Instagram: https://www.instagram.com/synthia.biotech
@@ -578,7 +578,7 @@ Synthia Biotech HQ
 ###### Address
 Villa no: 105, MAK Projects, Srisailam highway, Hyderabad. 501359
 ###### Phone
-8501994640 | 9000002003
+8519994640
 ###### Email
 Synthia.biotech@gmail.com
 ###### Business Hours
